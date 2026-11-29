@@ -245,8 +245,8 @@ export default function App() {
           {/* SECTION 1.5: MONUMENTAL MAGICBENTO PROOF & CLIENT MARQUEE */}
           <MagicStatsBento lang={lang} clients={t.trustStrip.clients} />
 
-          {/* SECTION 2: SELECTED WORK — Light Gallery Editorial + React Bits TiltedCard Showcase */}
-          <section className="section section--light work-section" id="work" aria-labelledby="work-heading">
+          {/* SECTION 2: SELECTED WORK — Obsidian Dark Editorial + React Bits TiltedCard Showcase */}
+          <section className="section work-section" id="work" aria-labelledby="work-heading">
             <div className="container">
               <div className="section-header reveal">
                 <div className="section-eyebrow">
@@ -357,8 +357,8 @@ export default function App() {
           {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES (Stack Migration + Global Art Direction) */}
           <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
 
-          {/* SECTION 4: APPROACH — Light Editorial Paper + Pillars + SpeedBenchmark + FolderFloat */}
-          <section className="section section--light approach-section" id="approach" aria-labelledby="approach-heading">
+          {/* SECTION 4: APPROACH — Obsidian Editorial Pillars + SpeedBenchmark + FolderFloat */}
+          <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
             <div className="container">
               <div className="section-header reveal">
                 <div className="section-eyebrow">
@@ -390,11 +390,11 @@ export default function App() {
                   <SpotlightCard
                     key={col.num}
                     className="approach-spotlight-card reveal"
-                    spotlightColor="rgba(17, 17, 19, 0.06)"
-                    borderGlow={0.3}
-                    intensity={0.25}
-                    grain={0}
-                    theme="light"
+                    spotlightColor="rgba(255, 255, 255, 0.14)"
+                    borderGlow={0.75}
+                    intensity={0.45}
+                    grain={0.04}
+                    theme="dark"
                   >
                     <span className="approach-num">{col.num}</span>
                     <h3 className="approach-title">{col.title}</h3>
