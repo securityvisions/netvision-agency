@@ -5,6 +5,13 @@ export interface ProjectGalleryItem {
   caption: string;
 }
 
+export interface ProjectCaseStudy {
+  challenge: string;
+  solution: string;
+  outcomes: string[];
+  stack: string[];
+}
+
 export interface ProjectItem {
   id: 'daria' | 'uhis' | 'valean' | 'dibadin' | 'xenterra';
   index: string;
@@ -17,6 +24,21 @@ export interface ProjectItem {
   tag: string;
   poster: string;
   gallery?: ProjectGalleryItem[];
+  caseStudy: ProjectCaseStudy;
+}
+
+export interface TrustStat {
+  to: number;
+  prefix?: string;
+  suffix?: string;
+  separator?: string;
+  label: string;
+}
+
+export interface FaqItem {
+  num: string;
+  q: string;
+  a: string;
 }
 
 export interface ServiceItem {
@@ -62,11 +84,20 @@ export interface SiteContent {
     lead: string;
     cta: string;
   };
+  trustStrip: {
+    stats: TrustStat[];
+    clients: { name: string; meta: string }[];
+  };
+  manifesto: {
+    eyebrow: string;
+    text: string;
+  };
   work: {
     eyebrow: string;
     headingSans: string;
     headingSerif: string;
     headingFa: string;
+    caseStudyBtn: string;
     items: ProjectItem[];
   };
   services: {
@@ -91,6 +122,13 @@ export interface SiteContent {
     subtitle: string;
     ctaLabel: string;
     members: TeamMember[];
+  };
+  faq: {
+    eyebrow: string;
+    headingSans: string;
+    headingSerif: string;
+    headingFa: string;
+    items: FaqItem[];
   };
   footer: {
     status: string;
@@ -124,11 +162,33 @@ export const CONTENT: Record<Lang, SiteContent> = {
       lead: 'وب‌سایت، کاتالوگ هوشمند و زیرساخت فروش برای برندهایی که نمی‌خواهند شبیه بقیه باشند.',
       cta: 'مشاهده نمونه‌کارها',
     },
+    trustStrip: {
+      stats: [
+        { to: 27, suffix: '×', label: 'افزایش سرعت واقعی' },
+        { to: 15000, prefix: '+', separator: '٬', label: 'مرکز و داروخانه تحت پوشش' },
+        { to: 600, prefix: '+', label: 'کالای تخصصی در کاتالوگ B2B' },
+        { to: 4, label: 'زبان در پلتفرم‌های صادراتی' },
+      ],
+      clients: [
+        { name: 'DARIA SEPEHR', meta: 'SUPPLEMENTS' },
+        { name: 'UHIS CLINICS', meta: 'HEARING HEALTH' },
+        { name: 'VALEAN DAROU', meta: 'PHARMA' },
+        { name: 'DIBADIN', meta: 'IT & NETWORK B2B' },
+        { name: 'XENTERRA SOLAR', meta: 'CLEAN ENERGY' },
+        { name: 'YAVA LABS IR', meta: 'SPORTS NUTRITION' },
+        { name: 'DOYOMED', meta: 'MEDICAL DEVICES' },
+      ],
+    },
+    manifesto: {
+      eyebrow: 'مانیفست استودیو',
+      text: 'ما قالب آماده نمی‌فروشیم. وب‌سایت برای برندهای جدی، زیرساخت اعتبار و فروش است؛ هر پیکسل، هر میلی‌ثانیه سرعت و هر تعامل باید به اعتماد و عدد واقعی تبدیل شود.',
+    },
     work: {
       eyebrow: 'پروژه‌های منتخب',
       headingSans: 'Selected',
       headingSerif: 'Works',
       headingFa: 'نمونه‌کارهای شاخص',
+      caseStudyBtn: 'مطالعه کیس‌استادی پروژه',
       items: [
         {
           id: 'daria',
@@ -146,6 +206,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-daria-2.webp', caption: 'کاتالوگ هوشمند محصولات و فیلتر برندها' },
             { src: './assets/work-daria-3.webp', caption: 'فوتر تیره ادیتوریال و پیوندهای اصالت کالا' },
           ],
+          caseStudy: {
+            challenge:
+              'سایت قبلی با زمان بارگذاری بالای ۸ ثانیه روی موبایل باعث ریزش سنگین مخاطبان کمپین‌های تبلیغاتی می‌شد و در نمایشگاه‌ها هیچ زیرساخت اختصاصی برای ثبت و پیگیری لید وجود نداشت.',
+            solution:
+              'بازمهندسی کامل سرور، کش لایه‌ای، حذف گلوگاه‌های دیتابیس و طراحی موتور اختصاصی گردونه شانس نمایشگاهی با احراز هویت پیامکی و پایپ‌لاین ۵۷ ریلیز تحت تست خودکار.',
+            outcomes: [
+              '۲۷ برابر افزایش سرعت بارگذاری صفحات کلیدی روی موبایل',
+              '۵۷ ریلیز منظم و بدون دان‌تایم همراه با ۲۷ تست خودکار QA',
+              'جذب و تفکیک خودکار لیدهای نمایشگاهی و باشگاه مشتریان',
+            ],
+            stack: ['Server Architecture', 'Edge Caching', 'Custom Lead Engine', 'SMS Auth', 'Automated QA'],
+          },
         },
         {
           id: 'uhis',
@@ -164,6 +236,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-uhis-3.webp', caption: 'کاتالوگ تعاملی سمعک در رده‌های Advanced و Premium' },
             { src: './assets/work-uhis-4.webp', caption: 'مسیر سه‌مرحله‌ای بیمار تا اولین صدای شفاف' },
           ],
+          caseStudy: {
+            challenge:
+              'کلینیک‌های بین‌المللی نیاز به یک پلتفرم یکپارچه با پشتیبانی دقیق RTL/LTR در چهار زبان داشتند که همزمان ابزارهای تخصصی بالینی برای ادیولوژیست‌ها و مسیر ساده انتخاب سمعک برای بیماران ارائه دهد.',
+            solution:
+              'معماری مدرن Next.js با سیستم لوکالایزیشن چهارزبانه، ابزار ۱۰۰٪ سمت کلاینت ساخت ادیوگرام ISO 8253 با خروجی چاپ A4 PDF، نیازسنجی سه‌پرسشی و کاتالوگ تعاملی محصولات.',
+            outcomes: [
+              'پشتیبانی کامل فارسی، انگلیسی، عربی و ترکی بدون به‌هم‌ریختگی',
+              'ساخت و دانلود ادیوگرام بالینی PDF مستقیم در مرورگر با حریم خصوصی ۱۰۰٪',
+              'اتصال شبکه کلینیک‌ها و مشاوران تأییدشده در یک مسیر شفاف',
+            ],
+            stack: ['Next.js 15', 'TypeScript', 'Client-side PDF-Lib', '4-Lang i18n', 'Playwright E2E'],
+          },
         },
         {
           id: 'valean',
@@ -181,6 +265,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-valean-1.webp', caption: 'هیرو معرفی آرتلاک ادونسد و شرکای دارویی بین‌المللی' },
             { src: './assets/work-valean-2.webp', caption: 'آمار پوشش کشوری و سبد کامل حوزه‌های درمانی' },
           ],
+          caseStudy: {
+            challenge:
+              'معرفی سبد متنوع داروهای تخصصی (چشم‌پزشکی، خون و سرطان، بیماری‌های نادر) در کنار ایجاد تعامل مستقیم و علمی با بیماران و داروسازان سراسر کشور.',
+            solution:
+              'طراحی ساختار تمیز و معتبر دارویی برای نمایش بیش از ۴۰ محصول ثبت‌شده، شرکای بین‌المللی (Bausch+Lomb, Recordati, Stada) و پیاده‌سازی ابزار تعاملی تست خشکی چشم.',
+            outcomes: [
+              'پوشش دیجیتال سبد محصولات برای ۱۵٬۰۰۰+ داروخانه در ۳۱ استان',
+              'افزایش درگیری کاربر با ابزار آنلاین تست خشکی چشم',
+              'نمایش شفاف اعتبار برند و شرکای دارویی بین‌المللی',
+            ],
+            stack: ['Pharma UX', 'Interactive Diagnostic', 'B2B Catalog', 'SEO Architecture'],
+          },
         },
         {
           id: 'dibadin',
@@ -193,6 +289,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'قلم کالای تخصصی · انبارداری و فیلتر هوشمند B2B',
           tag: 'B2B CATALOG / 600+ SKUS',
           poster: './assets/work-dibadin.webp',
+          caseStudy: {
+            challenge:
+              'مدیریت و جست‌وجوی سریع بیش از ۶۰۰ قلم تجهیزات تخصصی شبکه با مشخصات فنی پیچیده و موجودی لحظه‌ای برای خریداران سازمانی و همکاران B2B.',
+            solution:
+              'طراحی معماری کاتالوگ فنی با فیلترهای چندلایه مهندسی، همگام‌سازی موجودی انبار و رابط کاربری سریع برای ثبت استعلام و سفارش سازمانی.',
+            outcomes: [
+              'ساختاردهی دقیق بیش از ۶۰۰ SKU تخصصی با جست‌وجوی آنی',
+              'کاهش زمان یافتن قطعه و ثبت استعلام برای تیم‌های خرید B2B',
+              'مدیریت متمرکز موجودی و دسته‌بندی‌های فنی',
+            ],
+            stack: ['B2B E-Commerce', 'Smart Faceted Filters', 'Inventory Sync', 'High-Speed UI'],
+          },
         },
         {
           id: 'xenterra',
@@ -205,6 +313,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'کاتالوگ مهندسی · ماتریس قیمت‌گذاری بین‌المللی',
           tag: 'ENGINEERING MATRIX / GLOBAL',
           poster: './assets/work-xenterra.webp',
+          caseStudy: {
+            challenge:
+              'ارائه مشخصات مهندسی تجهیزات خورشیدی و قیمت‌گذاری چندسطحی برای تیم‌های فروش صادراتی و خریداران عمده بین‌المللی.',
+            solution:
+              'معماری کاتالوگ مهندسی با دیتاشیت‌های ساختاریافته و ماتریس قیمت‌گذاری شفاف متناسب با حجم سفارش و بازار هدف.',
+            outcomes: [
+              'استانداردسازی ارائه محصولات صنعتی برای مذاکرات صادراتی',
+              'شفافیت ماتریس قیمت‌گذاری B2B برای تیم‌های فروش',
+              'هویت دیجیتال مینیمال و هم‌سطح برندهای مهندسی اروپایی',
+            ],
+            stack: ['Engineering Catalog', 'B2B Pricing Matrix', 'Export UX', 'Technical Specs'],
+          },
         },
       ],
     },
@@ -360,6 +480,39 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
       ],
     },
+    faq: {
+      eyebrow: 'شفافیت پیش از شروع',
+      headingSans: 'Common',
+      headingSerif: 'Questions',
+      headingFa: 'سؤالات پرتکرار',
+      items: [
+        {
+          num: '۰۱',
+          q: 'تحویل یک پروژه معمولاً چقدر زمان می‌برد؟',
+          a: 'بسته به ابعاد پروژه، شتاب‌دهی و بهینه‌سازی سرعت بین ۷ تا ۱۴ روز کاری، طراحی لندینگ‌پیج و ابزارهای کمپینی ۲ تا ۳ هفته و پروژه‌های کامل B2B یا چندزبانه ۴ تا ۸ هفته در فازهای مشخص و قابل پایش تحویل می‌شوند.',
+        },
+        {
+          num: '۰۲',
+          q: 'هزینه و نحوه همکاری چطور تعیین می‌شود؟',
+          a: 'ابتدا بررسی اولیه و جلسه شناخت نیاز را رایگان انجام می‌دهیم. سپس پروپوزال فازبندی‌شده با سقف ساعت شفاف، لیست خروجی‌های دقیق و زمان‌بندی قطعی ارائه می‌شود تا هیچ هزینه پنهانی در طول مسیر وجود نداشته باشد.',
+        },
+        {
+          num: '۰۳',
+          q: 'مالکیت کامل سورس‌کد، دامنه و سرور با کیست؟',
+          a: '۱۰۰٪ مالکیت سورس‌کد، مخزن گیت، فایل‌های طراحی، دامنه و زیرساخت سرور متعلق به کارفرماست و در پایان هر فاز همراه با مستندات فنی کامل تحویل داده می‌شود.',
+        },
+        {
+          num: '۰۴',
+          q: 'روی سایت‌های موجود هم کار می‌کنید یا فقط از صفر می‌سازید؟',
+          a: 'هر دو. اگر سایت فعلی شما (وردپرسی یا اختصاصی) کند است یا نرخ تبدیل پایینی دارد، ابتدا گلوگاه‌های سرور و رابط کاربری را ریشه‌ای بررسی و شتاب‌دهی می‌کنیم؛ و اگر نیاز به بازسازی اساسی باشد، بدون از دست رفتن سئو مهاجرت را انجام می‌دهیم.',
+        },
+        {
+          num: '۰۵',
+          q: 'بعد از تحویل پروژه پشتیبانی و توسعه ماهانه دارید؟',
+          a: 'بله؛ برای شرکت‌هایی که نیاز به تیم فنی اختصاصی دارند، پکیج‌های پشتیبانی و توسعه ماهانه با سقف ساعت شفاف، تست خودکار و گزارش تحویل منظم ارائه می‌کنیم.',
+        },
+      ],
+    },
     footer: {
       status: 'آماده پذیرش پروژه جدید',
       note: 'اگر سایت فعلی‌تان در شأن برندتان نیست، بررسی اولیه آن را رایگان انجام می‌دهیم.',
@@ -390,11 +543,33 @@ export const CONTENT: Record<Lang, SiteContent> = {
       lead: 'We design and build websites, smart B2B catalogs and sales engines for brands that refuse to look like everyone else.',
       cta: 'See the work',
     },
+    trustStrip: {
+      stats: [
+        { to: 27, suffix: '×', label: 'Real-world speed acceleration' },
+        { to: 15000, suffix: '+', separator: ',', label: 'Pharmacies & clinics reached' },
+        { to: 600, suffix: '+', label: 'Technical B2B SKUs architected' },
+        { to: 4, label: 'Languages in export platforms' },
+      ],
+      clients: [
+        { name: 'DARIA SEPEHR', meta: 'SUPPLEMENTS' },
+        { name: 'UHIS CLINICS', meta: 'HEARING HEALTH' },
+        { name: 'VALEAN DAROU', meta: 'PHARMA' },
+        { name: 'DIBADIN', meta: 'IT & NETWORK B2B' },
+        { name: 'XENTERRA SOLAR', meta: 'CLEAN ENERGY' },
+        { name: 'YAVA LABS IR', meta: 'SPORTS NUTRITION' },
+        { name: 'DOYOMED', meta: 'MEDICAL DEVICES' },
+      ],
+    },
+    manifesto: {
+      eyebrow: 'Studio Manifesto',
+      text: 'We never ship recycled templates. For serious brands, a website is authority and sales infrastructure—every pixel, every millisecond, and every interaction must earn trust and measurable outcomes.',
+    },
     work: {
       eyebrow: 'Featured Archive',
       headingSans: 'Selected',
       headingSerif: 'Works',
       headingFa: '',
+      caseStudyBtn: 'Read Case Study',
       items: [
         {
           id: 'daria',
@@ -412,6 +587,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-daria-2.webp', caption: 'Smart Supplement Catalog & Brand Filtering' },
             { src: './assets/work-daria-3.webp', caption: 'Editorial Dark Footer & Authenticity Links' },
           ],
+          caseStudy: {
+            challenge:
+              'An 8+ second mobile load time was bleeding paid campaign traffic, while trade-show booths lacked a reliable digital lead-capture engine.',
+            solution:
+              'Full-stack server and caching overhaul, database bottleneck removal, and a bespoke SMS-verified exhibition spin-wheel lead system shipped across 57 tested releases.',
+            outcomes: [
+              '27× faster page load speed across key mobile landing flows',
+              '57 zero-downtime releases backed by 27 automated QA tests',
+              'Automated exhibition lead capture & loyalty segmentation',
+            ],
+            stack: ['Server Architecture', 'Edge Caching', 'Custom Lead Engine', 'SMS Auth', 'Automated QA'],
+          },
         },
         {
           id: 'uhis',
@@ -430,6 +617,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-uhis-3.webp', caption: 'Interactive Advanced & Premium Hearing Aid Catalog' },
             { src: './assets/work-uhis-4.webp', caption: '3-Step Guided Patient Journey' },
           ],
+          caseStudy: {
+            challenge:
+              'International hearing clinics needed a unified 4-language RTL/LTR platform combining clinical-grade tools for audiologists with an effortless patient journey.',
+            solution:
+              'Architected a Next.js multilingual platform with a 100% browser-side ISO 8253 clinical audiogram & A4 PDF generator, 3-step assessment wizard, and interactive catalog.',
+            outcomes: [
+              'Native-grade Persian, English, Arabic & Turkish RTL/LTR experience',
+              'Zero-server-storage clinical audiogram PDF export with 100% privacy',
+              'Unified clinic & verified specialist referral network',
+            ],
+            stack: ['Next.js 15', 'TypeScript', 'Client-side PDF-Lib', '4-Lang i18n', 'Playwright E2E'],
+          },
         },
         {
           id: 'valean',
@@ -446,6 +645,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
             { src: './assets/work-valean-1.webp', caption: 'Artelac Advanced Hero & International Pharma Partners' },
             { src: './assets/work-valean-2.webp', caption: 'National Distribution Metrics & Therapeutic Categories' },
           ],
+          caseStudy: {
+            challenge:
+              'Presenting 40+ specialty pharmaceutical products across ophthalmology, oncology, and rare diseases while engaging patients and pharmacists nationwide.',
+            solution:
+              'Designed a high-trust clinical web architecture highlighting international partners (Bausch+Lomb, Recordati, Stada) paired with an online dry-eye self-assessment.',
+            outcomes: [
+              'Digital portfolio serving 15,000+ pharmacies across all 31 provinces',
+              'Higher patient engagement via interactive dry-eye diagnostic flow',
+              'Clear therapeutic categorization and partner credibility',
+            ],
+            stack: ['Pharma UX', 'Interactive Diagnostic', 'B2B Catalog', 'SEO Architecture'],
+          },
         },
         {
           id: 'dibadin',
@@ -458,6 +669,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'Specialized SKUs · Live inventory & smart B2B filters',
           tag: 'B2B CATALOG / 600+ SKUS',
           poster: './assets/work-dibadin.webp',
+          caseStudy: {
+            challenge:
+              'Enabling IT procurement teams to filter 600+ specialized networking SKUs with complex specs and live warehouse stock without friction.',
+            solution:
+              'Built a high-speed B2B catalog with multi-dimensional technical filtering, live inventory synchronization, and streamlined quote workflows.',
+            outcomes: [
+              'Structured 600+ technical SKUs with instant faceted filtering',
+              'Cut hardware lookup and B2B quote turnaround time dramatically',
+              'Centralized warehouse stock and specification management',
+            ],
+            stack: ['B2B E-Commerce', 'Smart Faceted Filters', 'Inventory Sync', 'High-Speed UI'],
+          },
         },
         {
           id: 'xenterra',
@@ -470,6 +693,18 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'Engineering catalog · Global pricing matrix',
           tag: 'ENGINEERING MATRIX / GLOBAL',
           poster: './assets/work-xenterra.webp',
+          caseStudy: {
+            challenge:
+              'Presenting industrial solar engineering specs and tiered export pricing cleanly for international B2B distributors.',
+            solution:
+              'Architected a structured engineering catalog with clean technical datasheets and a transparent volume-based B2B pricing matrix.',
+            outcomes: [
+              'Standardized technical product presentation for export sales',
+              'Transparent B2B pricing matrix across order tiers',
+              'European-grade minimalist industrial digital presence',
+            ],
+            stack: ['Engineering Catalog', 'B2B Pricing Matrix', 'Export UX', 'Technical Specs'],
+          },
         },
       ],
     },
@@ -622,6 +857,39 @@ export const CONTENT: Record<Lang, SiteContent> = {
             'Crafting modern React, WebGL & bespoke motion experiences',
             'Building digital identities for brands that refuse to be background noise',
           ],
+        },
+      ],
+    },
+    faq: {
+      eyebrow: 'Clarity Before Kickoff',
+      headingSans: 'Common',
+      headingSerif: 'Questions',
+      headingFa: '',
+      items: [
+        {
+          num: '01',
+          q: 'What is a typical project timeline?',
+          a: 'Speed optimization engagements typically ship in 7–14 business days, high-impact landing pages and campaign tools in 2–3 weeks, and full B2B or multilingual platforms in 4–8 weeks with clear milestone handoffs.',
+        },
+        {
+          num: '02',
+          q: 'How do pricing and scope work?',
+          a: 'Every engagement begins with a free initial audit and discovery call. We then deliver a phased proposal with transparent hour ceilings, exact deliverables, and zero hidden costs.',
+        },
+        {
+          num: '03',
+          q: 'Who owns the source code and infrastructure?',
+          a: 'You retain 100% ownership of all source code, repositories, design assets, domains, and servers—delivered with full technical documentation at every milestone.',
+        },
+        {
+          num: '04',
+          q: 'Can you optimize an existing website, or only build from scratch?',
+          a: 'Both. If your current WordPress or custom site is slow or under-converting, we diagnose and eliminate root-cause bottlenecks—or execute an SEO-safe ground-up rebuild when warranted.',
+        },
+        {
+          num: '05',
+          q: 'Do you offer monthly retainers and QA support?',
+          a: 'Yes. We partner with growth-focused teams on monthly retainers with transparent hour caps, automated QA coverage, and structured release logs.',
         },
       ],
     },

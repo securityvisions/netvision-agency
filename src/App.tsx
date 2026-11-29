@@ -1,10 +1,20 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { CONTENT, type Lang } from './data/content';
+import { CONTENT, type Lang, type ProjectItem } from './data/content';
 import FlexCarousel from './components/reactbits/FlexCarousel';
 import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
+import CountUp from './components/reactbits/CountUp';
+import LogoLoop from './components/reactbits/LogoLoop';
+import DecryptedText from './components/reactbits/DecryptedText';
+import ScrollManifesto from './components/ScrollManifesto';
+import SpeedBenchmark from './components/SpeedBenchmark';
+import CinematicPreloader from './components/CinematicPreloader';
+import ProjectCaseStudyModal from './components/ProjectCaseStudyModal';
+import ProjectAuditWizard from './components/ProjectAuditWizard';
+import FaqSection from './components/FaqSection';
+import TehranClock from './components/TehranClock';
 import { TeamCard } from './components/TeamCard';
 import { TeamProfileModal } from './components/TeamProfileModal';
 
@@ -23,7 +33,15 @@ export default function App() {
   const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
   const [activeTeamIdx, setActiveTeamIdx] = useState<number | null>(null);
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
+  const [caseStudyProject, setCaseStudyProject] = useState<ProjectItem | null>(null);
+  const [auditWizardOpen, setAuditWizardOpen] = useState(false);
+  const [auditInitialTopic, setAuditInitialTopic] = useState<string | undefined>(undefined);
   const [isTouch, setIsTouch] = useState(false);
+
+  const openAuditWizard = (topic?: string) => {
+    setAuditInitialTopic(topic);
+    setAuditWizardOpen(true);
+  };
 
   const t = CONTENT[lang];
 
@@ -147,6 +165,9 @@ export default function App() {
       disabled={isTouch}
     >
       <div className="page-shell">
+        {/* One-time subtle editorial curtain preloader */}
+        <CinematicPreloader />
+
         {/* Subtle monochrome editorial film grain */}
         <div className="film-grain" aria-hidden="true" />
 
@@ -233,6 +254,29 @@ export default function App() {
             </div>
           </section>
 
+          {/* SECTION 1.5: TRUST & PROOF STRIP — CountUp Metrics + Monochrome LogoLoop */}
+          <section className="trust-strip-section" aria-label={lang === 'fa' ? 'آمار و برندهای همکار' : 'Metrics & Clients'}>
+            <div className="container">
+              <div className="trust-stats-grid reveal">
+                {t.trustStrip.stats.map((stat) => (
+                  <div className="trust-stat-item" key={stat.label}>
+                    <span className="trust-stat-val">
+                      <CountUp
+                        to={stat.to}
+                        prefix={stat.prefix}
+                        suffix={stat.suffix}
+                        separator={stat.separator}
+                        usePersianDigits={lang === 'fa'}
+                      />
+                    </span>
+                    <span className="trust-stat-label">{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <LogoLoop items={t.trustStrip.clients} speedSeconds={34} />
+          </section>
+
           {/* SECTION 2: SELECTED WORK — WebGL Liquid-Glass FlexCarousel + Synced Editorial Ledger */}
           <section className="section work-section" id="work" aria-labelledby="work-heading">
             <div className="container">
@@ -288,14 +332,12 @@ export default function App() {
 
             {/* Synced Active Project Editorial Ledger */}
             <div className="container">
-              <div className="work-ledger reveal" key={currentProject.id}>
+              <div className="work-ledger work-ledger-animate" key={currentProject.id}>
                 <div className="work-ledger-main">
                   <div className="work-top-meta">
                     <span className="work-index">{currentProject.index}</span>
                     <span className="work-industry">{currentProject.industry}</span>
-                    <span className="work-tag-pill" dir="ltr">
-                      {currentProject.tag}
-                    </span>
+                    <DecryptedText text={currentProject.tag} className="work-tag-pill" />
                   </div>
 
                   <h3 className="work-title">
@@ -308,6 +350,19 @@ export default function App() {
                   </h3>
 
                   <p className="work-desc">{currentProject.description}</p>
+
+                  <div className="work-ledger-actions">
+                    <button
+                      type="button"
+                      className="work-case-btn"
+                      onClick={() => setCaseStudyProject(currentProject)}
+                    >
+                      <span>{t.work.caseStudyBtn}</span>
+                      <span className="btn-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </button>
+                  </div>
                 </div>
 
                 <div className="work-ledger-metric">
@@ -373,6 +428,9 @@ export default function App() {
               </div>
             </div>
           </section>
+
+          {/* EDITORIAL SCROLL-ILLUMINATED MANIFESTO */}
+          <ScrollManifesto eyebrow={t.manifesto.eyebrow} text={t.manifesto.text} />
 
           {/* SECTION 3: SERVICES — 2-Row Editorial Bento Postage Stamps */}
           <section className="section services-section" id="services" aria-labelledby="services-heading">
@@ -485,6 +543,9 @@ export default function App() {
                 ))}
               </div>
 
+              {/* Interactive Before/After Speed Benchmark */}
+              <SpeedBenchmark lang={lang} onOpenAudit={() => openAuditWizard()} />
+
               {/* Interactive React Bits FolderFloat Showcase */}
               <div className="deliverables-band reveal">
                 <div className="deliverables-copy">
@@ -560,7 +621,34 @@ export default function App() {
               </div>
             </div>
           </section>
+
+          {/* SECTION 4.8: EDITORIAL FAQ */}
+          <FaqSection
+            lang={lang}
+            eyebrow={t.faq.eyebrow}
+            headingFa={t.faq.headingFa}
+            headingSans={t.faq.headingSans}
+            headingSerif={t.faq.headingSerif}
+            items={t.faq.items}
+          />
         </main>
+
+        {/* Project Case Study Drawer / Modal */}
+        <ProjectCaseStudyModal
+          project={caseStudyProject}
+          lang={lang}
+          onClose={() => setCaseStudyProject(null)}
+          onOpenAudit={(topic) => openAuditWizard(topic)}
+          onOpenScreenshot={(idx) => setLightboxIdx(idx)}
+        />
+
+        {/* 2-Step Quick Project Brief & Free Audit Wizard */}
+        <ProjectAuditWizard
+          open={auditWizardOpen}
+          lang={lang}
+          initialTopic={auditInitialTopic}
+          onClose={() => setAuditWizardOpen(false)}
+        />
 
         {/* Swiss Editorial Monograph Modal for Team Member Profile */}
         <TeamProfileModal
@@ -699,8 +787,14 @@ export default function App() {
                         </a>
                       </li>
                       <li>
-                        <a href="#contact" className="footer-nav-link">
+                        <a href="#faq" className="footer-nav-link">
                           <span className="footer-nav-idx">{lang === 'fa' ? '۰۵' : '05'}</span>
+                          <span>{lang === 'fa' ? 'سؤالات پرتکرار' : 'FAQ'}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#contact" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۶' : '06'}</span>
                           <span>{t.nav.contact}</span>
                         </a>
                       </li>
@@ -709,10 +803,13 @@ export default function App() {
 
                   {/* Column 2: Center Hero CTA — Let's Collab */}
                   <div className="footer-cta-block reveal">
-                    <span className="footer-status-pill">
-                      <span className="footer-status-dot" aria-hidden="true" />
-                      <span>{t.footer.status}</span>
-                    </span>
+                    <div className="footer-status-row">
+                      <span className="footer-status-pill">
+                        <span className="footer-status-dot" aria-hidden="true" />
+                        <span>{t.footer.status}</span>
+                      </span>
+                      <TehranClock />
+                    </div>
 
                     <h2 className="footer-collab-title" id="collab-heading" dir="ltr">
                       <span className="collab-sans">Let’s</span>
@@ -723,9 +820,22 @@ export default function App() {
 
                     <div className="footer-actions">
                       <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
+                        <button
+                          type="button"
+                          className="btn btn-primary"
+                          onClick={() => openAuditWizard()}
+                        >
+                          <span>{lang === 'fa' ? 'برآورد سریع و بررسی رایگان' : 'Quick Brief & Free Audit'}</span>
+                          <span className="btn-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </button>
+                      </Magnet>
+
+                      <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
                         <a
                           href="https://wa.me/989908837633"
-                          className="btn btn-primary"
+                          className="btn btn-secondary"
                           target="_blank"
                           rel="noopener noreferrer"
                         >
