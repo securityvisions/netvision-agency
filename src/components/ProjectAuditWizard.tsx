@@ -9,21 +9,21 @@ interface ProjectAuditWizardProps {
 }
 
 const SCOPES_FA = [
-  'طراحی یا بازسازی کامل سایت',
+  'مهاجرت از وردپرس به استک مدرن + CMS اختصاصی',
+  'طراحی و هویت بصری اختصاصی (سطح جهانی)',
   'شتاب‌دهی و افزایش سرعت سایت',
   'کاتالوگ هوشمند و فروشگاه B2B',
   'ابزار کمپینی / نمایشگاهی',
   'وب‌سایت چندزبانه و صادراتی',
-  'پشتیبانی و توسعه ماهانه',
 ];
 
 const SCOPES_EN = [
-  'Bespoke Web Design / Redesign',
+  'WordPress → Modern Stack + Headless CMS',
+  'Global-Grade Bespoke Design / Redesign',
   'Speed & Server Optimization',
   'Smart B2B Industrial Catalog',
   'Campaign & Exhibition Tool',
   'Multilingual / Export Platform',
-  'Monthly Engineering Retainer',
 ];
 
 const TIMELINES_FA = ['فوری (زیر ۱ ماه)', '۱ تا ۲ ماه', 'انعطاف‌پذیر / بررسی اولیه'];

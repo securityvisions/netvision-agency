@@ -5,9 +5,10 @@ import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
-import CountUp from './components/reactbits/CountUp';
-import LogoLoop from './components/reactbits/LogoLoop';
 import DecryptedText from './components/reactbits/DecryptedText';
+import MagicStatsBento from './components/MagicStatsBento';
+import MobileWorkDeck from './components/MobileWorkDeck';
+import StackMigrationSection from './components/StackMigrationSection';
 import ScrollManifesto from './components/ScrollManifesto';
 import SpeedBenchmark from './components/SpeedBenchmark';
 import CinematicPreloader from './components/CinematicPreloader';
@@ -254,46 +255,8 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 1.5: TRUST & PROOF STRIP — Architectural CountUp Ledger + Monochrome LogoLoop */}
-          <section className="trust-strip-section" aria-label={lang === 'fa' ? 'آمار و برندهای همکار' : 'Metrics & Clients'}>
-            <div className="container">
-              <div className="trust-stats-card reveal">
-                <div className="trust-stats-grid">
-                  {t.trustStrip.stats.map((stat, idx) => {
-                    const faIdx = ['۰۱', '۰۲', '۰۳', '۰۴'][idx] ?? `۰${idx + 1}`;
-                    const enIdx = `0${idx + 1}`;
-                    return (
-                      <div className="trust-stat-item" key={stat.label}>
-                        <div className="trust-stat-top">
-                          <span className="trust-stat-idx">{lang === 'fa' ? faIdx : enIdx}</span>
-                          <span className="trust-stat-dot" aria-hidden="true" />
-                        </div>
-                        <span className="trust-stat-val">
-                          <CountUp
-                            to={stat.to}
-                            prefix={stat.prefix}
-                            suffix={stat.suffix}
-                            separator={stat.separator}
-                            usePersianDigits={lang === 'fa'}
-                          />
-                        </span>
-                        <span className="trust-stat-label">{stat.label}</span>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            <div className="trust-marquee-band">
-              <div className="container">
-                <span className="trust-marquee-caption">
-                  {lang === 'fa' ? 'مورد اعتماد برندهای سلامت، صنعتی و B2B' : 'TRUSTED BY HEALTHCARE, INDUSTRIAL & B2B BRANDS'}
-                </span>
-              </div>
-              <LogoLoop items={t.trustStrip.clients} speedSeconds={34} />
-            </div>
-          </section>
+          {/* SECTION 1.5: MONUMENTAL MAGICBENTO PROOF & CLIENT MARQUEE */}
+          <MagicStatsBento lang={lang} clients={t.trustStrip.clients} />
 
           {/* SECTION 2: SELECTED WORK — WebGL Liquid-Glass FlexCarousel + Synced Editorial Ledger */}
           <section className="section work-section" id="work" aria-labelledby="work-heading">
@@ -324,8 +287,8 @@ export default function App() {
               </div>
             </div>
 
-            {/* Full-bleed WebGL FlexCarousel Gallery */}
-            <div className="work-carousel-stage reveal" dir="ltr">
+            {/* Desktop WebGL FlexCarousel + Mobile Crisp CardSwap Deck */}
+            <div className="work-carousel-stage work-desktop-only reveal" dir="ltr">
               <FlexCarousel
                 items={carouselItems}
                 preset="liquid"
@@ -346,6 +309,16 @@ export default function App() {
                   ? 'برای مرور بکشید · برای بزرگ‌نمایی روی کارت کلیک کنید'
                   : 'Drag to explore · Click any card to focus'}
               </div>
+            </div>
+
+            <div className="container work-mobile-only">
+              <MobileWorkDeck
+                items={t.work.items}
+                activeIdx={activeWorkIdx}
+                lang={lang}
+                onChange={setActiveWorkIdx}
+                onOpenCaseStudy={(project) => setCaseStudyProject(project)}
+              />
             </div>
 
             {/* Synced Active Project Editorial Ledger */}
@@ -514,6 +487,9 @@ export default function App() {
               </div>
             </div>
           </section>
+
+          {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES (Stack Migration + Global Art Direction) */}
+          <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
 
           {/* SECTION 4: APPROACH — SpotlightCard Pillars + FolderFloat Deliverables */}
           <section className="section approach-section" id="approach" aria-labelledby="approach-heading">

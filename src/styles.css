@@ -3702,3 +3702,697 @@ html[lang='en'] .cs-metric-val {
     color: #FFFFFF;
   }
 }
+
+
+/* ==========================================================================
+   React Bits: ShinyText, StarBorder, ScrollVelocity & OdometerCounter
+   ========================================================================== */
+
+@keyframes shinySweep {
+  0% {
+    background-position: 120% 0;
+  }
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+.shiny-text {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.45) 0%,
+    rgba(255, 255, 255, 0.55) 38%,
+    #FFFFFF 50%,
+    rgba(255, 255, 255, 0.55) 62%,
+    rgba(255, 255, 255, 0.45) 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shinySweep var(--shiny-duration, 4.5s) linear infinite;
+}
+
+@keyframes starBorderRotate {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.star-border-wrap {
+  position: relative;
+  border-radius: 22px;
+  padding: 1px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.star-border-beam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 220%;
+  aspect-ratio: 1 / 1;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 290deg,
+    rgba(255, 255, 255, 0.72) 330deg,
+    #FFFFFF 350deg,
+    transparent 360deg
+  );
+  animation: starBorderRotate var(--star-speed, 6s) linear infinite;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.star-border-inner {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  border-radius: 21px;
+  background: #09090B;
+}
+
+/* Rolling Mechanical Odometer Counter */
+.odo-wrap {
+  display: inline-flex;
+  align-items: baseline;
+  line-height: 1;
+  font-family: var(--font-fa);
+  font-feature-settings: 'ss02' 1;
+}
+
+html[lang='en'] .odo-wrap {
+  font-family: var(--font-hero);
+}
+
+.odo-digit-window {
+  display: inline-block;
+  height: 1.06em;
+  overflow: hidden;
+  vertical-align: bottom;
+  margin-inline: -0.02em;
+}
+
+.odo-digit-reel {
+  display: flex;
+  flex-direction: column;
+  transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.odo-digit-cell {
+  display: block;
+  height: 1.06em;
+  line-height: 1.06em;
+}
+
+.odo-static {
+  display: inline-block;
+  line-height: 1.06em;
+}
+
+/* Kinetic ScrollVelocity Ribbon */
+.scroll-velocity {
+  width: 100%;
+  overflow: hidden;
+  padding-block: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: clamp(44px, 6vw, 76px);
+  mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+}
+
+.scroll-velocity-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.scroll-velocity-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.scroll-velocity-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  padding-inline: 18px;
+  font-family: var(--font-hero);
+  font-size: clamp(0.86rem, 1.25vw, 1.08rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.36);
+  white-space: nowrap;
+}
+
+.scroll-velocity-dot {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.22);
+}
+
+/* ==========================================================================
+   MagicStatsBento — Jaw-Dropping Asymmetric Proof Grid
+   ========================================================================== */
+
+.magic-bento-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-bottom: clamp(22px, 2.8vw, 34px);
+}
+
+.magic-bento-shiny {
+  font-size: 0.84rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.magic-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.mb-hero-wrap {
+  grid-column: span 6;
+}
+
+.mb-card {
+  grid-column: span 3;
+  border-radius: 21px;
+  padding: clamp(22px, 2.6vw, 32px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 228px;
+}
+
+.mb-card--hero {
+  grid-column: auto;
+  height: 100%;
+  min-height: 240px;
+  border: none;
+}
+
+.mb-card--wide {
+  grid-column: span 9;
+  min-height: auto;
+  justify-content: center;
+  padding-block: clamp(24px, 2.8vw, 34px);
+}
+
+.mb-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mb-idx {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.mb-pill {
+  font-family: var(--font-fa);
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.mb-pill[dir='ltr'] {
+  font-family: var(--font-en);
+  letter-spacing: 0.05em;
+}
+
+.mb-hero-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(140px, 200px);
+  align-items: end;
+  gap: 18px;
+}
+
+.mb-hero-stat,
+.mb-card-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mb-num {
+  font-size: clamp(2.4rem, 3.6vw, 3.5rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: -0.02em;
+}
+
+.mb-num--hero {
+  font-size: clamp(3.4rem, 5.4vw, 5.2rem);
+}
+
+.mb-label {
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-silver);
+}
+
+.mb-label--hero {
+  max-width: 34ch;
+  color: rgba(244, 244, 245, 0.82);
+}
+
+.mb-sparkline {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.mb-guarantees {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr) 1px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+}
+
+.mb-g-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mb-g-val {
+  font-size: clamp(1.55rem, 2.2vw, 2.1rem);
+  font-weight: 700;
+  color: #FFFFFF;
+}
+
+.mb-g-lbl {
+  font-size: 0.82rem;
+  color: var(--text-silver);
+}
+
+.mb-g-sep {
+  width: 1px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* ==========================================================================
+   Responsive Work Showcase: Desktop WebGL + Mobile Crisp CardSwap Deck
+   ========================================================================== */
+
+.work-mobile-only {
+  display: none;
+}
+
+.mobile-deck {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.mobile-deck-stage {
+  position: relative;
+  padding-top: 18px;
+}
+
+.mobile-deck-card {
+  border-radius: 20px;
+  overflow: hidden;
+  background: #111114;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.9);
+  transition:
+    transform 340ms var(--ease-out),
+    opacity 280ms ease;
+}
+
+.mobile-deck-card--depth-0 {
+  position: relative;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.mobile-deck-card--depth-1,
+.mobile-deck-card--depth-2 {
+  position: absolute;
+  inset-inline: 0;
+  top: 18px;
+  pointer-events: none;
+}
+
+.mobile-deck-card--depth-1 {
+  z-index: 2;
+  transform: translateY(-10px) scale(0.95);
+  opacity: 0.55;
+}
+
+.mobile-deck-card--depth-2 {
+  z-index: 1;
+  transform: translateY(-19px) scale(0.9);
+  opacity: 0.25;
+}
+
+.mobile-deck-chrome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.chrome-dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.chrome-dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  display: block;
+}
+
+.chrome-tag {
+  font-family: var(--font-en);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.mobile-deck-media {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #09090B;
+  overflow: hidden;
+}
+
+.mobile-deck-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.mobile-deck-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.mobile-deck-caption > div {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mobile-deck-idx {
+  font-size: 0.74rem;
+  color: var(--text-silver);
+}
+
+.mobile-deck-name {
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mobile-deck-metric {
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.mobile-deck-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-deck-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #FFFFFF;
+  font-family: var(--font-en);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.mobile-deck-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.mobile-deck-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: width 220ms var(--ease-out), background-color 180ms ease;
+}
+
+.mobile-deck-dot.is-active {
+  width: 24px;
+  background: #FFFFFF;
+}
+
+/* ==========================================================================
+   Section 3.5: Beyond WordPress & Generic Templates (StackMigrationSection)
+   ========================================================================== */
+
+.migration-section {
+  padding-top: 0;
+  padding-bottom: clamp(72px, 9vw, 132px);
+}
+
+.migration-lead {
+  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+  line-height: 1.88;
+  color: rgba(212, 212, 216, 0.88);
+  max-width: 68ch;
+  margin-top: 8px;
+}
+
+.migration-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(16px, 2.2vw, 24px);
+  margin-top: clamp(32px, 4vw, 48px);
+}
+
+.migration-card {
+  border-radius: 21px;
+  padding: clamp(24px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  height: 100%;
+}
+
+.migration-card--legacy {
+  background: rgba(255, 255, 255, 0.018);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.migration-card--modern {
+  border: none;
+}
+
+.migration-card-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.migration-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+
+.migration-badge--muted {
+  color: rgba(255, 255, 255, 0.44);
+}
+
+.migration-card-title {
+  font-size: clamp(1.18rem, 1.65vw, 1.44rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: #FFFFFF;
+}
+
+.migration-card--legacy .migration-card-title {
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.migration-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.migration-list li {
+  position: relative;
+  padding-inline-start: 22px;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.migration-list--legacy li {
+  color: rgba(161, 161, 170, 0.82);
+}
+
+.migration-list--legacy li::before {
+  content: '✕';
+  position: absolute;
+  inset-inline-start: 0;
+  color: rgba(255, 255, 255, 0.34);
+  font-size: 0.78rem;
+}
+
+.migration-list--modern li {
+  color: rgba(244, 244, 245, 0.92);
+}
+
+.migration-list--modern li::before {
+  content: '✓';
+  position: absolute;
+  inset-inline-start: 0;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.migration-footer {
+  margin-top: 24px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.migration-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.migration-pill {
+  font-family: var(--font-en);
+  font-size: 0.74rem;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* Responsive Overrides for MagicBento, MobileWorkDeck & StackMigration */
+@media (max-width: 1080px) {
+  .mb-hero-wrap {
+    grid-column: span 12;
+  }
+
+  .mb-card {
+    grid-column: span 4;
+  }
+
+  .mb-card--wide {
+    grid-column: span 12;
+  }
+}
+
+@media (max-width: 920px) {
+  .work-desktop-only {
+    display: none;
+  }
+
+  .work-mobile-only {
+    display: block;
+  }
+
+  .migration-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .mb-card {
+    grid-column: span 12;
+    min-height: 170px;
+  }
+
+  .mb-hero-body {
+    grid-template-columns: 1fr;
+  }
+
+  .mb-sparkline {
+    max-width: 240px;
+  }
+
+  .mb-guarantees {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .mb-g-sep {
+    width: 100%;
+    height: 1px;
+  }
+
+  .migration-footer > .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shiny-text,
+  .star-border-beam {
+    animation: none;
+  }
+}
