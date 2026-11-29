@@ -7,6 +7,8 @@ import SpotlightCard from './components/reactbits/SpotlightCard';
 import MagicStatsBento from './components/MagicStatsBento';
 import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
+import AgenticAiSection from './components/AgenticAiSection';
+import NetVisionLogo from './components/NetVisionLogo';
 import ScrollManifesto from './components/ScrollManifesto';
 import SpeedBenchmark from './components/SpeedBenchmark';
 import CinematicPreloader from './components/CinematicPreloader';
@@ -232,6 +234,19 @@ export default function App() {
         {/* Floating Top Glass Tab -> Dark Pill on Scroll (Exact Hero.jpg) */}
         <header className={`site-header${isDarkNav ? ' is-dark' : ''}`}>
           <nav className="floating-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
+            <a
+              href="#top"
+              className="nav-brand-logo"
+              aria-label="NetVision Studio"
+              onClick={playNavTap}
+            >
+              <NetVisionLogo
+                size={22}
+                bodyColor="currentColor"
+                eyeColor={isDarkNav ? '#09090B' : '#FFFFFF'}
+              />
+            </a>
+            <span className="nav-divider" aria-hidden="true" />
             <a href="#work" className={`nav-link${activeSection === 'work' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.work}
             </a>
@@ -464,6 +479,9 @@ export default function App() {
               </div>
             </div>
           </section>
+
+          {/* SECTION 3.2: AGENTIC WEB & AI INTEGRATION (PinUI Prompt Composer Live Sandbox) */}
+          <AgenticAiSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
 
           {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES (Stack Migration + Global Art Direction) */}
           <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
@@ -918,7 +936,10 @@ export default function App() {
 
                 {/* Bottom Legal Bar */}
                 <div className="footer-legal">
-                  <span>{t.footer.copyright}</span>
+                  <span className="footer-legal-brand">
+                    <NetVisionLogo size={18} bodyColor="#FFFFFF" eyeColor="#09090B" />
+                    <span>{t.footer.copyright}</span>
+                  </span>
                   <a
                     href="#top"
                     className="back-to-top"

@@ -10,6 +10,7 @@ interface ProjectAuditWizardProps {
 }
 
 const SCOPES_FA = [
+  'وب‌سایت ایجنتیک و ادغام هوش مصنوعی (AI / MCP)',
   'مهاجرت از وردپرس به استک مدرن + CMS اختصاصی',
   'طراحی و هویت بصری اختصاصی (سطح جهانی)',
   'شتاب‌دهی و افزایش سرعت سایت',
@@ -19,6 +20,7 @@ const SCOPES_FA = [
 ];
 
 const SCOPES_EN = [
+  'Agentic Website & AI Integration (RAG / MCP)',
   'WordPress → Modern Stack + Headless CMS',
   'Global-Grade Bespoke Design / Redesign',
   'Speed & Server Optimization',

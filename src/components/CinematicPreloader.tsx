@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import NetVisionLogo from './NetVisionLogo';
 
 const PRELOADER_KEY = 'netvision-preloader-seen';
 
@@ -52,7 +53,10 @@ export const CinematicPreloader: React.FC = () => {
       dir="ltr"
     >
       <div className="preloader-inner">
-        <span className="preloader-brand">Netvision</span>
+        <div className="preloader-brand-row">
+          <NetVisionLogo size={38} bodyColor="#FFFFFF" eyeColor="#09090B" />
+          <span className="preloader-brand">Netvision</span>
+        </div>
         <div className="preloader-meta">
           <span>EST. 2025 · STUDIO</span>
           <span className="preloader-count">{String(count).padStart(2, '0')}</span>
