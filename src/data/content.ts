@@ -412,6 +412,23 @@ export const CONTENT: Record<Lang, SiteContent> = {
       members: [
         {
           index: '۰۱',
+          name: 'پارسا',
+          role: 'کارگردانی هنری و مهندسی فرانت‌اند',
+          handle: '@parsa',
+          photo: './assets/team-4.webp',
+          mindset:
+            'مرز بین غریزه بصری و مهندسی دقیق، جایی است که یک وب‌سایت معمولی به یک اثر ماندگار تبدیل می‌شود. روی حس حرکت، کنتراست، تکسچر و ریتم صفحه وسواس دارم تا هر اسکرول و تعامل، شخصیت متفاوت برند را بدون نیاز به توضیح اضافه منتقل کند.',
+          motto: 'جایی که جسارت بصری، ماندگار می‌شود.',
+          signature: 'Parsa.',
+          taste: ['موشن فیزیکی و ۶۰ فریم‌برثانیه', 'ادیتوریال مونوکروم و WebGL ظریف', 'جزئیات میکرو در سطح Awwwards'],
+          experience: [
+            'کارگردانی هنری و پیاده‌سازی رابط‌های ادیتوریال و تعاملی نت‌ویژن',
+            'ساخت تجربه‌های فرانت‌اند مدرن با React، WebGL و انیمیشن‌های دقیق',
+            'طراحی هویت بصری دیجیتال برای برندهایی که نمی‌خواهند شبیه بقیه باشند',
+          ],
+        },
+        {
+          index: '۰۲',
           name: 'پویا رئیسی‌نسب',
           role: 'معماری فنی و رشد',
           handle: '@pouya',
@@ -428,7 +445,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
         {
-          index: '۰۲',
+          index: '۰۳',
           name: 'هلیا رحمانی',
           role: 'طراحی محصول و تجربه کاربری',
           handle: '@helia',
@@ -445,7 +462,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
         {
-          index: '۰۳',
+          index: '۰۴',
           name: 'پرهام عبدالملکی',
           role: 'توسعه و تضمین کیفیت',
           handle: '@parham',
@@ -459,23 +476,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
             'اجرای ۵۷ ریلیز منظم و ۲۷ تست خودکار در پروژه داریا سپهر سلامت',
             'پیاده‌سازی سیستم انبارداری و فیلتر تخصصی در سامانه هوشمند دیبادین',
             'مسئول تضمین کیفیت، مستندسازی فنی و پشتیبانی ماهانه پروژه‌ها',
-          ],
-        },
-        {
-          index: '۰۴',
-          name: 'پارسا',
-          role: 'کارگردانی هنری و مهندسی فرانت‌اند',
-          handle: '@parsa',
-          photo: './assets/team-4.webp',
-          mindset:
-            'مرز بین غریزه بصری و مهندسی دقیق، جایی است که یک وب‌سایت معمولی به یک اثر ماندگار تبدیل می‌شود. روی حس حرکت، کنتراست، تکسچر و ریتم صفحه وسواس دارم تا هر اسکرول و تعامل، شخصیت متفاوت برند را بدون نیاز به توضیح اضافه منتقل کند.',
-          motto: 'جایی که جسارت بصری، ماندگار می‌شود.',
-          signature: 'Parsa.',
-          taste: ['موشن فیزیکی و ۶۰ فریم‌برثانیه', 'ادیتوریال مونوکروم و WebGL ظریف', 'جزئیات میکرو در سطح Awwwards'],
-          experience: [
-            'کارگردانی هنری و پیاده‌سازی رابط‌های ادیتوریال و تعاملی نت‌ویژن',
-            'ساخت تجربه‌های فرانت‌اند مدرن با React، WebGL و انیمیشن‌های دقیق',
-            'طراحی هویت بصری دیجیتال برای برندهایی که نمی‌خواهند شبیه بقیه باشند',
           ],
         },
       ],
@@ -792,6 +792,23 @@ export const CONTENT: Record<Lang, SiteContent> = {
       members: [
         {
           index: '01',
+          name: 'Parsa',
+          role: 'Art Direction & Creative Frontend',
+          handle: '@parsa',
+          photo: './assets/team-4.webp',
+          mindset:
+            'Operating in the space between visual instinct and engineering precision. I obsess over motion feel, contrast, texture, and pacing so every scroll and interaction communicates a brand’s edge before anyone explains it.',
+          motto: 'Where bold becomes permanent.',
+          signature: 'Parsa.',
+          taste: ['60fps tactile physics motion', 'Monochrome editorial & subtle WebGL', 'Awwwards-level micro craft'],
+          experience: [
+            'Art direction & interactive frontend architecture for NetVision Studio',
+            'Crafting modern React, WebGL & bespoke motion experiences',
+            'Building digital identities for brands that refuse to be background noise',
+          ],
+        },
+        {
+          index: '02',
           name: 'Pouya Raisinasab',
           role: 'Technical Architecture & Growth',
           handle: '@pouya',
@@ -808,7 +825,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
         {
-          index: '02',
+          index: '03',
           name: 'Helia Rahmani',
           role: 'Product Design & UX',
           handle: '@helia',
@@ -825,7 +842,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           ],
         },
         {
-          index: '03',
+          index: '04',
           name: 'Parham Abdolmaleki',
           role: 'Engineering & QA',
           handle: '@parham',
@@ -839,23 +856,6 @@ export const CONTENT: Record<Lang, SiteContent> = {
             'Delivered 57 production releases & 27 automated tests for Daria Sepehr',
             'Engineered live inventory & technical filtering for Dibadin Smart Platform',
             'Owning QA discipline, technical documentation & monthly retainers',
-          ],
-        },
-        {
-          index: '04',
-          name: 'Parsa',
-          role: 'Art Direction & Creative Frontend',
-          handle: '@parsa',
-          photo: './assets/team-4.webp',
-          mindset:
-            'Operating in the space between visual instinct and engineering precision. I obsess over motion feel, contrast, texture, and pacing so every scroll and interaction communicates a brand’s edge before anyone explains it.',
-          motto: 'Where bold becomes permanent.',
-          signature: 'Parsa.',
-          taste: ['60fps tactile physics motion', 'Monochrome editorial & subtle WebGL', 'Awwwards-level micro craft'],
-          experience: [
-            'Art direction & interactive frontend architecture for NetVision Studio',
-            'Crafting modern React, WebGL & bespoke motion experiences',
-            'Building digital identities for brands that refuse to be background noise',
           ],
         },
       ],

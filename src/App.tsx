@@ -1,13 +1,11 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { CONTENT, type Lang, type ProjectItem } from './data/content';
-import FlexCarousel from './components/reactbits/FlexCarousel';
 import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
-import DecryptedText from './components/reactbits/DecryptedText';
 import MagicStatsBento from './components/MagicStatsBento';
-import MobileWorkDeck from './components/MobileWorkDeck';
+import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
 import ScrollManifesto from './components/ScrollManifesto';
 import SpeedBenchmark from './components/SpeedBenchmark';
@@ -45,17 +43,6 @@ export default function App() {
   };
 
   const t = CONTENT[lang];
-
-  const carouselItems = useMemo(
-    () =>
-      t.work.items.map((item) => ({
-        src: item.poster,
-        alt: item.title,
-        title: item.title,
-        subtitle: item.industry,
-      })),
-    [t.work.items]
-  );
 
   const currentProject = t.work.items[activeWorkIdx] ?? t.work.items[0];
   const currentGallery = currentProject.gallery ?? [];
@@ -258,8 +245,8 @@ export default function App() {
           {/* SECTION 1.5: MONUMENTAL MAGICBENTO PROOF & CLIENT MARQUEE */}
           <MagicStatsBento lang={lang} clients={t.trustStrip.clients} />
 
-          {/* SECTION 2: SELECTED WORK — WebGL Liquid-Glass FlexCarousel + Synced Editorial Ledger */}
-          <section className="section work-section" id="work" aria-labelledby="work-heading">
+          {/* SECTION 2: SELECTED WORK — Light Gallery Editorial + React Bits TiltedCard Showcase */}
+          <section className="section section--light work-section" id="work" aria-labelledby="work-heading">
             <div className="container">
               <div className="section-header reveal">
                 <div className="section-eyebrow">
@@ -285,138 +272,17 @@ export default function App() {
                   )}
                 </div>
               </div>
-            </div>
 
-            {/* Desktop WebGL FlexCarousel + Mobile Crisp CardSwap Deck */}
-            <div className="work-carousel-stage work-desktop-only reveal" dir="ltr">
-              <FlexCarousel
-                items={carouselItems}
-                preset="liquid"
-                intro="rise"
-                fit="portrait"
-                cardHeight={0.72}
-                gap={18}
-                radius={8}
-                dispersion={0.2}
-                squeeze={0.18}
-                focusOnClick
-                captions={false}
-                captureWheel={false}
-                onChange={(index) => setActiveWorkIdx(index % t.work.items.length)}
-              />
-              <div className="carousel-gesture-hint" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-                {lang === 'fa'
-                  ? 'برای مرور بکشید · برای بزرگ‌نمایی روی کارت کلیک کنید'
-                  : 'Drag to explore · Click any card to focus'}
-              </div>
-            </div>
-
-            <div className="container work-mobile-only">
-              <MobileWorkDeck
+              <WorkShowcase
                 items={t.work.items}
                 activeIdx={activeWorkIdx}
                 lang={lang}
-                onChange={setActiveWorkIdx}
+                isTouch={isTouch}
+                caseStudyBtnLabel={t.work.caseStudyBtn}
+                onSelectProject={setActiveWorkIdx}
                 onOpenCaseStudy={(project) => setCaseStudyProject(project)}
+                onOpenLightbox={(shotIdx) => setLightboxIdx(shotIdx)}
               />
-            </div>
-
-            {/* Synced Active Project Editorial Ledger */}
-            <div className="container">
-              <div className="work-ledger work-ledger-animate" key={currentProject.id}>
-                <div className="work-ledger-main">
-                  <div className="work-top-meta">
-                    <span className="work-index">{currentProject.index}</span>
-                    <span className="work-industry">{currentProject.industry}</span>
-                    <DecryptedText text={currentProject.tag} className="work-tag-pill" />
-                  </div>
-
-                  <h3 className="work-title">
-                    {currentProject.title}
-                    {currentProject.titleEn && (
-                      <span className="work-title-en" dir="ltr">
-                        {currentProject.titleEn}
-                      </span>
-                    )}
-                  </h3>
-
-                  <p className="work-desc">{currentProject.description}</p>
-
-                  <div className="work-ledger-actions">
-                    <button
-                      type="button"
-                      className="work-case-btn"
-                      onClick={() => setCaseStudyProject(currentProject)}
-                    >
-                      <span>{t.work.caseStudyBtn}</span>
-                      <span className="btn-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="work-ledger-metric">
-                  <span className="metric-value" dir={currentProject.id === 'xenterra' ? 'ltr' : undefined}>
-                    {currentProject.metricValue}
-                  </span>
-                  <span className="metric-label">{currentProject.metricLabel}</span>
-                </div>
-              </div>
-
-              {/* High-res Project Screenshots Strip (when available) */}
-              {currentGallery.length > 0 && (
-                <div className="work-gallery-block" key={`${currentProject.id}-gallery`}>
-                  <div className="work-gallery-header">
-                    <span className="work-gallery-label">
-                      {lang === 'fa' ? 'نمایی از صفحات پروژه' : 'Project Screens'}
-                    </span>
-                    <span className="work-gallery-hint">
-                      {lang === 'fa' ? 'برای مشاهده تمام‌صفحه روی هر تصویر کلیک کنید' : 'Click any screen to inspect full-size'}
-                    </span>
-                  </div>
-                  <div className="work-gallery-grid">
-                    {currentGallery.map((shot, idx) => (
-                      <button
-                        type="button"
-                        key={shot.src}
-                        className="work-shot-card"
-                        onClick={() => setLightboxIdx(idx)}
-                        aria-label={shot.caption}
-                      >
-                        <div className="work-shot-media">
-                          <img
-                            src={shot.src}
-                            alt={shot.caption}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                          <span className="work-shot-zoom" aria-hidden="true">
-                            ↗
-                          </span>
-                        </div>
-                        <span className="work-shot-caption">{shot.caption}</span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Compact 5-project index strip */}
-              <div className="work-index-strip reveal" role="list">
-                {t.work.items.map((item, idx) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className={`work-index-pill${idx === activeWorkIdx ? ' is-current' : ''}`}
-                    onClick={() => setActiveWorkIdx(idx)}
-                  >
-                    <span className="pill-num">{item.index}</span>
-                    <span className="pill-name">{item.title}</span>
-                    <span className="pill-metric">{item.metricValue}</span>
-                  </button>
-                ))}
-              </div>
             </div>
           </section>
 
@@ -491,8 +357,8 @@ export default function App() {
           {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES (Stack Migration + Global Art Direction) */}
           <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
 
-          {/* SECTION 4: APPROACH — SpotlightCard Pillars + FolderFloat Deliverables */}
-          <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
+          {/* SECTION 4: APPROACH — Light Editorial Paper + Pillars + SpeedBenchmark + FolderFloat */}
+          <section className="section section--light approach-section" id="approach" aria-labelledby="approach-heading">
             <div className="container">
               <div className="section-header reveal">
                 <div className="section-eyebrow">
@@ -524,11 +390,11 @@ export default function App() {
                   <SpotlightCard
                     key={col.num}
                     className="approach-spotlight-card reveal"
-                    spotlightColor="rgba(255, 255, 255, 0.14)"
-                    borderGlow={0.75}
-                    intensity={0.45}
-                    grain={0.04}
-                    theme="dark"
+                    spotlightColor="rgba(17, 17, 19, 0.06)"
+                    borderGlow={0.3}
+                    intensity={0.25}
+                    grain={0}
+                    theme="light"
                   >
                     <span className="approach-num">{col.num}</span>
                     <h3 className="approach-title">{col.title}</h3>
