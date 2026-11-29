@@ -5,14 +5,19 @@ interface TeamCardProps {
   member: TeamMember;
   ctaLabel: string;
   isTouch: boolean;
+  onOpenProfile: () => void;
 }
 
 /**
  * GPU-safe Progressive Bottom Blur Portrait Card.
- * Uses a masked blurred photo layer instead of stacked backdrop-filters so
- * hover lift, photo zoom, and glare never flicker or clip in Chrome/Safari.
+ * Clicking anywhere on the card opens the Swiss editorial monograph profile modal.
  */
-export const TeamCard: React.FC<TeamCardProps> = ({ member, ctaLabel, isTouch }) => {
+export const TeamCard: React.FC<TeamCardProps> = ({
+  member,
+  ctaLabel,
+  isTouch,
+  onOpenProfile,
+}) => {
   const cardRef = useRef<HTMLElement>(null);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -24,11 +29,23 @@ export const TeamCard: React.FC<TeamCardProps> = ({ member, ctaLabel, isTouch })
     cardRef.current.style.setProperty('--gy', `${gy.toFixed(1)}%`);
   };
 
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      onOpenProfile();
+    }
+  };
+
   return (
     <div className="team-card-slot reveal">
       <article
         ref={cardRef}
         className="team-card"
+        role="button"
+        tabIndex={0}
+        aria-label={`${member.name} — ${ctaLabel}`}
+        onClick={onOpenProfile}
+        onKeyDown={handleKeyDown}
         onPointerMove={handlePointerMove}
       >
         {/* Sharp Portrait Base */}
@@ -74,12 +91,12 @@ export const TeamCard: React.FC<TeamCardProps> = ({ member, ctaLabel, isTouch })
             <p className="team-card-role">{member.role}</p>
           </div>
 
-          <a href="#contact" className="team-card-pill">
+          <span className="team-card-pill">
             <span>{ctaLabel}</span>
             <span className="team-pill-arrow" aria-hidden="true">
               ↗
             </span>
-          </a>
+          </span>
         </div>
       </article>
     </div>

@@ -1041,6 +1041,7 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   --gx: 50%;
   --gy: 20%;
   position: relative;
+  cursor: pointer;
   aspect-ratio: 3 / 4.15;
   border-radius: 28px;
   overflow: hidden;
@@ -1051,6 +1052,11 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   transition:
     transform 260ms var(--ease-out),
     border-color 220ms ease;
+}
+
+.team-card:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 4px;
 }
 
 .team-card-photo {
@@ -1234,6 +1240,352 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   font-family: var(--font-en);
   font-size: 0.9rem;
   line-height: 1;
+}
+
+/* ==========================================================================
+   Swiss Editorial Monograph Modal (Blackout Studio Spread Aesthetic)
+   ========================================================================== */
+
+@keyframes monoBackdropIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes monoSheetIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.965);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes monoContentIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.mono-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 40px);
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  animation: monoBackdropIn 200ms var(--ease-out) both;
+}
+
+.mono-sheet {
+  width: 100%;
+  max-width: 1120px;
+  max-height: min(88vh, 760px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  background: #FFFFFF;
+  color: #111113;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 40px 100px -20px rgba(0, 0, 0, 0.85);
+  animation: monoSheetIn 280ms var(--ease-out) both;
+}
+
+.mono-text-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(20px, 2.8vw, 34px) clamp(22px, 3.4vw, 44px);
+  overflow-y: auto;
+  background: #FFFFFF;
+}
+
+.mono-top-bar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.mono-micro-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-en);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.09em;
+  line-height: 1.35;
+  color: #52525B;
+}
+
+.mono-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mono-icon-btn {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(17, 17, 19, 0.14);
+  background: transparent;
+  color: #111113;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.mono-icon-btn:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mono-icon-btn:hover {
+    background: #111113;
+    border-color: #111113;
+    color: #FFFFFF;
+  }
+}
+
+.mono-center-block {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-block: auto;
+  padding-block: clamp(22px, 3vh, 36px);
+  max-width: 460px;
+  margin-inline: auto;
+  width: 100%;
+  animation: monoContentIn 240ms var(--ease-out) both;
+}
+
+.mono-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mono-name {
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 700;
+  color: #09090B;
+  line-height: 1.25;
+}
+
+.mono-role {
+  font-size: 0.82rem;
+  color: #71717A;
+}
+
+.mono-manifesto-wrap {
+  position: relative;
+  padding-bottom: 14px;
+}
+
+.mono-manifesto {
+  font-size: clamp(0.86rem, 1vw, 0.94rem);
+  line-height: 1.9;
+  color: #27272A;
+}
+
+/* Expressive tilted signature overlapping bottom edge of manifesto (Blackout Studio detail) */
+.mono-signature {
+  position: absolute;
+  bottom: -16px;
+  inset-inline-end: -4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.85rem, 2.8vw, 2.35rem);
+  line-height: 1;
+  color: #09090B;
+  transform: rotate(-6deg);
+  pointer-events: none;
+  user-select: none;
+  opacity: 0.92;
+}
+
+.mono-motto {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #09090B;
+  max-width: 34ch;
+  line-height: 1.55;
+}
+
+.mono-details-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(17, 17, 19, 0.1);
+}
+
+.mono-detail-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mono-detail-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #71717A;
+}
+
+.mono-taste-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mono-taste-pill {
+  font-size: 0.76rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #F4F4F5;
+  color: #18181B;
+  border: 1px solid rgba(17, 17, 19, 0.08);
+}
+
+.mono-exp-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mono-exp-list li {
+  position: relative;
+  padding-inline-start: 14px;
+  font-size: 0.8rem;
+  line-height: 1.65;
+  color: #3F3F46;
+}
+
+.mono-exp-list li::before {
+  content: '—';
+  position: absolute;
+  inset-inline-start: 0;
+  color: #A1A1AA;
+}
+
+.mono-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(17, 17, 19, 0.08);
+}
+
+.mono-member-dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.mono-dot-btn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #71717A;
+  font-size: 0.74rem;
+  font-weight: 500;
+  transition: color 160ms ease, border-color 160ms ease, background-color 160ms ease;
+}
+
+.mono-dot-btn.is-active {
+  background: #111113;
+  color: #FFFFFF;
+}
+
+.mono-cta-link {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #09090B;
+  border-bottom: 1px solid rgba(9, 9, 11, 0.35);
+  padding-bottom: 1px;
+  transition: border-color 160ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mono-cta-link:hover {
+    border-color: #09090B;
+  }
+}
+
+/* Right Portrait Column with Crisp White Gallery Mat */
+.mono-photo-col {
+  padding: clamp(14px, 1.8vw, 22px);
+  background: #FFFFFF;
+  display: flex;
+  align-items: stretch;
+}
+
+.mono-photo-mat {
+  width: 100%;
+  height: 100%;
+  background: #E8EAEC;
+  overflow: hidden;
+  animation: monoContentIn 260ms var(--ease-out) both;
+}
+
+.mono-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: contrast(1.06) saturate(0);
+}
+
+@media (max-width: 860px) {
+  .mono-sheet {
+    grid-template-columns: 1fr;
+    max-height: 92dvh;
+    overflow-y: auto;
+  }
+
+  .mono-photo-col {
+    order: -1;
+    padding: 14px 14px 0;
+  }
+
+  .mono-photo-mat {
+    aspect-ratio: 4 / 3.2;
+    max-height: 290px;
+  }
+
+  .mono-text-col {
+    overflow-y: visible;
+    padding: 18px 20px 22px;
+  }
+
+  .mono-center-block {
+    padding-block: 16px;
+  }
 }
 
 /* ==========================================================================

@@ -6,6 +6,7 @@ import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
 import { TeamCard } from './components/TeamCard';
+import { TeamProfileModal } from './components/TeamProfileModal';
 
 const STORAGE_KEY = 'netvision-lang';
 
@@ -20,6 +21,7 @@ export default function App() {
   const [isDarkNav, setIsDarkNav] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
   const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
+  const [activeTeamIdx, setActiveTeamIdx] = useState<number | null>(null);
   const [isTouch, setIsTouch] = useState(false);
 
   const t = CONTENT[lang];
@@ -451,18 +453,28 @@ export default function App() {
               </div>
 
               <div className="team-grid">
-                {t.teamSection.members.map((member) => (
+                {t.teamSection.members.map((member, idx) => (
                   <TeamCard
                     key={member.handle}
                     member={member}
                     ctaLabel={t.teamSection.ctaLabel}
                     isTouch={isTouch}
+                    onOpenProfile={() => setActiveTeamIdx(idx)}
                   />
                 ))}
               </div>
             </div>
           </section>
         </main>
+
+        {/* Swiss Editorial Monograph Modal for Team Member Profile */}
+        <TeamProfileModal
+          members={t.teamSection.members}
+          activeIndex={activeTeamIdx}
+          lang={lang}
+          onClose={() => setActiveTeamIdx(null)}
+          onSelectIndex={setActiveTeamIdx}
+        />
 
         {/* SECTION 5: FOOTER & LET'S COLLAB (Exact body 3.png asymmetric composition) */}
         <footer className="footer-section" id="contact" aria-labelledby="collab-heading">

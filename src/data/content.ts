@@ -32,6 +32,11 @@ export interface TeamMember {
   role: string;
   handle: string;
   photo: string;
+  mindset: string;
+  motto: string;
+  signature: string;
+  taste: string[];
+  experience: string[];
 }
 
 export interface SiteContent {
@@ -244,7 +249,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       headingSerif: 'Team',
       headingFa: 'تیم ما',
       subtitle: 'تیم کوچک، متمرکز و مستقیم — بدون لایه‌های اضافی بین ایده شما و اجرای نهایی.',
-      ctaLabel: 'شروع همکاری',
+      ctaLabel: 'مشاهده پروفایل و طرز فکر',
       members: [
         {
           index: '۰۱',
@@ -252,6 +257,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'معماری فنی و رشد',
           handle: '@pouya',
           photo: './assets/team-1.webp',
+          mindset:
+            'وب‌سایت برای من دکور دیجیتال نیست؛ زیرساخت فروش و اعتبار برند است. هر پروژه را با یک سؤال شروع می‌کنم: کجا سرعت، ساختار یا اعتماد کاربر می‌شکند؟ تا وقتی آن گلوگاه ریشه‌ای حل نشود و خروجی در عدد واقعی دیده نشود، کار را تمام‌شده نمی‌دانم.',
+          motto: 'جایی که مهندسی به رشد واقعی تبدیل می‌شود.',
+          signature: 'Pouya R.',
+          taste: ['سرعت زیر ۱ ثانیه', 'معماری تمیز بدون افزونه اضافی', 'تصمیم‌گیری داده‌محور'],
+          experience: [
+            'معماری ۲۷ برابر افزایش سرعت داریا سپهر سلامت و موتور جذب لید نمایشگاهی',
+            'طراحی ساختار فروش B2B برای کاتالوگ‌های +۶۰۰ قلمی و صادراتی',
+            'رهبری فنی، رشد و استقرار زیرساخت‌های پایدار در نت‌ویژن (از ۲۰۲۵)',
+          ],
         },
         {
           index: '۰۲',
@@ -259,6 +274,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'طراحی محصول و تجربه کاربری',
           handle: '@helia',
           photo: './assets/team-2.webp',
+          mindset:
+            'طراحی خوب قبل از اینکه خوانده شود، حس می‌شود. وسواس من حذف شلوغی‌ها و ساختن ریتم بصری خلوتی است که کاربر بدون فکر کردن مسیر درست را پیدا کند. به‌جای قالب‌های تکراری، هویت هر برند را در فضا، تایپوگرافی و جزئیات کوچک زنده می‌کنم.',
+          motto: 'سادگیِ حساب‌شده، ماندگارترین فرم لوکس بودن است.',
+          signature: 'Helia R.',
+          taste: ['تایپوگرافی ادیتوریال و گرید سوئیسی', 'میکرواینتراکشن‌های نامحسوس', 'تجربه موبایل در حد اپ نیتیو'],
+          experience: [
+            'طراحی تجربه کاربری پلتفرم ۴ زبانه دویومد / کلینیک‌های بین‌المللی UHIS',
+            'طراحی ویزاردهای تعاملی نوبت‌دهی و ابزارهای کمپینی با نرخ تبدیل بالا',
+            'ساخت سیستم‌های طراحی مونوکروم و اختصاصی برای برندهای B2B و سلامت',
+          ],
         },
         {
           index: '۰۳',
@@ -266,6 +291,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'توسعه و تضمین کیفیت',
           handle: '@parham',
           photo: './assets/team-3.webp',
+          mindset:
+            'جزئیاتی که کاربر نمی‌بیند همان چیزهایی هستند که باعث می‌شوند سایت بی‌نقص حس شود. از تست خودکار تا سازگاری دقیق روی هر مرورگر و گوشی، کار من این است که هیچ ریلیزی با حدس و گمان بالا نرود و سیستم زیر فشار واقعی هم مثل روز اول کار کند.',
+          motto: 'کیفیت یک مرحله پایانی نیست؛ عادت هر کامیت است.',
+          signature: 'Parham A.',
+          taste: ['تست خودکار و ریلیزهای بی‌دردسر', 'کد خوانا و قابل نگهداری', 'پایداری ۱۰۰٪ در موبایل و دسکتاپ'],
+          experience: [
+            'اجرای ۵۷ ریلیز منظم و ۲۷ تست خودکار در پروژه داریا سپهر سلامت',
+            'پیاده‌سازی سیستم انبارداری و فیلتر تخصصی در سامانه هوشمند دیبادین',
+            'مسئول تضمین کیفیت، مستندسازی فنی و پشتیبانی ماهانه پروژه‌ها',
+          ],
         },
         {
           index: '۰۴',
@@ -273,6 +308,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'کارگردانی هنری و مهندسی فرانت‌اند',
           handle: '@parsa',
           photo: './assets/team-4.webp',
+          mindset:
+            'مرز بین غریزه بصری و مهندسی دقیق، جایی است که یک وب‌سایت معمولی به یک اثر ماندگار تبدیل می‌شود. روی حس حرکت، کنتراست، تکسچر و ریتم صفحه وسواس دارم تا هر اسکرول و تعامل، شخصیت متفاوت برند را بدون نیاز به توضیح اضافه منتقل کند.',
+          motto: 'جایی که جسارت بصری، ماندگار می‌شود.',
+          signature: 'Parsa.',
+          taste: ['موشن فیزیکی و ۶۰ فریم‌برثانیه', 'ادیتوریال مونوکروم و WebGL ظریف', 'جزئیات میکرو در سطح Awwwards'],
+          experience: [
+            'کارگردانی هنری و پیاده‌سازی رابط‌های ادیتوریال و تعاملی نت‌ویژن',
+            'ساخت تجربه‌های فرانت‌اند مدرن با React، WebGL و انیمیشن‌های دقیق',
+            'طراحی هویت بصری دیجیتال برای برندهایی که نمی‌خواهند شبیه بقیه باشند',
+          ],
         },
       ],
     },
@@ -437,7 +482,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       headingSerif: 'Team',
       headingFa: '',
       subtitle: 'A tight, senior collective — direct collaboration with the people actually designing and shipping your product.',
-      ctaLabel: 'Get In Touch',
+      ctaLabel: 'Read Profile & Mindset',
       members: [
         {
           index: '01',
@@ -445,6 +490,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'Technical Architecture & Growth',
           handle: '@pouya',
           photo: './assets/team-1.webp',
+          mindset:
+            'A website is never digital decoration—it is sales infrastructure and brand authority. Every project starts with one question: where do speed, structure, or trust break down? Until that bottleneck is solved at the root and reflected in real numbers, the work is not done.',
+          motto: 'Where engineering turns into measurable growth.',
+          signature: 'Pouya R.',
+          taste: ['Sub-second performance', 'Lean zero-bloat systems', 'Data-backed architecture'],
+          experience: [
+            'Architected 27× speed acceleration & exhibition lead engine for Daria Sepehr',
+            'Designed B2B catalog infrastructure for 600+ technical SKUs & export teams',
+            'Leading technical architecture & growth at NetVision Studio (Est. 2025)',
+          ],
         },
         {
           index: '02',
@@ -452,6 +507,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'Product Design & UX',
           handle: '@helia',
           photo: './assets/team-2.webp',
+          mindset:
+            'Good design is felt before a single word is read. My obsession is stripping away noise and shaping quiet visual rhythm so users move effortlessly. Instead of recycled templates, every brand’s identity lives in spacing, typography, and unseen details.',
+          motto: 'Intentional simplicity is the sharpest form of luxury.',
+          signature: 'Helia R.',
+          taste: ['Editorial typography & Swiss grids', 'Invisible micro-interactions', 'Native-grade mobile UX'],
+          experience: [
+            'Led UX for the 4-language Doyomed / UHIS International Clinics platform',
+            'Designed interactive multi-clinic booking wizards & high-converting campaign flows',
+            'Crafted bespoke monochrome design systems for healthcare & B2B brands',
+          ],
         },
         {
           index: '03',
@@ -459,6 +524,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'Engineering & QA',
           handle: '@parham',
           photo: './assets/team-3.webp',
+          mindset:
+            'The details users never consciously notice are exactly what make software feel effortless. From automated test suites to exact cross-device fidelity, my focus is ensuring zero releases ship on guesswork and every system holds up under real traffic.',
+          motto: 'Quality isn’t a final phase—it’s a habit in every commit.',
+          signature: 'Parham A.',
+          taste: ['Automated QA & calm releases', 'Maintainable clean code', '100% mobile & desktop reliability'],
+          experience: [
+            'Delivered 57 production releases & 27 automated tests for Daria Sepehr',
+            'Engineered live inventory & technical filtering for Dibadin Smart Platform',
+            'Owning QA discipline, technical documentation & monthly retainers',
+          ],
         },
         {
           index: '04',
@@ -466,6 +541,16 @@ export const CONTENT: Record<Lang, SiteContent> = {
           role: 'Art Direction & Creative Frontend',
           handle: '@parsa',
           photo: './assets/team-4.webp',
+          mindset:
+            'Operating in the space between visual instinct and engineering precision. I obsess over motion feel, contrast, texture, and pacing so every scroll and interaction communicates a brand’s edge before anyone explains it.',
+          motto: 'Where bold becomes permanent.',
+          signature: 'Parsa.',
+          taste: ['60fps tactile physics motion', 'Monochrome editorial & subtle WebGL', 'Awwwards-level micro craft'],
+          experience: [
+            'Art direction & interactive frontend architecture for NetVision Studio',
+            'Crafting modern React, WebGL & bespoke motion experiences',
+            'Building digital identities for brands that refuse to be background noise',
+          ],
         },
       ],
     },
