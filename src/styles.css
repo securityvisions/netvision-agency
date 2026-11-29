@@ -765,40 +765,76 @@ html[lang='en'] .hero-lead {
 }
 
 /* ==========================================================================
-   Section 3: SERVICES (Exact body 2.png — 3x2 Postage Stamps w/ Illustrations)
+   Section 3: SERVICES — 2-Row Editorial Bento Postage Stamps
    ========================================================================== */
 
 .services-section {
-  padding-block: clamp(92px, 11.5vw, 164px);
+  padding-block: clamp(88px, 11vw, 156px);
 }
 
-.services-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1.62fr) minmax(0, 0.78fr);
-  align-items: center;
-  gap: clamp(32px, 4.8vw, 76px);
+.services-header {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: clamp(28px, 3.6vw, 44px);
+  border-bottom: 1px solid var(--border-hairline);
 }
 
-.services-stamps-grid {
+.services-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.services-display-title {
+  font-family: var(--font-en);
+  font-weight: 400;
+  font-size: clamp(3.2rem, 6.2vw, 5.8rem);
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+  color: #FFFFFF;
+  user-select: none;
+}
+
+.services-count-tag {
+  font-family: var(--font-en);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  color: var(--text-silver);
+}
+
+/* 2-row 12-col editorial bento: Row 1 (6 + 3 + 3), Row 2 (3 + 3 + 6) */
+.services-bento-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(14px, 1.8vw, 22px);
+  margin-top: clamp(32px, 4vw, 52px);
 }
 
 .stamp-card {
-  --r: 4.3px;
-  --step: 13.5px;
+  --r: 4.5px;
+  --step: 14px;
+  grid-column: span 3;
   position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: #FFFFFF;
-  color: #09090B;
+  background-color: #FAF9F5;
+  color: #111113;
   overflow: hidden;
-  transition: transform 240ms var(--ease-out);
+  min-height: 390px;
+  transition: transform 260ms var(--ease-out);
 }
 
-/* Perforated semicircular cutouts over BOTH white top & illustration bottom */
+/* Wide split stamp (01 & 06) — side-by-side paper + full-bleed art */
+.stamp-card--wide {
+  grid-column: span 6;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+}
+
+/* Crisp perforated semicircular cutouts around all 4 edges */
 .stamp-card::after {
   content: '';
   position: absolute;
@@ -811,10 +847,10 @@ html[lang='en'] .hero-lead {
     radial-gradient(circle at 0 50%, #000000 var(--r), transparent calc(var(--r) + 0.6px)),
     radial-gradient(circle at 100% 50%, #000000 var(--r), transparent calc(var(--r) + 0.6px));
   background-size:
-    var(--step) 10px,
-    var(--step) 10px,
-    10px var(--step),
-    10px var(--step);
+    var(--step) 11px,
+    var(--step) 11px,
+    11px var(--step),
+    11px var(--step);
   background-position:
     top center,
     bottom center,
@@ -839,63 +875,76 @@ html[lang='en'] .hero-lead {
 .stamp-top {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 22px 18px 18px;
-  min-height: 174px;
-  background: #FFFFFF;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 22px 22px;
+  background: #FAF9F5;
+}
+
+.stamp-meta-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stamp-mark {
+  width: 22px;
+  height: 22px;
+  color: #111113;
+  flex-shrink: 0;
 }
 
 .stamp-num {
-  font-size: 0.82rem;
-  font-weight: 600;
-  color: #71717A;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(9, 9, 11, 0.1);
+  font-family: var(--font-hero);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1;
+  color: #111113;
+  letter-spacing: -0.04em;
+}
+
+.stamp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .stamp-title {
-  font-size: clamp(0.95rem, 1.15vw, 1.06rem);
+  font-size: clamp(1.04rem, 1.25vw, 1.2rem);
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.38;
   color: #09090B;
 }
 
+.stamp-card--wide .stamp-title {
+  font-size: clamp(1.2rem, 1.6vw, 1.45rem);
+}
+
 .stamp-desc {
-  font-size: 0.82rem;
-  line-height: 1.68;
-  color: #3F3F46;
+  font-size: 0.84rem;
+  line-height: 1.72;
+  color: #52525B;
 }
 
 .stamp-art {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3.15;
+  height: 196px;
   overflow: hidden;
-  background: #4E5E3E;
+  background: #222422;
+}
+
+.stamp-card--wide .stamp-art {
+  height: 100%;
+  min-height: 100%;
 }
 
 .stamp-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 320ms var(--ease-out);
-}
-
-.services-title-col {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* Inter tight tracking matching body 2.png */
-.services-display-title {
-  font-family: var(--font-en);
-  font-weight: 400;
-  font-size: clamp(3.5rem, 6.8vw, 6.4rem);
-  line-height: 0.95;
-  letter-spacing: -0.065em;
-  color: #E4E4E7;
-  user-select: none;
+  transition: transform 340ms var(--ease-out);
 }
 
 /* ==========================================================================
@@ -1844,18 +1893,18 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
     margin-inline: auto;
   }
 
-  .services-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
+  .services-bento-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .services-title-col {
-    order: -1;
-    justify-content: flex-start;
+  .stamp-card {
+    grid-column: span 1;
+    min-height: 360px;
   }
 
-  .services-display-title {
-    font-size: clamp(3rem, 9vw, 4.8rem);
+  .stamp-card--wide {
+    grid-column: span 2;
+    min-height: 320px;
   }
 }
 
@@ -1957,14 +2006,27 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 }
 
 @media (max-width: 720px) {
-  .services-stamps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+  .services-bento-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .stamp-card,
+  .stamp-card--wide {
+    grid-column: span 1;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
   }
 
   .stamp-top {
-    padding: 18px 14px 14px;
-    min-height: 158px;
+    padding: 20px 18px 18px;
+  }
+
+  .stamp-art,
+  .stamp-card--wide .stamp-art {
+    height: 190px;
+    min-height: 190px;
   }
 
   .floating-nav {

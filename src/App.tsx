@@ -309,18 +309,54 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 3: SERVICES (Exact body 2.png — 3x2 Postage Stamps w/ illustrations + Services) */}
+          {/* SECTION 3: SERVICES — 2-Row Editorial Bento Postage Stamps */}
           <section className="section services-section" id="services" aria-labelledby="services-heading">
             <div className="container">
-              <div className="services-layout" dir="ltr">
-                <div className="services-stamps-grid" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-                  {t.services.items.map((srv) => (
-                    <article className="stamp-card reveal" key={srv.num}>
+              <div className="services-header reveal">
+                <div className="section-eyebrow">
+                  <span className="eyebrow-dot" aria-hidden="true" />
+                  <span>{lang === 'fa' ? 'خدمات تخصصی استودیو' : 'Studio Capabilities'}</span>
+                </div>
+                <div className="services-header-row">
+                  <h2 className="services-display-title" id="services-heading" dir="ltr">
+                    Services
+                  </h2>
+                  <span className="services-count-tag" dir="ltr">
+                    01 — 06
+                  </span>
+                </div>
+              </div>
+
+              <div className="services-bento-grid">
+                {t.services.items.map((srv, idx) => {
+                  const isWide = idx === 0 || idx === 5;
+                  return (
+                    <article
+                      className={`stamp-card${isWide ? ' stamp-card--wide' : ''} reveal`}
+                      key={srv.num}
+                    >
                       <div className="stamp-top">
-                        <span className="stamp-num">{srv.num}</span>
-                        <h3 className="stamp-title">{srv.title}</h3>
-                        <p className="stamp-desc">{srv.desc}</p>
+                        <div className="stamp-meta-bar">
+                          <svg
+                            className="stamp-mark"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            aria-hidden="true"
+                          >
+                            <circle cx="9.5" cy="9.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                            <circle cx="14.5" cy="9.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                            <circle cx="9.5" cy="14.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                            <circle cx="14.5" cy="14.5" r="3.2" stroke="currentColor" strokeWidth="1.6" />
+                          </svg>
+                          <span className="stamp-num">{srv.num}</span>
+                        </div>
+
+                        <div className="stamp-copy">
+                          <h3 className="stamp-title">{srv.title}</h3>
+                          <p className="stamp-desc">{srv.desc}</p>
+                        </div>
                       </div>
+
                       <div className="stamp-art" aria-hidden="true">
                         <img
                           src={srv.image}
@@ -332,14 +368,8 @@ export default function App() {
                         />
                       </div>
                     </article>
-                  ))}
-                </div>
-
-                <div className="services-title-col reveal">
-                  <h2 className="services-display-title" id="services-heading" dir="ltr">
-                    Services
-                  </h2>
-                </div>
+                  );
+                })}
               </div>
             </div>
           </section>
