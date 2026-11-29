@@ -81,7 +81,7 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
                 type="button"
                 className="mono-icon-btn"
                 onClick={() => {
-                  void playSound('navigation.backward', { volume: 0.65 });
+                  void playSound('interaction.subtle', { volume: 0.65 });
                   onSelectIndex(prevIdx);
                 }}
                 aria-label={isFa ? 'نفر قبلی' : 'Previous member'}
@@ -92,7 +92,7 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
                 type="button"
                 className="mono-icon-btn"
                 onClick={() => {
-                  void playSound('navigation.forward', { volume: 0.65 });
+                  void playSound('interaction.subtle', { volume: 0.65 });
                   onSelectIndex(nextIdx);
                 }}
                 aria-label={isFa ? 'نفر بعدی' : 'Next member'}
@@ -168,7 +168,7 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
                   className={`mono-dot-btn${idx === activeIndex ? ' is-active' : ''}`}
                   onClick={() => {
                     if (idx !== activeIndex) {
-                      void playSound('navigation.tab', { volume: 0.65 });
+                      void playSound('interaction.subtle', { volume: 0.62 });
                     }
                     onSelectIndex(idx);
                   }}

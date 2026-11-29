@@ -9,8 +9,8 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <SensoryUIProvider
       config={{
         enabled: true,
-        theme: 'soft',
-        volume: 0.30,
+        theme: 'crisp',
+        volume: 0.22,
         reducedMotion: 'inherit',
       }}
     >

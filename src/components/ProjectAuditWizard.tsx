@@ -225,7 +225,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary"
-            onClick={() => void playSound('notification.success', { volume: 0.85 })}
+            onClick={() => void playSound('interaction.confirm', { volume: 0.85 })}
           >
             <span>{isFa ? 'ارسال مستقیم در واتساپ' : 'Send Brief via WhatsApp'}</span>
             <span className="btn-arrow" aria-hidden="true">
@@ -236,7 +236,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
           <a
             href={mailtoUrl}
             className="btn btn-secondary"
-            onClick={() => void playSound('notification.success', { volume: 0.8 })}
+            onClick={() => void playSound('interaction.confirm', { volume: 0.8 })}
           >
             <span>{isFa ? 'ارسال با ایمیل' : 'Send via Email'}</span>
             <span className="btn-arrow" aria-hidden="true">

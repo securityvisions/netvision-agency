@@ -57,10 +57,14 @@ export const OdometerCounter: React.FC<OdometerCounterProps> = ({ value, classNa
 
         return (
           <span className="odo-digit-window" key={`${idx}-${ch}`} aria-hidden="true">
+            {/* Invisible ghost of the exact target glyph so narrow Persian digits keep natural kerning */}
+            <span className="odo-digit-sizer">{ch}</span>
             <span
               className="odo-digit-reel"
               style={{
-                transform: active ? `translateY(-${target * 10}%)` : 'translateY(0%)',
+                transform: active
+                  ? `translate(-50%, -${target * 10}%)`
+                  : 'translate(-50%, 0%)',
                 transitionDelay: `${idx * 70}ms`,
               }}
             >

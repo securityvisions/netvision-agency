@@ -37,7 +37,7 @@ export const WorkShowcase: React.FC<WorkShowcaseProps> = ({
 
   const handleSelectProject = (idx: number) => {
     if (idx !== activeIdx) {
-      void playSound('navigation.tab', { volume: 0.72 });
+      void playSound('interaction.tap', { volume: 0.72 });
     }
     onSelectProject(idx);
     setActiveShotIdx(0);

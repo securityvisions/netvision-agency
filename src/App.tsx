@@ -21,7 +21,6 @@ import { TeamProfileModal } from './components/TeamProfileModal';
 import { useSensoryUI } from './lib/sensory-ui';
 
 const STORAGE_KEY = 'netvision-lang';
-const SOUND_MUTED_KEY = 'netvision-sound-muted';
 
 function getInitialLang(): Lang {
   if (typeof window === 'undefined') return 'fa';
@@ -40,72 +39,46 @@ export default function App() {
   const [auditWizardOpen, setAuditWizardOpen] = useState(false);
   const [auditInitialTopic, setAuditInitialTopic] = useState<string | undefined>(undefined);
   const [isTouch, setIsTouch] = useState(false);
-  const { playSound, muted, setMuted } = useSensoryUI();
-
-  // Hydrate persisted sound mute preference
-  useEffect(() => {
-    try {
-      const savedMute = window.localStorage.getItem(SOUND_MUTED_KEY);
-      if (savedMute === '1') setMuted(true);
-    } catch {
-      // ignore storage errors
-    }
-  }, [setMuted]);
-
-  const toggleSound = () => {
-    const nextMuted = !muted;
-    setMuted(nextMuted);
-    try {
-      window.localStorage.setItem(SOUND_MUTED_KEY, nextMuted ? '1' : '0');
-    } catch {
-      // ignore storage errors
-    }
-    if (!nextMuted) {
-      // Unmute confirmation pulse (deferred one tick so provider state updates)
-      window.setTimeout(() => {
-        void playSound('interaction.toggle', { volume: 0.78 });
-      }, 20);
-    }
-  };
+  const { playSound } = useSensoryUI();
 
   const openAuditWizard = (topic?: string) => {
-    void playSound('overlay.open', { volume: 0.78 });
+    void playSound('interaction.tap', { volume: 0.72 });
     setAuditInitialTopic(topic);
     setAuditWizardOpen(true);
   };
 
   const closeAuditWizard = () => {
-    void playSound('overlay.close', { volume: 0.68 });
+    void playSound('interaction.subtle', { volume: 0.55 });
     setAuditWizardOpen(false);
   };
 
   const openCaseStudy = (project: ProjectItem) => {
-    void playSound('overlay.open', { volume: 0.78 });
+    void playSound('interaction.tap', { volume: 0.72 });
     setCaseStudyProject(project);
   };
 
   const closeCaseStudy = () => {
-    void playSound('overlay.close', { volume: 0.68 });
+    void playSound('interaction.subtle', { volume: 0.55 });
     setCaseStudyProject(null);
   };
 
   const openTeamProfile = (idx: number) => {
-    void playSound('overlay.open', { volume: 0.78 });
+    void playSound('interaction.tap', { volume: 0.72 });
     setActiveTeamIdx(idx);
   };
 
   const closeTeamProfile = () => {
-    void playSound('overlay.close', { volume: 0.68 });
+    void playSound('interaction.subtle', { volume: 0.55 });
     setActiveTeamIdx(null);
   };
 
   const openLightbox = (shotIdx: number) => {
-    void playSound('overlay.open', { volume: 0.75 });
+    void playSound('interaction.tap', { volume: 0.7 });
     setLightboxIdx(shotIdx);
   };
 
   const closeLightbox = () => {
-    void playSound('overlay.close', { volume: 0.65 });
+    void playSound('interaction.subtle', { volume: 0.55 });
     setLightboxIdx(null);
   };
 
@@ -205,14 +178,14 @@ export default function App() {
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
-  }, []);
+  }, [lang]);
 
   const toggleLang = () => {
-    void playSound('interaction.toggle', { volume: 0.75 });
+    void playSound('interaction.tap', { volume: 0.68 });
     setLang((prev) => (prev === 'fa' ? 'en' : 'fa'));
   };
 
-  const playNavTap = () => void playSound('navigation.tab', { volume: 0.52 });
+  const playNavTap = () => void playSound('interaction.subtle', { volume: 0.55 });
 
   return (
     <ClickSpark
@@ -270,43 +243,6 @@ export default function App() {
               aria-label={t.nav.toggleAria}
             >
               {t.nav.toggleLabel}
-            </button>
-            <button
-              type="button"
-              className={`sound-toggle${muted ? ' is-muted' : ''}`}
-              onClick={toggleSound}
-              aria-pressed={!muted}
-              aria-label={
-                lang === 'fa'
-                  ? muted
-                    ? 'فعال‌سازی صدای تعاملی سایت'
-                    : 'بی‌صدا کردن افکت‌های سایت'
-                  : muted
-                    ? 'Unmute interface sounds'
-                    : 'Mute interface sounds'
-              }
-              title={
-                lang === 'fa'
-                  ? muted
-                    ? 'صدا خاموش'
-                    : 'صدا روشن'
-                  : muted
-                    ? 'Sound Off'
-                    : 'Sound On'
-              }
-            >
-              {muted ? (
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9.5 4.8 5.6 8H3.2v4h2.4l3.9 3.2V4.8Z" />
-                  <path d="m13.5 7.5 4 5m0-5-4 5" />
-                </svg>
-              ) : (
-                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9.5 4.8 5.6 8H3.2v4h2.4l3.9 3.2V4.8Z" />
-                  <path d="M13 7.4a3.8 3.8 0 0 1 0 5.2" />
-                  <path d="M15.4 5.2a6.8 6.8 0 0 1 0 9.6" />
-                </svg>
-              )}
             </button>
           </nav>
         </header>
@@ -439,7 +375,7 @@ export default function App() {
                   return (
                     <article
                       className={`stamp-card${isWide ? ' stamp-card--wide' : ''} reveal`}
-                      key={srv.num}
+                      key={idx}
                     >
                       <div className="stamp-top">
                         <div className="stamp-meta-bar">
@@ -515,9 +451,9 @@ export default function App() {
               </div>
 
               <div className="approach-spotlight-grid">
-                {t.approach.items.map((col) => (
+                {t.approach.items.map((col, idx) => (
                   <SpotlightCard
-                    key={col.num}
+                    key={idx}
                     className="approach-spotlight-card reveal"
                     spotlightColor="rgba(255, 255, 255, 0.14)"
                     borderGlow={0.75}
@@ -553,8 +489,8 @@ export default function App() {
                     sublabel={t.approach.folderSublabel}
                     trigger={isTouch ? 'click' : 'hover'}
                     onOpenChange={(isOpen) =>
-                      void playSound(isOpen ? 'overlay.expand' : 'overlay.collapse', {
-                        volume: isOpen ? 0.5 : 0.38,
+                      void playSound(isOpen ? 'interaction.tap' : 'interaction.subtle', {
+                        volume: isOpen ? 0.58 : 0.42,
                       })
                     }
                     onSelect={() => void playSound('interaction.subtle', { volume: 0.55 })}
@@ -679,7 +615,7 @@ export default function App() {
                         type="button"
                         className="work-lightbox-btn"
                         onClick={() => {
-                          void playSound('navigation.backward', { volume: 0.65 });
+                          void playSound('interaction.subtle', { volume: 0.62 });
                           setLightboxIdx(
                             (lightboxIdx - 1 + currentGallery.length) % currentGallery.length
                           );
@@ -692,7 +628,7 @@ export default function App() {
                         type="button"
                         className="work-lightbox-btn"
                         onClick={() => {
-                          void playSound('navigation.forward', { volume: 0.65 });
+                          void playSound('interaction.subtle', { volume: 0.62 });
                           setLightboxIdx((lightboxIdx + 1) % currentGallery.length);
                         }}
                         aria-label="Next screenshot"
@@ -943,7 +879,7 @@ export default function App() {
                   <a
                     href="#top"
                     className="back-to-top"
-                    onClick={() => void playSound('navigation.backward', { volume: 0.55 })}
+                    onClick={() => void playSound('interaction.subtle', { volume: 0.55 })}
                   >
                     {t.footer.backToTop}
                   </a>

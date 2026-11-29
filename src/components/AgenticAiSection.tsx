@@ -183,11 +183,9 @@ export const AgenticAiSection: React.FC<AgenticAiSectionProps> = ({ lang, onOpen
   const scenarios = SCENARIOS[lang];
 
   const handleComposerSound = (event: 'pick' | 'clear' | 'voice' | 'model' | 'send') => {
-    if (event === 'send') void playSound('notification.success', { volume: 0.78 });
-    else if (event === 'pick') void playSound('interaction.tap', { volume: 0.65 });
-    else if (event === 'voice') void playSound('overlay.open', { volume: 0.68 });
-    else if (event === 'model') void playSound('interaction.toggle', { volume: 0.6 });
-    else void playSound('overlay.close', { volume: 0.55 });
+    if (event === 'send') void playSound('interaction.confirm', { volume: 0.82 });
+    else if (event === 'pick' || event === 'voice') void playSound('interaction.tap', { volume: 0.68 });
+    else void playSound('interaction.subtle', { volume: 0.55 });
   };
 
   const handleSend = (payload: { text: string; action: ActionId | null; model: string }) => {
@@ -334,7 +332,7 @@ export const AgenticAiSection: React.FC<AgenticAiSectionProps> = ({ lang, onOpen
                   type="button"
                   className="agentic-receipt-clear"
                   onClick={() => {
-                    void playSound('overlay.close', { volume: 0.5 });
+                    void playSound('interaction.subtle', { volume: 0.5 });
                     setExecution(null);
                   }}
                   aria-label={isFa ? 'بستن نتیجه' : 'Dismiss result'}

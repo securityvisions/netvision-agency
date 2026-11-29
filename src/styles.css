@@ -295,52 +295,6 @@ html[lang='en'] .nav-link {
   }
 }
 
-.sound-toggle {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 26px;
-  height: 26px;
-  padding: 0;
-  border-radius: 999px;
-  border: 1px solid currentColor;
-  background: transparent;
-  color: inherit;
-  opacity: 0.85;
-  flex-shrink: 0;
-  transition:
-    opacity 160ms ease,
-    background-color 160ms ease,
-    color 160ms ease,
-    transform 120ms var(--ease-out);
-}
-
-.sound-toggle svg {
-  width: 13px;
-  height: 13px;
-}
-
-.sound-toggle.is-muted {
-  opacity: 0.48;
-  border-style: dashed;
-}
-
-.sound-toggle:active {
-  transform: scale(0.93);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .sound-toggle:hover {
-    opacity: 1;
-    background: currentColor;
-    color: var(--bg-hero);
-  }
-  .site-header.is-dark .sound-toggle:hover {
-    background: #FFFFFF;
-    color: #000000;
-  }
-}
-
 /* ==========================================================================
    Section 1: HERO (Exact Hero.jpg — Geist -0.11em + motion-blurred horse)
    ========================================================================== */
@@ -437,18 +391,28 @@ html[lang='en'] .hero-meta {
   padding-block: clamp(12px, 2.5vh, 32px);
 }
 
-/* Exact Geist Medium -11% tracking matching Figcraft frame 2 */
+/* Exact Geist Medium -11% tracking — Frosted Architectural Glass Display */
 .hero-brand {
   font-family: var(--font-hero);
   font-weight: 500;
   font-size: clamp(4.2rem, 21.5vw, 22.5rem);
   line-height: 0.86;
   letter-spacing: -0.105em;
-  color: #FFFFFF;
   text-align: center;
   user-select: none;
-  text-shadow: 0 4px 36px rgba(20, 22, 26, 0.14);
   padding-inline: 0.04em;
+  color: rgba(255, 255, 255, 0.56);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(255, 255, 255, 0.28) 54%,
+    rgba(255, 255, 255, 0.62) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.58);
+  filter: drop-shadow(0 10px 34px rgba(15, 18, 24, 0.16));
 }
 
 .hero-bottom {
@@ -3831,23 +3795,38 @@ html[lang='en'] .cs-metric-val {
   line-height: 1;
   font-family: var(--font-fa);
   font-feature-settings: 'ss02' 1;
+  letter-spacing: -0.02em;
 }
 
 html[lang='en'] .odo-wrap {
   font-family: var(--font-hero);
+  letter-spacing: -0.04em;
 }
 
 .odo-digit-window {
-  display: inline-block;
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
   height: 1.06em;
   overflow: hidden;
   vertical-align: bottom;
-  margin-inline: -0.02em;
+}
+
+.odo-digit-sizer {
+  visibility: hidden;
+  display: inline-block;
+  line-height: 1.06em;
+  pointer-events: none;
 }
 
 .odo-digit-reel {
+  position: absolute;
+  top: 0;
+  left: 50%;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  width: max-content;
   transition: transform 950ms cubic-bezier(0.22, 1, 0.36, 1);
   will-change: transform;
 }
@@ -3856,6 +3835,7 @@ html[lang='en'] .odo-wrap {
   display: block;
   height: 1.06em;
   line-height: 1.06em;
+  text-align: center;
 }
 
 .odo-static {

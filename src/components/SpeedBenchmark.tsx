@@ -72,7 +72,7 @@ export const SpeedBenchmark: React.FC<SpeedBenchmarkProps> = ({ lang, onOpenAudi
             className={`benchmark-tab${!isAfter ? ' is-active' : ''}`}
             onClick={() => {
               if (mode !== 'before') {
-                void playSound('interaction.toggle', { volume: 0.62 });
+                void playSound('interaction.subtle', { volume: 0.65 });
                 setMode('before');
               }
             }}
@@ -86,7 +86,7 @@ export const SpeedBenchmark: React.FC<SpeedBenchmarkProps> = ({ lang, onOpenAudi
             className={`benchmark-tab${isAfter ? ' is-active' : ''}`}
             onClick={() => {
               if (mode !== 'after') {
-                void playSound('notification.success', { volume: 0.65 });
+                void playSound('interaction.confirm', { volume: 0.78 });
                 setMode('after');
               }
             }}

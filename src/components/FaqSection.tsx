@@ -80,8 +80,8 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => {
-                      void playSound(isOpen ? 'overlay.collapse' : 'overlay.expand', {
-                        volume: isOpen ? 0.55 : 0.68,
+                      void playSound(isOpen ? 'interaction.subtle' : 'interaction.tap', {
+                        volume: isOpen ? 0.52 : 0.68,
                       });
                       setOpenIdx(isOpen ? null : idx);
                     }}
