@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { CONTENT, type Lang } from './data/content';
-import { WorkMockup } from './components/WorkMockup';
+import FlexCarousel from './components/reactbits/FlexCarousel';
 import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
+import ClickSpark from './components/reactbits/ClickSpark';
+import SpotlightCard from './components/reactbits/SpotlightCard';
 
 const STORAGE_KEY = 'netvision-lang';
 
@@ -16,9 +18,23 @@ export default function App() {
   const [lang, setLang] = useState<Lang>(getInitialLang);
   const [isDarkNav, setIsDarkNav] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('');
+  const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
   const [isTouch, setIsTouch] = useState(false);
 
   const t = CONTENT[lang];
+
+  const carouselItems = useMemo(
+    () =>
+      t.work.items.map((item) => ({
+        src: item.poster,
+        alt: item.title,
+        title: item.title,
+        subtitle: item.industry,
+      })),
+    [t.work.items]
+  );
+
+  const currentProject = t.work.items[activeWorkIdx] ?? t.work.items[0];
 
   useEffect(() => {
     const html = document.documentElement;
@@ -82,7 +98,7 @@ export default function App() {
           }
         }
       },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
+      { threshold: 0.08, rootMargin: '0px 0px -24px 0px' }
     );
     els.forEach((el) => obs.observe(el));
     return () => obs.disconnect();
@@ -91,361 +107,418 @@ export default function App() {
   const toggleLang = () => setLang((prev) => (prev === 'fa' ? 'en' : 'fa'));
 
   return (
-    <div className="page-shell">
-      {/* Floating Top Glass Tab -> Dark Pill on Scroll (Exact Hero.jpg) */}
-      <header className={`site-header${isDarkNav ? ' is-dark' : ''}`}>
-        <nav className="floating-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
-          <a href="#work" className={`nav-link${activeSection === 'work' ? ' is-active' : ''}`}>
-            {t.nav.work}
-          </a>
-          <a href="#services" className={`nav-link${activeSection === 'services' ? ' is-active' : ''}`}>
-            {t.nav.services}
-          </a>
-          <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`}>
-            {t.nav.approach}
-          </a>
-          <a href="#contact" className={`nav-link${activeSection === 'contact' ? ' is-active' : ''}`}>
-            {t.nav.contact}
-          </a>
-          <span className="nav-divider" aria-hidden="true" />
-          <button
-            type="button"
-            className="lang-toggle"
-            onClick={toggleLang}
-            aria-label={t.nav.toggleAria}
-          >
-            {t.nav.toggleLabel}
-          </button>
-        </nav>
-      </header>
+    <ClickSpark
+      sparkColor="#ffffff"
+      sparkSize={8}
+      sparkRadius={16}
+      sparkCount={7}
+      duration={320}
+      easing="ease-out"
+      disabled={isTouch}
+    >
+      <div className="page-shell">
+        {/* Subtle monochrome editorial film grain */}
+        <div className="film-grain" aria-hidden="true" />
 
-      <main>
-        {/* SECTION 1: HERO (Exact Hero.jpg — Geist display + motion-blurred horse) */}
-        <section className="hero" id="top" aria-label="NetVision Studio Hero">
-          <div className="hero-media" aria-hidden="true">
-            <picture>
-              <source srcSet="./assets/hero-horse.webp" type="image/webp" />
-              <img
-                src="./assets/hero-horse.jpg"
-                alt=""
-                className="hero-bg-img"
-                width={1000}
-                height={1250}
-                decoding="async"
-                fetchPriority="high"
-              />
-            </picture>
-            <div className="hero-mist" />
-          </div>
+        {/* Floating Top Glass Tab -> Dark Pill on Scroll (Exact Hero.jpg) */}
+        <header className={`site-header${isDarkNav ? ' is-dark' : ''}`}>
+          <nav className="floating-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
+            <a href="#work" className={`nav-link${activeSection === 'work' ? ' is-active' : ''}`}>
+              {t.nav.work}
+            </a>
+            <a href="#services" className={`nav-link${activeSection === 'services' ? ' is-active' : ''}`}>
+              {t.nav.services}
+            </a>
+            <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`}>
+              {t.nav.approach}
+            </a>
+            <a href="#contact" className={`nav-link${activeSection === 'contact' ? ' is-active' : ''}`}>
+              {t.nav.contact}
+            </a>
+            <span className="nav-divider" aria-hidden="true" />
+            <button
+              type="button"
+              className="lang-toggle"
+              onClick={toggleLang}
+              aria-label={t.nav.toggleAria}
+            >
+              {t.nav.toggleLabel}
+            </button>
+          </nav>
+        </header>
 
-          <div className="hero-inner">
-            <div className="hero-meta">
-              <span className="hero-meta-item">{t.hero.studioLabel}</span>
-              <span className="hero-meta-item hero-status">
-                <span className="status-dot" aria-hidden="true" />
-                {t.hero.statusLabel}
-              </span>
+        <main>
+          {/* SECTION 1: HERO (Exact Hero.jpg — Geist display + motion-blurred horse) */}
+          <section className="hero" id="top" aria-label="NetVision Studio Hero">
+            <div className="hero-media" aria-hidden="true">
+              <picture>
+                <source srcSet="./assets/hero-horse.webp" type="image/webp" />
+                <img
+                  src="./assets/hero-horse.jpg"
+                  alt=""
+                  className="hero-bg-img"
+                  width={1000}
+                  height={1250}
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </picture>
+              <div className="hero-mist" />
             </div>
 
-            <div className="hero-brand-wrap">
-              <h1 className="hero-brand" dir="ltr">
-                Netvision
-              </h1>
-            </div>
-
-            <div className="hero-bottom">
-              <p className="hero-lead">{t.hero.lead}</p>
-
-              <div className="hero-cta-wrap">
-                <Magnet padding={44} magnetStrength={5} maxOffset={12} disabled={isTouch}>
-                  <a href="#work" className="hero-cta">
-                    <span className="hero-cta-pill">{t.hero.cta}</span>
-                    <span className="hero-cta-arrow" aria-hidden="true">
-                      ↓
-                    </span>
-                  </a>
-                </Magnet>
+            <div className="hero-inner">
+              <div className="hero-meta">
+                <span className="hero-meta-item">{t.hero.studioLabel}</span>
+                <span className="hero-meta-item hero-status">
+                  <span className="status-dot" aria-hidden="true" />
+                  {t.hero.statusLabel}
+                </span>
               </div>
 
-              <div className="hero-bottom-spacer" aria-hidden="true" />
-            </div>
-          </div>
-        </section>
-
-        {/* SECTION 2: SELECTED WORK */}
-        <section className="section work-section" id="work" aria-labelledby="work-heading">
-          <div className="container">
-            <div className="section-header reveal">
-              <div className="section-eyebrow">
-                <span className="eyebrow-dot" aria-hidden="true" />
-                <span>{t.work.eyebrow}</span>
+              <div className="hero-brand-wrap">
+                <h1 className="hero-brand" dir="ltr">
+                  Netvision
+                </h1>
               </div>
-              <div className="section-heading-row">
-                <h2 className="section-title" id="work-heading">
-                  {lang === 'fa' ? (
-                    t.work.headingFa
-                  ) : (
-                    <span className="editorial-pair" dir="ltr">
+
+              <div className="hero-bottom">
+                <p className="hero-lead">{t.hero.lead}</p>
+
+                <div className="hero-cta-wrap">
+                  <Magnet padding={44} magnetStrength={5} maxOffset={12} disabled={isTouch}>
+                    <a href="#work" className="hero-cta">
+                      <span className="hero-cta-pill">{t.hero.cta}</span>
+                      <span className="hero-cta-arrow" aria-hidden="true">
+                        ↓
+                      </span>
+                    </a>
+                  </Magnet>
+                </div>
+
+                <div className="hero-bottom-spacer" aria-hidden="true" />
+              </div>
+            </div>
+          </section>
+
+          {/* SECTION 2: SELECTED WORK — WebGL Liquid-Glass FlexCarousel + Synced Editorial Ledger */}
+          <section className="section work-section" id="work" aria-labelledby="work-heading">
+            <div className="container">
+              <div className="section-header reveal">
+                <div className="section-eyebrow">
+                  <span className="eyebrow-dot" aria-hidden="true" />
+                  <span>{t.work.eyebrow}</span>
+                </div>
+                <div className="section-heading-row">
+                  <h2 className="section-title" id="work-heading">
+                    {lang === 'fa' ? (
+                      t.work.headingFa
+                    ) : (
+                      <span className="editorial-pair" dir="ltr">
+                        <span className="pair-sans">{t.work.headingSans}</span>
+                        <em className="pair-serif">{t.work.headingSerif}</em>
+                      </span>
+                    )}
+                  </h2>
+                  {lang === 'fa' && (
+                    <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
                       <span className="pair-sans">{t.work.headingSans}</span>
                       <em className="pair-serif">{t.work.headingSerif}</em>
                     </span>
                   )}
-                </h2>
-                {lang === 'fa' && (
-                  <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
-                    <span className="pair-sans">{t.work.headingSans}</span>
-                    <em className="pair-serif">{t.work.headingSerif}</em>
-                  </span>
-                )}
+                </div>
               </div>
             </div>
 
-            <ol className="work-list">
-              {t.work.items.map((item) => (
-                <li className="work-item reveal" key={item.id}>
-                  <article className="work-row">
-                    <div className="work-info">
-                      <div className="work-top-meta">
-                        <span className="work-index">{item.index}</span>
-                        <span className="work-industry">{item.industry}</span>
-                      </div>
-                      <h3 className="work-title">
-                        {item.title}
-                        {item.titleEn && (
-                          <span className="work-title-en" dir="ltr">
-                            {item.titleEn}
-                          </span>
-                        )}
-                      </h3>
-                      <p className="work-desc">{item.description}</p>
-                      <div className="work-metric">
-                        <span className="metric-value" dir={item.id === 'xenterra' ? 'ltr' : undefined}>
-                          {item.metricValue}
-                        </span>
-                        <span className="metric-label">{item.metricLabel}</span>
-                      </div>
-                    </div>
+            {/* Full-bleed WebGL FlexCarousel Gallery */}
+            <div className="work-carousel-stage reveal" dir="ltr">
+              <FlexCarousel
+                items={carouselItems}
+                preset="liquid"
+                intro="rise"
+                fit="portrait"
+                cardHeight={0.72}
+                gap={18}
+                radius={8}
+                dispersion={0.2}
+                squeeze={0.18}
+                focusOnClick
+                captions={false}
+                captureWheel={false}
+                onChange={(index) => setActiveWorkIdx(index % t.work.items.length)}
+              />
+              <div className="carousel-gesture-hint" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+                {lang === 'fa'
+                  ? 'برای مرور بکشید · برای بزرگ‌نمایی روی کارت کلیک کنید'
+                  : 'Drag to explore · Click any card to focus'}
+              </div>
+            </div>
 
-                    <div className="work-visual">
-                      <WorkMockup id={item.id} tag={item.tag} />
-                    </div>
-                  </article>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </section>
+            {/* Synced Active Project Editorial Ledger */}
+            <div className="container">
+              <div className="work-ledger reveal" key={currentProject.id}>
+                <div className="work-ledger-main">
+                  <div className="work-top-meta">
+                    <span className="work-index">{currentProject.index}</span>
+                    <span className="work-industry">{currentProject.industry}</span>
+                    <span className="work-tag-pill" dir="ltr">
+                      {currentProject.tag}
+                    </span>
+                  </div>
 
-        {/* SECTION 3: SERVICES (Exact body 2.png — 3x2 Postage Stamps w/ illustrations + Services) */}
-        <section className="section services-section" id="services" aria-labelledby="services-heading">
-          <div className="container">
-            <div className="services-layout" dir="ltr">
-              <div className="services-stamps-grid" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-                {t.services.items.map((srv) => (
-                  <article className="stamp-card reveal" key={srv.num}>
-                    <div className="stamp-top">
-                      <span className="stamp-num">{srv.num}</span>
-                      <h3 className="stamp-title">{srv.title}</h3>
-                      <p className="stamp-desc">{srv.desc}</p>
-                    </div>
-                    <div className="stamp-art" aria-hidden="true">
-                      <img
-                        src={srv.image}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        width={640}
-                        height={427}
-                      />
-                    </div>
-                  </article>
+                  <h3 className="work-title">
+                    {currentProject.title}
+                    {currentProject.titleEn && (
+                      <span className="work-title-en" dir="ltr">
+                        {currentProject.titleEn}
+                      </span>
+                    )}
+                  </h3>
+
+                  <p className="work-desc">{currentProject.description}</p>
+                </div>
+
+                <div className="work-ledger-metric">
+                  <span className="metric-value" dir={currentProject.id === 'xenterra' ? 'ltr' : undefined}>
+                    {currentProject.metricValue}
+                  </span>
+                  <span className="metric-label">{currentProject.metricLabel}</span>
+                </div>
+              </div>
+
+              {/* Compact 4-project index strip */}
+              <div className="work-index-strip reveal" role="list">
+                {t.work.items.map((item, idx) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={`work-index-pill${idx === activeWorkIdx ? ' is-current' : ''}`}
+                    onClick={() => setActiveWorkIdx(idx)}
+                  >
+                    <span className="pill-num">{item.index}</span>
+                    <span className="pill-name">{item.title}</span>
+                    <span className="pill-metric">{item.metricValue}</span>
+                  </button>
                 ))}
               </div>
+            </div>
+          </section>
 
-              <div className="services-title-col reveal">
-                <h2 className="services-display-title" id="services-heading" dir="ltr">
-                  Services
-                </h2>
+          {/* SECTION 3: SERVICES (Exact body 2.png — 3x2 Postage Stamps w/ illustrations + Services) */}
+          <section className="section services-section" id="services" aria-labelledby="services-heading">
+            <div className="container">
+              <div className="services-layout" dir="ltr">
+                <div className="services-stamps-grid" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+                  {t.services.items.map((srv) => (
+                    <article className="stamp-card reveal" key={srv.num}>
+                      <div className="stamp-top">
+                        <span className="stamp-num">{srv.num}</span>
+                        <h3 className="stamp-title">{srv.title}</h3>
+                        <p className="stamp-desc">{srv.desc}</p>
+                      </div>
+                      <div className="stamp-art" aria-hidden="true">
+                        <img
+                          src={srv.image}
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                          width={640}
+                          height={427}
+                        />
+                      </div>
+                    </article>
+                  ))}
+                </div>
+
+                <div className="services-title-col reveal">
+                  <h2 className="services-display-title" id="services-heading" dir="ltr">
+                    Services
+                  </h2>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        {/* SECTION 4: APPROACH + React Bits FolderFloat */}
-        <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
-          <div className="container">
-            <div className="section-header reveal">
-              <div className="section-eyebrow">
-                <span className="eyebrow-dot" aria-hidden="true" />
-                <span>{t.approach.eyebrow}</span>
-              </div>
-              <div className="section-heading-row">
-                <h2 className="section-title" id="approach-heading">
-                  {lang === 'fa' ? (
-                    t.approach.headingFa
-                  ) : (
-                    <span className="editorial-pair" dir="ltr">
+          {/* SECTION 4: APPROACH — SpotlightCard Pillars + FolderFloat Deliverables */}
+          <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
+            <div className="container">
+              <div className="section-header reveal">
+                <div className="section-eyebrow">
+                  <span className="eyebrow-dot" aria-hidden="true" />
+                  <span>{t.approach.eyebrow}</span>
+                </div>
+                <div className="section-heading-row">
+                  <h2 className="section-title" id="approach-heading">
+                    {lang === 'fa' ? (
+                      t.approach.headingFa
+                    ) : (
+                      <span className="editorial-pair" dir="ltr">
+                        <span className="pair-sans">{t.approach.headingSans}</span>
+                        <em className="pair-serif">{t.approach.headingSerif}</em>
+                      </span>
+                    )}
+                  </h2>
+                  {lang === 'fa' && (
+                    <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
                       <span className="pair-sans">{t.approach.headingSans}</span>
                       <em className="pair-serif">{t.approach.headingSerif}</em>
                     </span>
                   )}
-                </h2>
-                {lang === 'fa' && (
-                  <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
-                    <span className="pair-sans">{t.approach.headingSans}</span>
-                    <em className="pair-serif">{t.approach.headingSerif}</em>
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="approach-grid">
-              {t.approach.items.map((col) => (
-                <article className="approach-col reveal" key={col.num}>
-                  <span className="approach-num">{col.num}</span>
-                  <h3 className="approach-title">{col.title}</h3>
-                  <p className="approach-desc">{col.desc}</p>
-                </article>
-              ))}
-            </div>
-
-            {/* Interactive React Bits FolderFloat Showcase */}
-            <div className="deliverables-band reveal">
-              <div className="deliverables-copy">
-                <div className="editorial-pair editorial-pair-md" dir="ltr">
-                  <span className="pair-sans">Standard</span>
-                  <em className="pair-serif">Deliverables</em>
                 </div>
-                <p className="deliverables-hint">{t.approach.folderHint}</p>
               </div>
 
-              <div className="deliverables-folder-wrap" dir="ltr">
-                <FolderFloat
-                  key={lang}
-                  items={t.approach.folderItems}
-                  label={t.approach.folderLabel}
-                  sublabel={t.approach.folderSublabel}
-                  trigger={isTouch ? 'click' : 'hover'}
-                  folderColor="#18181B"
-                  frontColor="#27272A"
-                  paperColor="#F4F4F5"
-                  itemColor="#FFFFFF"
-                  itemTextColor="#09090B"
-                  labelColor="#FFFFFF"
-                  width={206}
-                  height={148}
-                  spread={190}
-                  lift={28}
-                />
-              </div>
-            </div>
-
-            {/* Core Team Strip */}
-            <div className="studio-credits reveal">
-              <div className="studio-credits-label">{t.approach.teamLabel}</div>
-              <ul className="studio-team-list">
-                {t.approach.team.map((member) => (
-                  <li key={member.name}>
-                    <strong>{member.name}</strong>
-                    <span>{member.role}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-      </main>
-
-      {/* SECTION 5: FOOTER & LET'S COLLAB (Exact body 3.png asymmetric composition) */}
-      <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
-        <div className="footer-stage" dir="ltr">
-          {/* Bottom-left exact Bayer dithered white horse frame from Figcraft */}
-          <div className="footer-horse-col">
-            <div className="footer-horse-card">
-              <picture>
-                <source srcSet="./assets/footer-horse.webp" type="image/webp" />
-                <img
-                  src="./assets/footer-horse.jpg"
-                  alt=""
-                  className="footer-horse-img"
-                  width={960}
-                  height={1515}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </picture>
-            </div>
-          </div>
-
-          {/* Right column: Let's Collab + Persian/English CTA */}
-          <div className="footer-content-col" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-            <div className="footer-cta-block reveal">
-              <h2 className="footer-collab-title" id="collab-heading" dir="ltr">
-                <span className="collab-sans">Let’s</span>
-                <em className="collab-serif">Collab</em>
-              </h2>
-
-              <p className="footer-note">{t.footer.note}</p>
-
-              <div className="footer-actions">
-                <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
-                  <a
-                    href="https://wa.me/989908837633"
-                    className="btn btn-primary"
-                    target="_blank"
-                    rel="noopener noreferrer"
+              <div className="approach-spotlight-grid">
+                {t.approach.items.map((col) => (
+                  <SpotlightCard
+                    key={col.num}
+                    className="approach-spotlight-card reveal"
+                    spotlightColor="rgba(255, 255, 255, 0.14)"
+                    borderGlow={0.75}
+                    intensity={0.45}
+                    grain={0.04}
+                    theme="dark"
                   >
-                    <span>{t.footer.whatsappBtn}</span>
-                    <span className="btn-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </Magnet>
-
-                <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
-                  <a href="mailto:pouyaraisinasab@gmail.com" className="btn btn-secondary">
-                    <span>{t.footer.emailBtn}</span>
-                    <span className="btn-arrow" aria-hidden="true">
-                      ↗
-                    </span>
-                  </a>
-                </Magnet>
+                    <span className="approach-num">{col.num}</span>
+                    <h3 className="approach-title">{col.title}</h3>
+                    <p className="approach-desc">{col.desc}</p>
+                  </SpotlightCard>
+                ))}
               </div>
 
-              <div className="footer-direct-contact">
-                <a href="tel:+989908837633" dir="ltr">
-                  0990 883 7633
-                </a>
-                <span className="contact-sep" aria-hidden="true">
-                  ·
-                </span>
-                <a href="mailto:pouyaraisinasab@gmail.com" dir="ltr">
-                  pouyaraisinasab@gmail.com
-                </a>
+              {/* Interactive React Bits FolderFloat Showcase */}
+              <div className="deliverables-band reveal">
+                <div className="deliverables-copy">
+                  <div className="editorial-pair editorial-pair-md" dir="ltr">
+                    <span className="pair-sans">Standard</span>
+                    <em className="pair-serif">Deliverables</em>
+                  </div>
+                  <p className="deliverables-hint">{t.approach.folderHint}</p>
+                </div>
+
+                <div className="deliverables-folder-wrap" dir="ltr">
+                  <FolderFloat
+                    key={lang}
+                    items={t.approach.folderItems}
+                    label={t.approach.folderLabel}
+                    sublabel={t.approach.folderSublabel}
+                    trigger={isTouch ? 'click' : 'hover'}
+                    folderColor="#18181B"
+                    frontColor="#27272A"
+                    paperColor="#F4F4F5"
+                    itemColor="#FFFFFF"
+                    itemTextColor="#09090B"
+                    labelColor="#FFFFFF"
+                    width={206}
+                    height={148}
+                    spread={190}
+                    lift={28}
+                  />
+                </div>
+              </div>
+
+              {/* Core Team Strip */}
+              <div className="studio-credits reveal">
+                <div className="studio-credits-label">{t.approach.teamLabel}</div>
+                <ul className="studio-team-list">
+                  {t.approach.team.map((member) => (
+                    <li key={member.name}>
+                      <strong>{member.name}</strong>
+                      <span>{member.role}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
-          </div>
+          </section>
+        </main>
 
-          {/* Giant Netvision wordmark straddling bottom-left horse + black right canvas (exact body 3.png) */}
-          <a
-            href="#top"
-            className="footer-wordmark"
-            dir="ltr"
-            aria-label={t.footer.backToTop}
-          >
-            Netvision
-          </a>
-        </div>
+        {/* SECTION 5: FOOTER & LET'S COLLAB (Exact body 3.png asymmetric composition) */}
+        <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
+          <div className="footer-stage" dir="ltr">
+            <div className="footer-horse-col">
+              <div className="footer-horse-card">
+                <picture>
+                  <source srcSet="./assets/footer-horse.webp" type="image/webp" />
+                  <img
+                    src="./assets/footer-horse.jpg"
+                    alt=""
+                    className="footer-horse-img"
+                    width={960}
+                    height={1515}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
+              </div>
+            </div>
 
-        <div className="container">
-          <div className="footer-legal">
-            <span>{t.footer.copyright}</span>
-            <a href="#top" className="back-to-top">
-              {t.footer.backToTop}
+            <div className="footer-content-col" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
+              <div className="footer-cta-block reveal">
+                <h2 className="footer-collab-title" id="collab-heading" dir="ltr">
+                  <span className="collab-sans">Let’s</span>
+                  <em className="collab-serif">Collab</em>
+                </h2>
+
+                <p className="footer-note">{t.footer.note}</p>
+
+                <div className="footer-actions">
+                  <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
+                    <a
+                      href="https://wa.me/989908837633"
+                      className="btn btn-primary"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span>{t.footer.whatsappBtn}</span>
+                      <span className="btn-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </Magnet>
+
+                  <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
+                    <a href="mailto:pouyaraisinasab@gmail.com" className="btn btn-secondary">
+                      <span>{t.footer.emailBtn}</span>
+                      <span className="btn-arrow" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
+                  </Magnet>
+                </div>
+
+                <div className="footer-direct-contact">
+                  <a href="tel:+989908837633" dir="ltr">
+                    0990 883 7633
+                  </a>
+                  <span className="contact-sep" aria-hidden="true">
+                    ·
+                  </span>
+                  <a href="mailto:pouyaraisinasab@gmail.com" dir="ltr">
+                    pouyaraisinasab@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <a
+              href="#top"
+              className="footer-wordmark"
+              dir="ltr"
+              aria-label={t.footer.backToTop}
+            >
+              Netvision
             </a>
           </div>
-        </div>
-      </footer>
-    </div>
+
+          <div className="container">
+            <div className="footer-legal">
+              <span>{t.footer.copyright}</span>
+              <a href="#top" className="back-to-top">
+                {t.footer.backToTop}
+              </a>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </ClickSpark>
   );
 }

@@ -10,6 +10,7 @@ export interface ProjectItem {
   metricValue: string;
   metricLabel: string;
   tag: string;
+  poster: string;
 }
 
 export interface ServiceItem {
@@ -111,6 +112,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '۲۷×',
           metricLabel: 'افزایش سرعت بارگذاری · ۵۷ ریلیز · ۲۷ تست خودکار',
           tag: 'PERFORMANCE / LEAD ENGINE',
+          poster: './assets/work-daria.webp',
         },
         {
           id: 'uhis',
@@ -122,6 +124,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '۴ زبان',
           metricLabel: 'شبیه‌ساز صوتی تعاملی · نوبت‌دهی چندکلینیکه',
           tag: 'FA · EN · AR · TR / AUDIO SIM',
+          poster: './assets/work-uhis.webp',
         },
         {
           id: 'dibadin',
@@ -133,6 +136,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '+۶۰۰',
           metricLabel: 'قلم کالای تخصصی · انبارداری و فیلتر هوشمند B2B',
           tag: 'B2B CATALOG / 600+ SKUS',
+          poster: './assets/work-dibadin.webp',
         },
         {
           id: 'xenterra',
@@ -144,6 +148,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: 'B2B',
           metricLabel: 'کاتالوگ مهندسی · ماتریس قیمت‌گذاری بین‌المللی',
           tag: 'ENGINEERING MATRIX / GLOBAL',
+          poster: './assets/work-xenterra.webp',
         },
       ],
     },
@@ -267,6 +272,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '27×',
           metricLabel: 'Faster load speed · 57 releases · 27 automated tests',
           tag: 'PERFORMANCE / LEAD ENGINE',
+          poster: './assets/work-daria.webp',
         },
         {
           id: 'uhis',
@@ -278,6 +284,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '4 Langs',
           metricLabel: 'Interactive audio simulator · Multi-clinic booking',
           tag: 'FA · EN · AR · TR / AUDIO SIM',
+          poster: './assets/work-uhis.webp',
         },
         {
           id: 'dibadin',
@@ -289,6 +296,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: '600+',
           metricLabel: 'Specialized SKUs · Live inventory & smart B2B filters',
           tag: 'B2B CATALOG / 600+ SKUS',
+          poster: './assets/work-dibadin.webp',
         },
         {
           id: 'xenterra',
@@ -300,6 +308,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricValue: 'B2B',
           metricLabel: 'Engineering catalog · Global pricing matrix',
           tag: 'ENGINEERING MATRIX / GLOBAL',
+          poster: './assets/work-xenterra.webp',
         },
       ],
     },
