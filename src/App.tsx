@@ -506,90 +506,196 @@ export default function App() {
           onSelectIndex={setActiveTeamIdx}
         />
 
-        {/* SECTION 5: FOOTER & LET'S COLLAB (Exact body 3.png asymmetric composition) */}
+        {/* SECTION 5: FOOTER — Full-bleed Monochrome Horse Canvas + Complete Sitemap & Monumental Wordmark */}
         <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
-          <div className="footer-stage" dir="ltr">
-            <div className="footer-horse-col">
-              <div className="footer-horse-card">
+          <div className="footer-frame">
+            <div className="footer-canvas">
+              {/* Full-bleed background photo across the entire footer */}
+              <div className="footer-bg-media" aria-hidden="true">
                 <picture>
                   <source srcSet="./assets/footer-horse.webp" type="image/webp" />
                   <img
                     src="./assets/footer-horse.jpg"
                     alt=""
-                    className="footer-horse-img"
+                    className="footer-bg-img"
                     width={960}
                     height={1515}
                     loading="lazy"
                     decoding="async"
                   />
                 </picture>
+                <div className="footer-bg-scrim" />
               </div>
-            </div>
 
-            <div className="footer-content-col" dir={lang === 'fa' ? 'rtl' : 'ltr'}>
-              <div className="footer-cta-block reveal">
-                <h2 className="footer-collab-title" id="collab-heading" dir="ltr">
-                  <span className="collab-sans">Let’s</span>
-                  <em className="collab-serif">Collab</em>
-                </h2>
+              <div className="footer-inner">
+                {/* Top 3-column editorial grid: Sitemap · Let's Collab CTA · Contact & Social */}
+                <div className="footer-top-grid">
+                  {/* Column 1: Complete Page Navigation */}
+                  <nav
+                    className="footer-nav-col reveal"
+                    aria-label={lang === 'fa' ? 'لینک بخش‌های صفحه' : 'Footer navigation'}
+                  >
+                    <span className="footer-col-label">{t.footer.navHeading}</span>
+                    <ul className="footer-nav-list">
+                      <li>
+                        <a href="#top" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۰' : '00'}</span>
+                          <span>{t.footer.homeLabel}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#work" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۱' : '01'}</span>
+                          <span>{t.nav.work}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#services" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۲' : '02'}</span>
+                          <span>{t.nav.services}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#approach" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۳' : '03'}</span>
+                          <span>{t.nav.approach}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#team" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۴' : '04'}</span>
+                          <span>{t.nav.team}</span>
+                        </a>
+                      </li>
+                      <li>
+                        <a href="#contact" className="footer-nav-link">
+                          <span className="footer-nav-idx">{lang === 'fa' ? '۰۵' : '05'}</span>
+                          <span>{t.nav.contact}</span>
+                        </a>
+                      </li>
+                    </ul>
+                  </nav>
 
-                <p className="footer-note">{t.footer.note}</p>
+                  {/* Column 2: Center Hero CTA — Let's Collab */}
+                  <div className="footer-cta-block reveal">
+                    <span className="footer-status-pill">
+                      <span className="footer-status-dot" aria-hidden="true" />
+                      <span>{t.footer.status}</span>
+                    </span>
 
-                <div className="footer-actions">
-                  <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
-                    <a
-                      href="https://wa.me/989908837633"
-                      className="btn btn-primary"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <span>{t.footer.whatsappBtn}</span>
-                      <span className="btn-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </Magnet>
+                    <h2 className="footer-collab-title" id="collab-heading" dir="ltr">
+                      <span className="collab-sans">Let’s</span>
+                      <em className="collab-serif">Collab</em>
+                    </h2>
 
-                  <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
-                    <a href="mailto:pouyaraisinasab@gmail.com" className="btn btn-secondary">
-                      <span>{t.footer.emailBtn}</span>
-                      <span className="btn-arrow" aria-hidden="true">
-                        ↗
-                      </span>
-                    </a>
-                  </Magnet>
+                    <p className="footer-note">{t.footer.note}</p>
+
+                    <div className="footer-actions">
+                      <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
+                        <a
+                          href="https://wa.me/989908837633"
+                          className="btn btn-primary"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <span>{t.footer.whatsappBtn}</span>
+                          <span className="btn-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      </Magnet>
+
+                      <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
+                        <a href="mailto:pouyaraisinasab@gmail.com" className="btn btn-secondary">
+                          <span>{t.footer.emailBtn}</span>
+                          <span className="btn-arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      </Magnet>
+                    </div>
+                  </div>
+
+                  {/* Column 3: Social Icons + Direct Contact Info */}
+                  <div className="footer-contact-col reveal">
+                    <span className="footer-col-label">{t.footer.contactHeading}</span>
+
+                    <div className="footer-social-row" dir="ltr">
+                      <a
+                        href="https://wa.me/989908837633"
+                        className="footer-social-btn"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="WhatsApp"
+                        title="WhatsApp"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+                        </svg>
+                      </a>
+                      <a
+                        href="mailto:pouyaraisinasab@gmail.com"
+                        className="footer-social-btn"
+                        aria-label="Email"
+                        title="Email"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <rect width="20" height="16" x="2" y="4" rx="2" />
+                          <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                        </svg>
+                      </a>
+                      <a
+                        href="tel:+989908837633"
+                        className="footer-social-btn"
+                        aria-label="Phone"
+                        title="Phone"
+                      >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                      </a>
+                      <button
+                        type="button"
+                        className="footer-social-btn footer-lang-btn"
+                        onClick={toggleLang}
+                        aria-label={t.nav.toggleAria}
+                        title={t.nav.toggleAria}
+                      >
+                        {t.nav.toggleLabel}
+                      </button>
+                    </div>
+
+                    <div className="footer-contact-details">
+                      <a href="mailto:pouyaraisinasab@gmail.com" className="footer-contact-line" dir="ltr">
+                        pouyaraisinasab@gmail.com
+                      </a>
+                      <a href="tel:+989908837633" className="footer-contact-line" dir="ltr">
+                        0990 883 7633
+                      </a>
+                      <span className="footer-location">{t.footer.location}</span>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="footer-direct-contact">
-                  <a href="tel:+989908837633" dir="ltr">
-                    0990 883 7633
+                {/* Monumental Translucent Wordmark */}
+                <div className="footer-wordmark-wrap" dir="ltr">
+                  <a
+                    href="#top"
+                    className="footer-wordmark"
+                    aria-label={t.footer.backToTop}
+                  >
+                    Netvision
                   </a>
-                  <span className="contact-sep" aria-hidden="true">
-                    ·
-                  </span>
-                  <a href="mailto:pouyaraisinasab@gmail.com" dir="ltr">
-                    pouyaraisinasab@gmail.com
+                </div>
+
+                {/* Bottom Legal Bar */}
+                <div className="footer-legal">
+                  <span>{t.footer.copyright}</span>
+                  <a href="#top" className="back-to-top">
+                    {t.footer.backToTop}
                   </a>
                 </div>
               </div>
-            </div>
-
-            <a
-              href="#top"
-              className="footer-wordmark"
-              dir="ltr"
-              aria-label={t.footer.backToTop}
-            >
-              Netvision
-            </a>
-          </div>
-
-          <div className="container">
-            <div className="footer-legal">
-              <span>{t.footer.copyright}</span>
-              <a href="#top" className="back-to-top">
-                {t.footer.backToTop}
-              </a>
             </div>
           </div>
         </footer>

@@ -87,9 +87,14 @@ export interface SiteContent {
     members: TeamMember[];
   };
   footer: {
+    status: string;
     note: string;
     whatsappBtn: string;
     emailBtn: string;
+    navHeading: string;
+    homeLabel: string;
+    contactHeading: string;
+    location: string;
     copyright: string;
     backToTop: string;
   };
@@ -322,9 +327,14 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     footer: {
+      status: 'آماده پذیرش پروژه جدید',
       note: 'اگر سایت فعلی‌تان در شأن برندتان نیست، بررسی اولیه آن را رایگان انجام می‌دهیم.',
       whatsappBtn: 'گفت‌وگو در واتساپ',
       emailBtn: 'ارسال ایمیل',
+      navHeading: 'بخش‌های صفحه',
+      homeLabel: 'خانه',
+      contactHeading: 'ارتباط مستقیم',
+      location: 'تهران · همکاری بین‌المللی',
       copyright: '© ۲۰۲۵ استودیو طراحی و مهندسی وب نت‌ویژن (NetVision Studio)',
       backToTop: 'بازگشت به بالا ↑',
     },
@@ -555,9 +565,14 @@ export const CONTENT: Record<Lang, SiteContent> = {
       ],
     },
     footer: {
+      status: 'Open for new commissions',
       note: 'If your current website falls short of your brand standard, we will audit it for free.',
       whatsappBtn: 'Chat on WhatsApp',
       emailBtn: 'Send an Email',
+      navHeading: 'Sitemap',
+      homeLabel: 'Home',
+      contactHeading: 'Direct Contact',
+      location: 'Tehran · Worldwide',
       copyright: '© 2025 NetVision Studio. Independent Web Design & Engineering.',
       backToTop: 'Back to top ↑',
     },
