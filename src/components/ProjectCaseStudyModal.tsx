@@ -9,6 +9,11 @@ interface ProjectCaseStudyModalProps {
   onOpenScreenshot: (idx: number) => void;
 }
 
+/**
+ * White Swiss Editorial Monograph Case Study Modal.
+ * Mirrors TeamProfileModal's gallery-paper visual language (pure white sheet,
+ * sharp 4px geometry, hairline dividers, matted screens) for one unified studio grammar.
+ */
 export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   project,
   lang,
@@ -48,17 +53,16 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         dir={isFa ? 'rtl' : 'ltr'}
         onClick={(e) => e.stopPropagation()}
       >
+        {/* Top Swiss micro-header */}
         <div className="cs-top-bar">
-          <div className="cs-kicker-row">
-            <span className="cs-index">{project.index}</span>
-            <span className="cs-industry">{project.industry}</span>
-            <span className="cs-tag" dir="ltr">
-              {project.tag}
-            </span>
+          <div className="cs-micro-stack" dir="ltr">
+            <span>NETVISION STUDIO</span>
+            <span>CASE STUDY {project.index}</span>
+            <span>{project.tag}</span>
           </div>
           <button
             type="button"
-            className="cs-close-btn"
+            className="mono-icon-btn mono-close-btn"
             onClick={onClose}
             aria-label={isFa ? 'بستن' : 'Close'}
           >
@@ -69,13 +73,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         <div className="cs-scroll-body">
           <div className="cs-hero-head">
             <div className="cs-title-col">
+              <span className="cs-industry">{project.industry}</span>
               <h3 className="cs-title" id="cs-modal-title">
                 {project.title}
-                {project.titleEn && (
-                  <span className="cs-title-en" dir="ltr">
-                    {project.titleEn}
-                  </span>
-                )}
               </h3>
               <p className="cs-summary">{project.description}</p>
             </div>
@@ -110,7 +110,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
           </div>
 
           <div className="cs-stack-row">
-            <span className="cs-stack-label">{isFa ? 'تکنولوژی و استانداردها' : 'Stack & Standards'}</span>
+            <span className="cs-stack-label">{isFa ? 'تکنولوژی و استانداردها' : 'STACK & STANDARDS'}</span>
             <div className="cs-stack-pills" dir="ltr">
               {project.caseStudy.stack.map((tech) => (
                 <span className="cs-stack-pill" key={tech}>
@@ -123,7 +123,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
           {gallery.length > 0 && (
             <div className="cs-gallery">
               <span className="cs-stack-label">
-                {isFa ? 'تصاویر منتخب پروژه (کلیک برای بزرگ‌نمایی)' : 'Selected Screens (Click to Expand)'}
+                {isFa ? 'تصاویر منتخب پروژه (کلیک برای بزرگ‌نمایی)' : 'SELECTED PLATES (CLICK TO EXPAND)'}
               </span>
               <div className="cs-gallery-grid">
                 {gallery.map((shot, idx) => (
@@ -136,8 +136,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                       onOpenScreenshot(idx);
                     }}
                   >
-                    <img src={shot.src} alt={shot.caption} loading="lazy" decoding="async" />
-                    <span>{shot.caption}</span>
+                    <div className="cs-shot-mat">
+                      <img src={shot.src} alt={shot.caption} loading="lazy" decoding="async" />
+                    </div>
+                    <span className="cs-shot-caption">{shot.caption}</span>
                   </button>
                 ))}
               </div>
@@ -153,7 +155,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
           </span>
           <button
             type="button"
-            className="btn btn-primary"
+            className="cs-cta-btn"
             onClick={() => {
               onClose();
               onOpenAudit(project.title);

@@ -1,34 +1,21 @@
-import React, { useRef } from 'react';
+import React from 'react';
 import type { TeamMember } from '../data/content';
 
 interface TeamCardProps {
   member: TeamMember;
   ctaLabel: string;
-  isTouch: boolean;
   onOpenProfile: () => void;
 }
 
 /**
- * GPU-safe Progressive Bottom Blur Portrait Card.
+ * Monochrome Progressive Bottom Blur Portrait Card.
  * Clicking anywhere on the card opens the Swiss editorial monograph profile modal.
  */
 export const TeamCard: React.FC<TeamCardProps> = ({
   member,
   ctaLabel,
-  isTouch,
   onOpenProfile,
 }) => {
-  const cardRef = useRef<HTMLElement>(null);
-
-  const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (isTouch || e.pointerType !== 'mouse' || !cardRef.current) return;
-    const rect = cardRef.current.getBoundingClientRect();
-    const gx = ((e.clientX - rect.left) / rect.width) * 100;
-    const gy = ((e.clientY - rect.top) / rect.height) * 100;
-    cardRef.current.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-    cardRef.current.style.setProperty('--gy', `${gy.toFixed(1)}%`);
-  };
-
   const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault();
@@ -39,14 +26,12 @@ export const TeamCard: React.FC<TeamCardProps> = ({
   return (
     <div className="team-card-slot reveal">
       <article
-        ref={cardRef}
         className="team-card"
         role="button"
         tabIndex={0}
         aria-label={`${member.name} — ${ctaLabel}`}
         onClick={onOpenProfile}
         onKeyDown={handleKeyDown}
-        onPointerMove={handlePointerMove}
       >
         {/* Sharp Portrait Base */}
         <img
@@ -59,7 +44,7 @@ export const TeamCard: React.FC<TeamCardProps> = ({
           decoding="async"
         />
 
-        {/* Seamless Progressive Bottom Blur Layer (masked blurred portrait + scrim) */}
+        {/* Seamless Progressive Bottom Blur Layer */}
         <div className="progressive-blur" aria-hidden="true">
           <img
             src={member.photo}
@@ -72,9 +57,6 @@ export const TeamCard: React.FC<TeamCardProps> = ({
           />
           <div className="pb-scrim" />
         </div>
-
-        {/* Subtle cursor-following specular sheen (CSS vars only, zero re-renders) */}
-        {!isTouch && <div className="team-card-glare" aria-hidden="true" />}
 
         {/* Top subtle index & handle */}
         <div className="team-card-top">

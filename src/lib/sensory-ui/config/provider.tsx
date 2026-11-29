@@ -124,7 +124,7 @@ export function SensoryUIProvider({
     [JSON.stringify(configOverride)]
   );
 
-  const [muted, setMuted] = React.useState(false);
+  const [muted, setMuted] = React.useState(true);
   const reducedMotion = useReducedMotion(config.reducedMotion);
   const shouldPlay = config.enabled && !muted && !reducedMotion;
 

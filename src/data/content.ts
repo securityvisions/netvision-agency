@@ -150,7 +150,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     nav: {
       work: 'نمونه‌ها',
       services: 'سرویس‌ها',
-      approach: 'اپروچ',
+      approach: 'رویکرد',
       team: 'تیم ما',
       contact: 'شروع پروژه',
       toggleLabel: 'EN',
@@ -181,7 +181,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
     },
     manifesto: {
       eyebrow: 'مانیفست استودیو',
-      text: 'ما قالب آماده نمی‌فروشیم. وب‌سایت برای برندهای جدی، زیرساخت اعتبار و فروش است؛ هر پیکسل، هر میلی‌ثانیه سرعت و هر تعامل باید به اعتماد و عدد واقعی تبدیل شود.',
+      text: 'ما قالب آماده نمی‌فروشیم. وب‌سایت برای برندهای جدی زیرساخت اعتبار و فروش است؛ هر پیکسل و هر میلی‌ثانیه باید به اعتماد و عدد واقعی تبدیل شود.',
     },
     work: {
       eyebrow: 'پروژه‌های منتخب',
@@ -372,7 +372,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       eyebrow: 'شیوه همکاری',
       headingSans: 'Our',
       headingSerif: 'Approach',
-      headingFa: 'اپروچ ما',
+      headingFa: 'رویکرد ما',
       items: [
         {
           num: '۰۱',

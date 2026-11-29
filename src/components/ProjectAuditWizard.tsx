@@ -10,23 +10,19 @@ interface ProjectAuditWizardProps {
 }
 
 const SCOPES_FA = [
-  'وب‌سایت ایجنتیک و ادغام هوش مصنوعی (AI / MCP)',
-  'مهاجرت از وردپرس به استک مدرن + CMS اختصاصی',
-  'طراحی و هویت بصری اختصاصی (سطح جهانی)',
-  'شتاب‌دهی و افزایش سرعت سایت',
+  'طراحی و بازسازی سایت اختصاصی',
+  'شتاب‌دهی و افزایش سرعت سرور',
   'کاتالوگ هوشمند و فروشگاه B2B',
-  'ابزار کمپینی / نمایشگاهی',
   'وب‌سایت چندزبانه و صادراتی',
+  'ابزار کمپینی یا هوشمندسازی AI',
 ];
 
 const SCOPES_EN = [
-  'Agentic Website & AI Integration (RAG / MCP)',
-  'WordPress → Modern Stack + Headless CMS',
-  'Global-Grade Bespoke Design / Redesign',
+  'Bespoke Website Design & Rebuild',
   'Speed & Server Optimization',
   'Smart B2B Industrial Catalog',
-  'Campaign & Exhibition Tool',
   'Multilingual / Export Platform',
+  'Campaign Tools & AI Workflows',
 ];
 
 const TIMELINES_FA = ['فوری (زیر ۱ ماه)', '۱ تا ۲ ماه', 'انعطاف‌پذیر / بررسی اولیه'];
@@ -100,7 +96,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
   };
 
   const whatsappUrl = `https://wa.me/989908837633?text=${encodeURIComponent(buildMessage())}`;
-  const mailtoUrl = `mailto:pouyaraisinasab@gmail.com?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:hello@netvision.studio?subject=${encodeURIComponent(
     isFa ? `درخواست پروژه — ${selectedScope}` : `Project Inquiry — ${selectedScope}`
   )}&body=${encodeURIComponent(buildMessage())}`;
 
