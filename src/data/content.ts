@@ -27,8 +27,11 @@ export interface ApproachItem {
 }
 
 export interface TeamMember {
+  index: string;
   name: string;
   role: string;
+  handle: string;
+  photo: string;
 }
 
 export interface SiteContent {
@@ -37,6 +40,7 @@ export interface SiteContent {
     work: string;
     services: string;
     approach: string;
+    team: string;
     contact: string;
     toggleLabel: string;
     toggleAria: string;
@@ -67,8 +71,15 @@ export interface SiteContent {
     folderSublabel: string;
     folderHint: string;
     folderItems: string[];
-    teamLabel: string;
-    team: TeamMember[];
+  };
+  teamSection: {
+    eyebrow: string;
+    headingSans: string;
+    headingSerif: string;
+    headingFa: string;
+    subtitle: string;
+    ctaLabel: string;
+    members: TeamMember[];
   };
   footer: {
     note: string;
@@ -86,6 +97,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       work: 'نمونه‌ها',
       services: 'سرویس‌ها',
       approach: 'اپروچ',
+      team: 'تیم ما',
       contact: 'شروع پروژه',
       toggleLabel: 'EN',
       toggleAria: 'Switch to English',
@@ -225,11 +237,43 @@ export const CONTENT: Record<Lang, SiteContent> = {
         'تجربه بی‌نقص موبایل',
         'سقف ساعت شفاف',
       ],
-      teamLabel: 'تیم محوری نت‌ویژن · تأسیس ۲۰۲۵',
-      team: [
-        { name: 'پویا رئیسی‌نسب', role: 'معماری فنی و رشد' },
-        { name: 'هلیا رحمانی', role: 'طراحی محصول و تجربه کاربری' },
-        { name: 'پرهام عبدالملکی', role: 'توسعه و تضمین کیفیت' },
+    },
+    teamSection: {
+      eyebrow: 'تأسیس ۲۰۲۵ · استودیوی مستقل',
+      headingSans: 'Our',
+      headingSerif: 'Team',
+      headingFa: 'تیم ما',
+      subtitle: 'تیم کوچک، متمرکز و مستقیم — بدون لایه‌های اضافی بین ایده شما و اجرای نهایی.',
+      ctaLabel: 'شروع همکاری',
+      members: [
+        {
+          index: '۰۱',
+          name: 'پویا رئیسی‌نسب',
+          role: 'معماری فنی و رشد',
+          handle: '@pouya',
+          photo: './assets/team-1.webp',
+        },
+        {
+          index: '۰۲',
+          name: 'هلیا رحمانی',
+          role: 'طراحی محصول و تجربه کاربری',
+          handle: '@helia',
+          photo: './assets/team-2.webp',
+        },
+        {
+          index: '۰۳',
+          name: 'پرهام عبدالملکی',
+          role: 'توسعه و تضمین کیفیت',
+          handle: '@parham',
+          photo: './assets/team-3.webp',
+        },
+        {
+          index: '۰۴',
+          name: 'پارسا',
+          role: 'کارگردانی هنری و مهندسی فرانت‌اند',
+          handle: '@parsa',
+          photo: './assets/team-4.webp',
+        },
       ],
     },
     footer: {
@@ -246,6 +290,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       work: 'Work',
       services: 'Services',
       approach: 'Approach',
+      team: 'Team',
       contact: 'Contact',
       toggleLabel: 'فا',
       toggleAria: 'تغییر زبان به فارسی',
@@ -385,11 +430,43 @@ export const CONTENT: Record<Lang, SiteContent> = {
         'Immaculate Mobile UI',
         'Transparent Scope',
       ],
-      teamLabel: 'NetVision Core Team · Est. 2025',
-      team: [
-        { name: 'Pouya Raisinasab', role: 'Technical Architecture & Growth' },
-        { name: 'Helia Rahmani', role: 'Product Design & UX' },
-        { name: 'Parham Abdolmaleki', role: 'Engineering & QA' },
+    },
+    teamSection: {
+      eyebrow: 'Est. 2025 · Independent Studio',
+      headingSans: 'Our',
+      headingSerif: 'Team',
+      headingFa: '',
+      subtitle: 'A tight, senior collective — direct collaboration with the people actually designing and shipping your product.',
+      ctaLabel: 'Get In Touch',
+      members: [
+        {
+          index: '01',
+          name: 'Pouya Raisinasab',
+          role: 'Technical Architecture & Growth',
+          handle: '@pouya',
+          photo: './assets/team-1.webp',
+        },
+        {
+          index: '02',
+          name: 'Helia Rahmani',
+          role: 'Product Design & UX',
+          handle: '@helia',
+          photo: './assets/team-2.webp',
+        },
+        {
+          index: '03',
+          name: 'Parham Abdolmaleki',
+          role: 'Engineering & QA',
+          handle: '@parham',
+          photo: './assets/team-3.webp',
+        },
+        {
+          index: '04',
+          name: 'Parsa',
+          role: 'Art Direction & Creative Frontend',
+          handle: '@parsa',
+          photo: './assets/team-4.webp',
+        },
       ],
     },
     footer: {

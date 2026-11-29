@@ -5,6 +5,7 @@ import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
+import { TeamCard } from './components/TeamCard';
 
 const STORAGE_KEY = 'netvision-lang';
 
@@ -68,7 +69,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const ids = ['work', 'services', 'approach', 'contact'];
+    const ids = ['work', 'services', 'approach', 'team', 'contact'];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length || !('IntersectionObserver' in window)) return;
     const obs = new IntersectionObserver(
@@ -131,6 +132,9 @@ export default function App() {
             </a>
             <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`}>
               {t.nav.approach}
+            </a>
+            <a href="#team" className={`nav-link${activeSection === 'team' ? ' is-active' : ''}`}>
+              {t.nav.team}
             </a>
             <a href="#contact" className={`nav-link${activeSection === 'contact' ? ' is-active' : ''}`}>
               {t.nav.contact}
@@ -414,18 +418,47 @@ export default function App() {
                   />
                 </div>
               </div>
+            </div>
+          </section>
 
-              {/* Core Team Strip */}
-              <div className="studio-credits reveal">
-                <div className="studio-credits-label">{t.approach.teamLabel}</div>
-                <ul className="studio-team-list">
-                  {t.approach.team.map((member) => (
-                    <li key={member.name}>
-                      <strong>{member.name}</strong>
-                      <span>{member.role}</span>
-                    </li>
-                  ))}
-                </ul>
+          {/* SECTION 4.5: OUR TEAM — 4 Progressive Bottom Blur Portrait Cards (beUI 3D Tilt) */}
+          <section className="section team-section" id="team" aria-labelledby="team-heading">
+            <div className="container">
+              <div className="section-header reveal">
+                <div className="section-eyebrow">
+                  <span className="eyebrow-dot" aria-hidden="true" />
+                  <span>{t.teamSection.eyebrow}</span>
+                </div>
+                <div className="section-heading-row">
+                  <h2 className="section-title" id="team-heading">
+                    {lang === 'fa' ? (
+                      t.teamSection.headingFa
+                    ) : (
+                      <span className="editorial-pair" dir="ltr">
+                        <span className="pair-sans">{t.teamSection.headingSans}</span>
+                        <em className="pair-serif">{t.teamSection.headingSerif}</em>
+                      </span>
+                    )}
+                  </h2>
+                  {lang === 'fa' && (
+                    <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
+                      <span className="pair-sans">{t.teamSection.headingSans}</span>
+                      <em className="pair-serif">{t.teamSection.headingSerif}</em>
+                    </span>
+                  )}
+                </div>
+                <p className="team-section-sub">{t.teamSection.subtitle}</p>
+              </div>
+
+              <div className="team-grid">
+                {t.teamSection.members.map((member) => (
+                  <TeamCard
+                    key={member.handle}
+                    member={member}
+                    ctaLabel={t.teamSection.ctaLabel}
+                    isTouch={isTouch}
+                  />
+                ))}
               </div>
             </div>
           </section>
