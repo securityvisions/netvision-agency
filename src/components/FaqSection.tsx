@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { FaqItem, Lang } from '../data/content';
+import { useSensoryUI } from '../lib/sensory-ui';
 
 interface FaqSectionProps {
   lang: Lang;
@@ -21,6 +22,7 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
   onOpenAudit,
 }) => {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
+  const { playSound } = useSensoryUI();
   const isFa = lang === 'fa';
 
   return (
@@ -77,7 +79,12 @@ export const FaqSection: React.FC<FaqSectionProps> = ({
                     className="faq-trigger"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
-                    onClick={() => setOpenIdx(isOpen ? null : idx)}
+                    onClick={() => {
+                      void playSound(isOpen ? 'overlay.collapse' : 'overlay.expand', {
+                        volume: isOpen ? 0.55 : 0.68,
+                      });
+                      setOpenIdx(isOpen ? null : idx);
+                    }}
                   >
                     <span className="faq-num">{item.num}</span>
                     <span className="faq-q">{item.q}</span>

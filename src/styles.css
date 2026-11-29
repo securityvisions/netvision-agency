@@ -295,6 +295,52 @@ html[lang='en'] .nav-link {
   }
 }
 
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  opacity: 0.85;
+  flex-shrink: 0;
+  transition:
+    opacity 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.sound-toggle svg {
+  width: 13px;
+  height: 13px;
+}
+
+.sound-toggle.is-muted {
+  opacity: 0.48;
+  border-style: dashed;
+}
+
+.sound-toggle:active {
+  transform: scale(0.93);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sound-toggle:hover {
+    opacity: 1;
+    background: currentColor;
+    color: var(--bg-hero);
+  }
+  .site-header.is-dark .sound-toggle:hover {
+    background: #FFFFFF;
+    color: #000000;
+  }
+}
+
 /* ==========================================================================
    Section 1: HERO (Exact Hero.jpg — Geist -0.11em + motion-blurred horse)
    ========================================================================== */

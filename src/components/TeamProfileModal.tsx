@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import type { Lang, TeamMember } from '../data/content';
+import { useSensoryUI } from '../lib/sensory-ui';
 
 interface TeamProfileModalProps {
   members: TeamMember[];
@@ -23,6 +24,7 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
 }) => {
   const isOpen = activeIndex !== null && Boolean(members[activeIndex]);
   const member = isOpen ? members[activeIndex!] : null;
+  const { playSound } = useSensoryUI();
 
   useEffect(() => {
     if (!isOpen || activeIndex === null) return;
@@ -78,7 +80,10 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
               <button
                 type="button"
                 className="mono-icon-btn"
-                onClick={() => onSelectIndex(prevIdx)}
+                onClick={() => {
+                  void playSound('navigation.backward', { volume: 0.65 });
+                  onSelectIndex(prevIdx);
+                }}
                 aria-label={isFa ? 'نفر قبلی' : 'Previous member'}
               >
                 ←
@@ -86,7 +91,10 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
               <button
                 type="button"
                 className="mono-icon-btn"
-                onClick={() => onSelectIndex(nextIdx)}
+                onClick={() => {
+                  void playSound('navigation.forward', { volume: 0.65 });
+                  onSelectIndex(nextIdx);
+                }}
                 aria-label={isFa ? 'نفر بعدی' : 'Next member'}
               >
                 →
@@ -158,7 +166,12 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
                   role="tab"
                   aria-selected={idx === activeIndex}
                   className={`mono-dot-btn${idx === activeIndex ? ' is-active' : ''}`}
-                  onClick={() => onSelectIndex(idx)}
+                  onClick={() => {
+                    if (idx !== activeIndex) {
+                      void playSound('navigation.tab', { volume: 0.65 });
+                    }
+                    onSelectIndex(idx);
+                  }}
                 >
                   {m.index}
                 </button>

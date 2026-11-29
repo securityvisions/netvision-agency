@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import type { Lang } from '../data/content';
+import { useSensoryUI } from '../lib/sensory-ui';
 
 interface SpeedBenchmarkProps {
   lang: Lang;
@@ -8,6 +9,7 @@ interface SpeedBenchmarkProps {
 
 export const SpeedBenchmark: React.FC<SpeedBenchmarkProps> = ({ lang, onOpenAudit }) => {
   const [mode, setMode] = useState<'after' | 'before'>('after');
+  const { playSound } = useSensoryUI();
 
   const isFa = lang === 'fa';
   const isAfter = mode === 'after';
@@ -68,7 +70,12 @@ export const SpeedBenchmark: React.FC<SpeedBenchmarkProps> = ({ lang, onOpenAudi
             role="tab"
             aria-selected={!isAfter}
             className={`benchmark-tab${!isAfter ? ' is-active' : ''}`}
-            onClick={() => setMode('before')}
+            onClick={() => {
+              if (mode !== 'before') {
+                void playSound('interaction.toggle', { volume: 0.62 });
+                setMode('before');
+              }
+            }}
           >
             {isFa ? 'قبل از نت‌ویژن' : 'Before'}
           </button>
@@ -77,7 +84,12 @@ export const SpeedBenchmark: React.FC<SpeedBenchmarkProps> = ({ lang, onOpenAudi
             role="tab"
             aria-selected={isAfter}
             className={`benchmark-tab${isAfter ? ' is-active' : ''}`}
-            onClick={() => setMode('after')}
+            onClick={() => {
+              if (mode !== 'after') {
+                void playSound('notification.success', { volume: 0.65 });
+                setMode('after');
+              }
+            }}
           >
             {isFa ? 'بعد از نت‌ویژن (۲۷×)' : 'After (27× Faster)'}
           </button>

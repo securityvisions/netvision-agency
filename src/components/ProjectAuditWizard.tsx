@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { Lang } from '../data/content';
+import { useSensoryUI } from '../lib/sensory-ui';
 
 interface ProjectAuditWizardProps {
   open: boolean;
@@ -36,6 +37,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
   onClose,
 }) => {
   const isFa = lang === 'fa';
+  const { playSound } = useSensoryUI();
   const scopes = isFa ? SCOPES_FA : SCOPES_EN;
   const timelines = isFa ? TIMELINES_FA : TIMELINES_EN;
 
@@ -143,7 +145,12 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
                   type="button"
                   key={scope}
                   className={`wizard-chip${selectedScope === scope ? ' is-selected' : ''}`}
-                  onClick={() => setSelectedScope(scope)}
+                  onClick={() => {
+                    if (selectedScope !== scope) {
+                      void playSound('interaction.tap', { volume: 0.65 });
+                      setSelectedScope(scope);
+                    }
+                  }}
                 >
                   {scope}
                 </button>
@@ -161,7 +168,12 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
                   type="button"
                   key={item}
                   className={`wizard-chip${timeline === item ? ' is-selected' : ''}`}
-                  onClick={() => setTimeline(item)}
+                  onClick={() => {
+                    if (timeline !== item) {
+                      void playSound('interaction.tap', { volume: 0.65 });
+                      setTimeline(item);
+                    }
+                  }}
                 >
                   {item}
                 </button>
@@ -211,6 +223,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary"
+            onClick={() => void playSound('notification.success', { volume: 0.85 })}
           >
             <span>{isFa ? 'ارسال مستقیم در واتساپ' : 'Send Brief via WhatsApp'}</span>
             <span className="btn-arrow" aria-hidden="true">
@@ -218,7 +231,11 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
             </span>
           </a>
 
-          <a href={mailtoUrl} className="btn btn-secondary">
+          <a
+            href={mailtoUrl}
+            className="btn btn-secondary"
+            onClick={() => void playSound('notification.success', { volume: 0.8 })}
+          >
             <span>{isFa ? 'ارسال با ایمیل' : 'Send via Email'}</span>
             <span className="btn-arrow" aria-hidden="true">
               ↗

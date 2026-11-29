@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react';
 import type { Lang, ProjectItem } from '../data/content';
 import DecryptedText from './reactbits/DecryptedText';
+import { useSensoryUI } from '../lib/sensory-ui';
 
 interface WorkShowcaseProps {
   items: ProjectItem[];
@@ -25,6 +26,7 @@ export const WorkShowcase: React.FC<WorkShowcaseProps> = ({
 }) => {
   const [activeShotIdx, setActiveShotIdx] = useState(0);
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const { playSound } = useSensoryUI();
   const isFa = lang === 'fa';
 
   const current = items[activeIdx] ?? items[0];
@@ -34,6 +36,9 @@ export const WorkShowcase: React.FC<WorkShowcaseProps> = ({
   const heroCaption = gallery[safeShotIdx]?.caption ?? current.title;
 
   const handleSelectProject = (idx: number) => {
+    if (idx !== activeIdx) {
+      void playSound('navigation.tab', { volume: 0.72 });
+    }
     onSelectProject(idx);
     setActiveShotIdx(0);
   };
@@ -152,7 +157,12 @@ export const WorkShowcase: React.FC<WorkShowcaseProps> = ({
                     type="button"
                     key={shot.src}
                     className={`ws-thumb-btn${sIdx === safeShotIdx ? ' is-active' : ''}`}
-                    onClick={() => setActiveShotIdx(sIdx)}
+                    onClick={() => {
+                      if (sIdx !== safeShotIdx) {
+                        void playSound('interaction.subtle', { volume: 0.58 });
+                      }
+                      setActiveShotIdx(sIdx);
+                    }}
                     aria-label={shot.caption}
                   >
                     <img src={shot.src} alt="" loading="lazy" decoding="async" />

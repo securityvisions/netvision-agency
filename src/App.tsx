@@ -16,8 +16,10 @@ import FaqSection from './components/FaqSection';
 import TehranClock from './components/TehranClock';
 import { TeamCard } from './components/TeamCard';
 import { TeamProfileModal } from './components/TeamProfileModal';
+import { useSensoryUI } from './lib/sensory-ui';
 
 const STORAGE_KEY = 'netvision-lang';
+const SOUND_MUTED_KEY = 'netvision-sound-muted';
 
 function getInitialLang(): Lang {
   if (typeof window === 'undefined') return 'fa';
@@ -36,10 +38,73 @@ export default function App() {
   const [auditWizardOpen, setAuditWizardOpen] = useState(false);
   const [auditInitialTopic, setAuditInitialTopic] = useState<string | undefined>(undefined);
   const [isTouch, setIsTouch] = useState(false);
+  const { playSound, muted, setMuted } = useSensoryUI();
+
+  // Hydrate persisted sound mute preference
+  useEffect(() => {
+    try {
+      const savedMute = window.localStorage.getItem(SOUND_MUTED_KEY);
+      if (savedMute === '1') setMuted(true);
+    } catch {
+      // ignore storage errors
+    }
+  }, [setMuted]);
+
+  const toggleSound = () => {
+    const nextMuted = !muted;
+    setMuted(nextMuted);
+    try {
+      window.localStorage.setItem(SOUND_MUTED_KEY, nextMuted ? '1' : '0');
+    } catch {
+      // ignore storage errors
+    }
+    if (!nextMuted) {
+      // Unmute confirmation pulse (deferred one tick so provider state updates)
+      window.setTimeout(() => {
+        void playSound('interaction.toggle', { volume: 0.78 });
+      }, 20);
+    }
+  };
 
   const openAuditWizard = (topic?: string) => {
+    void playSound('overlay.open', { volume: 0.78 });
     setAuditInitialTopic(topic);
     setAuditWizardOpen(true);
+  };
+
+  const closeAuditWizard = () => {
+    void playSound('overlay.close', { volume: 0.68 });
+    setAuditWizardOpen(false);
+  };
+
+  const openCaseStudy = (project: ProjectItem) => {
+    void playSound('overlay.open', { volume: 0.78 });
+    setCaseStudyProject(project);
+  };
+
+  const closeCaseStudy = () => {
+    void playSound('overlay.close', { volume: 0.68 });
+    setCaseStudyProject(null);
+  };
+
+  const openTeamProfile = (idx: number) => {
+    void playSound('overlay.open', { volume: 0.78 });
+    setActiveTeamIdx(idx);
+  };
+
+  const closeTeamProfile = () => {
+    void playSound('overlay.close', { volume: 0.68 });
+    setActiveTeamIdx(null);
+  };
+
+  const openLightbox = (shotIdx: number) => {
+    void playSound('overlay.open', { volume: 0.75 });
+    setLightboxIdx(shotIdx);
+  };
+
+  const closeLightbox = () => {
+    void playSound('overlay.close', { volume: 0.65 });
+    setLightboxIdx(null);
   };
 
   const t = CONTENT[lang];
@@ -140,7 +205,12 @@ export default function App() {
     return () => obs.disconnect();
   }, []);
 
-  const toggleLang = () => setLang((prev) => (prev === 'fa' ? 'en' : 'fa'));
+  const toggleLang = () => {
+    void playSound('interaction.toggle', { volume: 0.75 });
+    setLang((prev) => (prev === 'fa' ? 'en' : 'fa'));
+  };
+
+  const playNavTap = () => void playSound('navigation.tab', { volume: 0.52 });
 
   return (
     <ClickSpark
@@ -162,19 +232,19 @@ export default function App() {
         {/* Floating Top Glass Tab -> Dark Pill on Scroll (Exact Hero.jpg) */}
         <header className={`site-header${isDarkNav ? ' is-dark' : ''}`}>
           <nav className="floating-nav" aria-label={lang === 'fa' ? 'ناوبری اصلی' : 'Primary navigation'}>
-            <a href="#work" className={`nav-link${activeSection === 'work' ? ' is-active' : ''}`}>
+            <a href="#work" className={`nav-link${activeSection === 'work' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.work}
             </a>
-            <a href="#services" className={`nav-link${activeSection === 'services' ? ' is-active' : ''}`}>
+            <a href="#services" className={`nav-link${activeSection === 'services' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.services}
             </a>
-            <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`}>
+            <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.approach}
             </a>
-            <a href="#team" className={`nav-link${activeSection === 'team' ? ' is-active' : ''}`}>
+            <a href="#team" className={`nav-link${activeSection === 'team' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.team}
             </a>
-            <a href="#contact" className={`nav-link${activeSection === 'contact' ? ' is-active' : ''}`}>
+            <a href="#contact" className={`nav-link${activeSection === 'contact' ? ' is-active' : ''}`} onClick={playNavTap}>
               {t.nav.contact}
             </a>
             <span className="nav-divider" aria-hidden="true" />
@@ -185,6 +255,43 @@ export default function App() {
               aria-label={t.nav.toggleAria}
             >
               {t.nav.toggleLabel}
+            </button>
+            <button
+              type="button"
+              className={`sound-toggle${muted ? ' is-muted' : ''}`}
+              onClick={toggleSound}
+              aria-pressed={!muted}
+              aria-label={
+                lang === 'fa'
+                  ? muted
+                    ? 'فعال‌سازی صدای تعاملی سایت'
+                    : 'بی‌صدا کردن افکت‌های سایت'
+                  : muted
+                    ? 'Unmute interface sounds'
+                    : 'Mute interface sounds'
+              }
+              title={
+                lang === 'fa'
+                  ? muted
+                    ? 'صدا خاموش'
+                    : 'صدا روشن'
+                  : muted
+                    ? 'Sound Off'
+                    : 'Sound On'
+              }
+            >
+              {muted ? (
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9.5 4.8 5.6 8H3.2v4h2.4l3.9 3.2V4.8Z" />
+                  <path d="m13.5 7.5 4 5m0-5-4 5" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9.5 4.8 5.6 8H3.2v4h2.4l3.9 3.2V4.8Z" />
+                  <path d="M13 7.4a3.8 3.8 0 0 1 0 5.2" />
+                  <path d="M15.4 5.2a6.8 6.8 0 0 1 0 9.6" />
+                </svg>
+              )}
             </button>
           </nav>
         </header>
@@ -228,7 +335,11 @@ export default function App() {
 
                 <div className="hero-cta-wrap">
                   <Magnet padding={44} magnetStrength={5} maxOffset={12} disabled={isTouch}>
-                    <a href="#work" className="hero-cta">
+                    <a
+                      href="#work"
+                      className="hero-cta"
+                      onClick={() => void playSound('interaction.confirm', { volume: 0.78 })}
+                    >
                       <span className="hero-cta-pill">{t.hero.cta}</span>
                       <span className="hero-cta-arrow" aria-hidden="true">
                         ↓
@@ -280,8 +391,8 @@ export default function App() {
                 isTouch={isTouch}
                 caseStudyBtnLabel={t.work.caseStudyBtn}
                 onSelectProject={setActiveWorkIdx}
-                onOpenCaseStudy={(project) => setCaseStudyProject(project)}
-                onOpenLightbox={(shotIdx) => setLightboxIdx(shotIdx)}
+                onOpenCaseStudy={openCaseStudy}
+                onOpenLightbox={openLightbox}
               />
             </div>
           </section>
@@ -423,6 +534,12 @@ export default function App() {
                     label={t.approach.folderLabel}
                     sublabel={t.approach.folderSublabel}
                     trigger={isTouch ? 'click' : 'hover'}
+                    onOpenChange={(isOpen) =>
+                      void playSound(isOpen ? 'overlay.expand' : 'overlay.collapse', {
+                        volume: isOpen ? 0.5 : 0.38,
+                      })
+                    }
+                    onSelect={() => void playSound('interaction.subtle', { volume: 0.55 })}
                     folderColor="#18181B"
                     frontColor="#27272A"
                     paperColor="#F4F4F5"
@@ -475,7 +592,7 @@ export default function App() {
                     member={member}
                     ctaLabel={t.teamSection.ctaLabel}
                     isTouch={isTouch}
-                    onOpenProfile={() => setActiveTeamIdx(idx)}
+                    onOpenProfile={() => openTeamProfile(idx)}
                   />
                 ))}
               </div>
@@ -498,9 +615,9 @@ export default function App() {
         <ProjectCaseStudyModal
           project={caseStudyProject}
           lang={lang}
-          onClose={() => setCaseStudyProject(null)}
+          onClose={closeCaseStudy}
           onOpenAudit={(topic) => openAuditWizard(topic)}
-          onOpenScreenshot={(idx) => setLightboxIdx(idx)}
+          onOpenScreenshot={openLightbox}
         />
 
         {/* 2-Step Quick Project Brief & Free Audit Wizard */}
@@ -508,7 +625,7 @@ export default function App() {
           open={auditWizardOpen}
           lang={lang}
           initialTopic={auditInitialTopic}
-          onClose={() => setAuditWizardOpen(false)}
+          onClose={closeAuditWizard}
         />
 
         {/* Swiss Editorial Monograph Modal for Team Member Profile */}
@@ -516,7 +633,7 @@ export default function App() {
           members={t.teamSection.members}
           activeIndex={activeTeamIdx}
           lang={lang}
-          onClose={() => setActiveTeamIdx(null)}
+          onClose={closeTeamProfile}
           onSelectIndex={setActiveTeamIdx}
         />
 
@@ -527,7 +644,7 @@ export default function App() {
             role="dialog"
             aria-modal="true"
             aria-label={currentGallery[lightboxIdx].caption}
-            onClick={() => setLightboxIdx(null)}
+            onClick={closeLightbox}
           >
             <div className="work-lightbox-shell" onClick={(e) => e.stopPropagation()}>
               <div className="work-lightbox-top">
@@ -543,11 +660,12 @@ export default function App() {
                       <button
                         type="button"
                         className="work-lightbox-btn"
-                        onClick={() =>
+                        onClick={() => {
+                          void playSound('navigation.backward', { volume: 0.65 });
                           setLightboxIdx(
                             (lightboxIdx - 1 + currentGallery.length) % currentGallery.length
-                          )
-                        }
+                          );
+                        }}
                         aria-label="Previous screenshot"
                       >
                         ←
@@ -555,7 +673,10 @@ export default function App() {
                       <button
                         type="button"
                         className="work-lightbox-btn"
-                        onClick={() => setLightboxIdx((lightboxIdx + 1) % currentGallery.length)}
+                        onClick={() => {
+                          void playSound('navigation.forward', { volume: 0.65 });
+                          setLightboxIdx((lightboxIdx + 1) % currentGallery.length);
+                        }}
                         aria-label="Next screenshot"
                       >
                         →
@@ -565,7 +686,7 @@ export default function App() {
                   <button
                     type="button"
                     className="work-lightbox-btn"
-                    onClick={() => setLightboxIdx(null)}
+                    onClick={closeLightbox}
                     aria-label="Close"
                   >
                     ✕
@@ -699,6 +820,7 @@ export default function App() {
                           className="btn btn-secondary"
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => void playSound('interaction.confirm', { volume: 0.78 })}
                         >
                           <span>{t.footer.whatsappBtn}</span>
                           <span className="btn-arrow" aria-hidden="true">
@@ -708,7 +830,11 @@ export default function App() {
                       </Magnet>
 
                       <Magnet padding={40} magnetStrength={5} maxOffset={10} disabled={isTouch}>
-                        <a href="mailto:pouyaraisinasab@gmail.com" className="btn btn-secondary">
+                        <a
+                          href="mailto:pouyaraisinasab@gmail.com"
+                          className="btn btn-secondary"
+                          onClick={() => void playSound('interaction.confirm', { volume: 0.72 })}
+                        >
                           <span>{t.footer.emailBtn}</span>
                           <span className="btn-arrow" aria-hidden="true">
                             ↗
@@ -793,7 +919,11 @@ export default function App() {
                 {/* Bottom Legal Bar */}
                 <div className="footer-legal">
                   <span>{t.footer.copyright}</span>
-                  <a href="#top" className="back-to-top">
+                  <a
+                    href="#top"
+                    className="back-to-top"
+                    onClick={() => void playSound('navigation.backward', { volume: 0.55 })}
+                  >
                     {t.footer.backToTop}
                   </a>
                 </div>
