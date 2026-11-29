@@ -276,7 +276,7 @@ export default function App() {
               </div>
 
               <div className="hero-brand-wrap">
-                <h1 className="hero-brand" data-text="Netvision" dir="ltr">
+                <h1 className="hero-brand" dir="ltr">
                   Netvision
                 </h1>
               </div>
