@@ -1,7 +1,12 @@
 export type Lang = 'fa' | 'en';
 
+export interface ProjectGalleryItem {
+  src: string;
+  caption: string;
+}
+
 export interface ProjectItem {
-  id: 'daria' | 'uhis' | 'dibadin' | 'xenterra';
+  id: 'daria' | 'uhis' | 'valean' | 'dibadin' | 'xenterra';
   index: string;
   industry: string;
   title: string;
@@ -11,6 +16,7 @@ export interface ProjectItem {
   metricLabel: string;
   tag: string;
   poster: string;
+  gallery?: ProjectGalleryItem[];
 }
 
 export interface ServiceItem {
@@ -135,6 +141,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'افزایش سرعت بارگذاری · ۵۷ ریلیز · ۲۷ تست خودکار',
           tag: 'PERFORMANCE / LEAD ENGINE',
           poster: './assets/work-daria.webp',
+          gallery: [
+            { src: './assets/work-daria-1.webp', caption: 'صفحه نخست و کمپین معرفی برند Yava Labs' },
+            { src: './assets/work-daria-2.webp', caption: 'کاتالوگ هوشمند محصولات و فیلتر برندها' },
+            { src: './assets/work-daria-3.webp', caption: 'فوتر تیره ادیتوریال و پیوندهای اصالت کالا' },
+          ],
         },
         {
           id: 'uhis',
@@ -142,15 +153,38 @@ export const CONTENT: Record<Lang, SiteContent> = {
           industry: 'تجهیزات پزشکی و سلامت شنوایی',
           title: 'دویومد / کلینیک‌های بین‌المللی UHIS',
           description:
-            'پلتفرم ۴ زبانه (فارسی، انگلیسی، عربی، ترکی) همراه با شبیه‌ساز صوتی کم‌شنوایی و ویزارد نوبت‌دهی چندکلینیکه.',
+            'پلتفرم ۴ زبانه (فارسی، انگلیسی، عربی، ترکی) همراه با ابزار بالینی ساخت ادیوگرام (خروجی PDF)، نیازسنجی هوشمند و ویزارد نوبت‌دهی چندکلینیکه.',
           metricValue: '۴ زبان',
-          metricLabel: 'شبیه‌ساز صوتی تعاملی · نوبت‌دهی چندکلینیکه',
-          tag: 'FA · EN · AR · TR / AUDIO SIM',
+          metricLabel: 'ابزار بالینی ادیوگرام · کاتالوگ سمعک · نوبت‌دهی چندکلینیکه',
+          tag: 'FA · EN · AR · TR / AUDIOGRAM',
           poster: './assets/work-uhis.webp',
+          gallery: [
+            { src: './assets/work-uhis-1.webp', caption: 'هیرو سینمایی و ورود به نیازسنجی هوشمند' },
+            { src: './assets/work-uhis-2.webp', caption: 'ابزار بالینی ISO 8253 ساخت ادیوگرام و خروجی PDF' },
+            { src: './assets/work-uhis-3.webp', caption: 'کاتالوگ تعاملی سمعک در رده‌های Advanced و Premium' },
+            { src: './assets/work-uhis-4.webp', caption: 'مسیر سه‌مرحله‌ای بیمار تا اولین صدای شفاف' },
+          ],
+        },
+        {
+          id: 'valean',
+          index: '۰۳',
+          industry: 'واردات و توزیع داروهای تخصصی',
+          title: 'ولیان دارو',
+          titleEn: '(Valean Darou)',
+          description:
+            'پلتفرم جامع دارویی برای بیش از ۴۰ محصول ثبت‌شده در ۳۱ استان و ۱۵٬۰۰۰ مرکز و داروخانه، همراه با تست آنلاین خشکی چشم و سبد حوزه‌های درمانی.',
+          metricValue: '۱۵٬۰۰۰+',
+          metricLabel: 'مرکز و داروخانه · ۳۱ استان · تست آنلاین خشکی چشم',
+          tag: 'PHARMA / DRY EYE DIAGNOSTIC',
+          poster: './assets/work-valean.webp',
+          gallery: [
+            { src: './assets/work-valean-1.webp', caption: 'هیرو معرفی آرتلاک ادونسد و شرکای دارویی بین‌المللی' },
+            { src: './assets/work-valean-2.webp', caption: 'آمار پوشش کشوری و سبد کامل حوزه‌های درمانی' },
+          ],
         },
         {
           id: 'dibadin',
-          index: '۰۳',
+          index: '۰۴',
           industry: 'تجهیزات تخصصی شبکه و IT',
           title: 'سامانه هوشمند دیبادین',
           description:
@@ -162,7 +196,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           id: 'xenterra',
-          index: '۰۴',
+          index: '۰۵',
           industry: 'انرژی خورشیدی و تجهیزات صنعتی',
           title: 'زنتررا سولار',
           titleEn: '(Xenterra Solar)',
@@ -373,6 +407,11 @@ export const CONTENT: Record<Lang, SiteContent> = {
           metricLabel: 'Faster load speed · 57 releases · 27 automated tests',
           tag: 'PERFORMANCE / LEAD ENGINE',
           poster: './assets/work-daria.webp',
+          gallery: [
+            { src: './assets/work-daria-1.webp', caption: 'Homepage Hero & Yava Labs Brand Launch' },
+            { src: './assets/work-daria-2.webp', caption: 'Smart Supplement Catalog & Brand Filtering' },
+            { src: './assets/work-daria-3.webp', caption: 'Editorial Dark Footer & Authenticity Links' },
+          ],
         },
         {
           id: 'uhis',
@@ -380,15 +419,37 @@ export const CONTENT: Record<Lang, SiteContent> = {
           industry: 'Medical Devices & Hearing Health',
           title: 'Doyomed / UHIS International Clinics',
           description:
-            '4-language platform (Persian, English, Arabic, Turkish) featuring an interactive hearing-loss audio simulator and multi-clinic booking wizard.',
+            '4-language platform (Persian, English, Arabic, Turkish) featuring a clinical ISO 8253 audiogram PDF builder, smart needs assessment, and multi-clinic booking.',
           metricValue: '4 Langs',
-          metricLabel: 'Interactive audio simulator · Multi-clinic booking',
-          tag: 'FA · EN · AR · TR / AUDIO SIM',
+          metricLabel: 'Clinical audiogram tool · Interactive catalog · Multi-clinic',
+          tag: 'FA · EN · AR · TR / AUDIOGRAM',
           poster: './assets/work-uhis.webp',
+          gallery: [
+            { src: './assets/work-uhis-1.webp', caption: 'Cinematic Hero & Smart Hearing Assessment' },
+            { src: './assets/work-uhis-2.webp', caption: 'Client-side ISO 8253 Clinical Audiogram & A4 PDF Export' },
+            { src: './assets/work-uhis-3.webp', caption: 'Interactive Advanced & Premium Hearing Aid Catalog' },
+            { src: './assets/work-uhis-4.webp', caption: '3-Step Guided Patient Journey' },
+          ],
+        },
+        {
+          id: 'valean',
+          index: '03',
+          industry: 'Specialty Pharmaceuticals & Eye Care',
+          title: 'Valean Darou',
+          description:
+            'Enterprise pharmaceutical platform covering 40+ registered products across 31 provinces and 15,000+ pharmacies, featuring an interactive dry-eye diagnostic test.',
+          metricValue: '15,000+',
+          metricLabel: 'Pharmacies & clinics · 31 provinces · Dry-eye test',
+          tag: 'PHARMA / DRY EYE DIAGNOSTIC',
+          poster: './assets/work-valean.webp',
+          gallery: [
+            { src: './assets/work-valean-1.webp', caption: 'Artelac Advanced Hero & International Pharma Partners' },
+            { src: './assets/work-valean-2.webp', caption: 'National Distribution Metrics & Therapeutic Categories' },
+          ],
         },
         {
           id: 'dibadin',
-          index: '03',
+          index: '04',
           industry: 'Enterprise Networking & IT Hardware',
           title: 'Dibadin Smart Platform',
           description:
@@ -400,7 +461,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
         },
         {
           id: 'xenterra',
-          index: '04',
+          index: '05',
           industry: 'Solar Energy & Industrial Equipment',
           title: 'Xenterra Solar',
           description:

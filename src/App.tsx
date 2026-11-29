@@ -22,6 +22,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState<string>('');
   const [activeWorkIdx, setActiveWorkIdx] = useState<number>(0);
   const [activeTeamIdx, setActiveTeamIdx] = useState<number | null>(null);
+  const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [isTouch, setIsTouch] = useState(false);
 
   const t = CONTENT[lang];
@@ -38,6 +39,32 @@ export default function App() {
   );
 
   const currentProject = t.work.items[activeWorkIdx] ?? t.work.items[0];
+  const currentGallery = currentProject.gallery ?? [];
+
+  useEffect(() => {
+    setLightboxIdx(null);
+  }, [activeWorkIdx]);
+
+  useEffect(() => {
+    if (lightboxIdx === null || !currentGallery.length) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setLightboxIdx(null);
+      else if (e.key === 'ArrowRight') {
+        setLightboxIdx((i) => (i === null ? null : (i + 1) % currentGallery.length));
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIdx((i) =>
+          i === null ? null : (i - 1 + currentGallery.length) % currentGallery.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [lightboxIdx, currentGallery.length]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -291,7 +318,45 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Compact 4-project index strip */}
+              {/* High-res Project Screenshots Strip (when available) */}
+              {currentGallery.length > 0 && (
+                <div className="work-gallery-block" key={`${currentProject.id}-gallery`}>
+                  <div className="work-gallery-header">
+                    <span className="work-gallery-label">
+                      {lang === 'fa' ? 'نمایی از صفحات پروژه' : 'Project Screens'}
+                    </span>
+                    <span className="work-gallery-hint">
+                      {lang === 'fa' ? 'برای مشاهده تمام‌صفحه روی هر تصویر کلیک کنید' : 'Click any screen to inspect full-size'}
+                    </span>
+                  </div>
+                  <div className="work-gallery-grid">
+                    {currentGallery.map((shot, idx) => (
+                      <button
+                        type="button"
+                        key={shot.src}
+                        className="work-shot-card"
+                        onClick={() => setLightboxIdx(idx)}
+                        aria-label={shot.caption}
+                      >
+                        <div className="work-shot-media">
+                          <img
+                            src={shot.src}
+                            alt={shot.caption}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                          <span className="work-shot-zoom" aria-hidden="true">
+                            ↗
+                          </span>
+                        </div>
+                        <span className="work-shot-caption">{shot.caption}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Compact 5-project index strip */}
               <div className="work-index-strip reveal" role="list">
                 {t.work.items.map((item, idx) => (
                   <button
@@ -505,6 +570,72 @@ export default function App() {
           onClose={() => setActiveTeamIdx(null)}
           onSelectIndex={setActiveTeamIdx}
         />
+
+        {/* Fullscreen Project Screenshot Lightbox */}
+        {lightboxIdx !== null && currentGallery[lightboxIdx] && (
+          <div
+            className="work-lightbox-backdrop"
+            role="dialog"
+            aria-modal="true"
+            aria-label={currentGallery[lightboxIdx].caption}
+            onClick={() => setLightboxIdx(null)}
+          >
+            <div className="work-lightbox-shell" onClick={(e) => e.stopPropagation()}>
+              <div className="work-lightbox-top">
+                <div className="work-lightbox-meta">
+                  <span className="work-lightbox-project">{currentProject.title}</span>
+                  <span className="work-lightbox-count" dir="ltr">
+                    {lightboxIdx + 1} / {currentGallery.length}
+                  </span>
+                </div>
+                <div className="work-lightbox-controls" dir="ltr">
+                  {currentGallery.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        className="work-lightbox-btn"
+                        onClick={() =>
+                          setLightboxIdx(
+                            (lightboxIdx - 1 + currentGallery.length) % currentGallery.length
+                          )
+                        }
+                        aria-label="Previous screenshot"
+                      >
+                        ←
+                      </button>
+                      <button
+                        type="button"
+                        className="work-lightbox-btn"
+                        onClick={() => setLightboxIdx((lightboxIdx + 1) % currentGallery.length)}
+                        aria-label="Next screenshot"
+                      >
+                        →
+                      </button>
+                    </>
+                  )}
+                  <button
+                    type="button"
+                    className="work-lightbox-btn"
+                    onClick={() => setLightboxIdx(null)}
+                    aria-label="Close"
+                  >
+                    ✕
+                  </button>
+                </div>
+              </div>
+
+              <div className="work-lightbox-stage">
+                <img
+                  src={currentGallery[lightboxIdx].src}
+                  alt={currentGallery[lightboxIdx].caption}
+                  className="work-lightbox-img"
+                />
+              </div>
+
+              <p className="work-lightbox-caption">{currentGallery[lightboxIdx].caption}</p>
+            </div>
+          </div>
+        )}
 
         {/* SECTION 5: FOOTER — Full-bleed Monochrome Horse Canvas + Complete Sitemap & Monumental Wordmark */}
         <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
