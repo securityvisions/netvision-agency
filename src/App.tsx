@@ -254,27 +254,45 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 1.5: TRUST & PROOF STRIP — CountUp Metrics + Monochrome LogoLoop */}
+          {/* SECTION 1.5: TRUST & PROOF STRIP — Architectural CountUp Ledger + Monochrome LogoLoop */}
           <section className="trust-strip-section" aria-label={lang === 'fa' ? 'آمار و برندهای همکار' : 'Metrics & Clients'}>
             <div className="container">
-              <div className="trust-stats-grid reveal">
-                {t.trustStrip.stats.map((stat) => (
-                  <div className="trust-stat-item" key={stat.label}>
-                    <span className="trust-stat-val">
-                      <CountUp
-                        to={stat.to}
-                        prefix={stat.prefix}
-                        suffix={stat.suffix}
-                        separator={stat.separator}
-                        usePersianDigits={lang === 'fa'}
-                      />
-                    </span>
-                    <span className="trust-stat-label">{stat.label}</span>
-                  </div>
-                ))}
+              <div className="trust-stats-card reveal">
+                <div className="trust-stats-grid">
+                  {t.trustStrip.stats.map((stat, idx) => {
+                    const faIdx = ['۰۱', '۰۲', '۰۳', '۰۴'][idx] ?? `۰${idx + 1}`;
+                    const enIdx = `0${idx + 1}`;
+                    return (
+                      <div className="trust-stat-item" key={stat.label}>
+                        <div className="trust-stat-top">
+                          <span className="trust-stat-idx">{lang === 'fa' ? faIdx : enIdx}</span>
+                          <span className="trust-stat-dot" aria-hidden="true" />
+                        </div>
+                        <span className="trust-stat-val">
+                          <CountUp
+                            to={stat.to}
+                            prefix={stat.prefix}
+                            suffix={stat.suffix}
+                            separator={stat.separator}
+                            usePersianDigits={lang === 'fa'}
+                          />
+                        </span>
+                        <span className="trust-stat-label">{stat.label}</span>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             </div>
-            <LogoLoop items={t.trustStrip.clients} speedSeconds={34} />
+
+            <div className="trust-marquee-band">
+              <div className="container">
+                <span className="trust-marquee-caption">
+                  {lang === 'fa' ? 'مورد اعتماد برندهای سلامت، صنعتی و B2B' : 'TRUSTED BY HEALTHCARE, INDUSTRIAL & B2B BRANDS'}
+                </span>
+              </div>
+              <LogoLoop items={t.trustStrip.clients} speedSeconds={34} />
+            </div>
           </section>
 
           {/* SECTION 2: SELECTED WORK — WebGL Liquid-Glass FlexCarousel + Synced Editorial Ledger */}
@@ -630,6 +648,7 @@ export default function App() {
             headingSans={t.faq.headingSans}
             headingSerif={t.faq.headingSerif}
             items={t.faq.items}
+            onOpenAudit={() => openAuditWizard()}
           />
         </main>
 

@@ -96,12 +96,14 @@ body {
   background-color: var(--bg-black);
   color: var(--text-white);
   font-family: var(--font-fa);
+  font-feature-settings: 'ss02' 1;
   line-height: 1.7;
   overflow-x: clip;
 }
 
 html[lang='en'] body {
   font-family: var(--font-en);
+  font-feature-settings: normal;
   letter-spacing: -0.015em;
 }
 
@@ -686,12 +688,18 @@ html[lang='en'] .hero-lead {
 }
 
 .metric-value {
-  font-family: var(--font-hero);
+  font-family: var(--font-fa);
   font-size: clamp(2.4rem, 4.6vw, 4.2rem);
-  font-weight: 500;
-  line-height: 0.95;
-  letter-spacing: -0.05em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
   color: var(--text-white);
+}
+
+html[lang='en'] .metric-value {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  letter-spacing: -0.05em;
 }
 
 .metric-label {
@@ -1108,11 +1116,17 @@ html[lang='en'] .hero-lead {
 }
 
 .stamp-num {
-  font-family: var(--font-hero);
+  font-family: var(--font-fa);
   font-size: 1.25rem;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1;
   color: #111113;
+  letter-spacing: -0.02em;
+}
+
+html[lang='en'] .stamp-num {
+  font-family: var(--font-hero);
+  font-weight: 300;
   letter-spacing: -0.04em;
 }
 
@@ -1960,11 +1974,15 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 }
 
 .footer-nav-idx {
-  font-family: var(--font-en);
-  font-size: 0.72rem;
+  font-family: var(--font-fa);
+  font-size: 0.74rem;
   color: rgba(255, 255, 255, 0.42);
   min-width: 1.5em;
   transition: color 180ms ease;
+}
+
+html[lang='en'] .footer-nav-idx {
+  font-family: var(--font-en);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -2570,46 +2588,120 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 }
 
 /* ==========================================================================
-   Section 1.5: Trust & Proof Strip (CountUp + Monochrome LogoLoop)
+   Section 1.5: Trust & Proof Strip (Architectural CountUp Ledger + LogoLoop)
    ========================================================================== */
 
 .trust-strip-section {
   background: var(--bg-black);
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: clamp(44px, 5.5vw, 72px);
-  padding-bottom: clamp(28px, 3.5vw, 44px);
+  padding-top: clamp(44px, 6vw, 80px);
+  padding-bottom: clamp(20px, 3vw, 36px);
+  overflow: hidden;
+}
+
+.trust-stats-card {
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.042) 0%,
+    rgba(255, 255, 255, 0.012) 100%
+  );
   overflow: hidden;
 }
 
 .trust-stats-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(16px, 2.4vw, 32px);
-  padding-bottom: clamp(32px, 4vw, 52px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .trust-stat-item {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(22px, 2.8vw, 34px) clamp(20px, 2.6vw, 32px);
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.09);
+  transition: background-color 220ms ease;
+}
+
+.trust-stat-item:last-child {
+  border-inline-end: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .trust-stat-item:hover {
+    background: rgba(255, 255, 255, 0.035);
+  }
+}
+
+.trust-stat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.trust-stat-idx {
+  font-family: var(--font-fa);
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+html[lang='en'] .trust-stat-idx {
+  font-family: var(--font-en);
+  letter-spacing: 0.08em;
+}
+
+.trust-stat-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
 }
 
 .trust-stat-val {
-  font-family: var(--font-hero);
-  font-size: clamp(2rem, 3.4vw, 3.1rem);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: #FFFFFF;
+  font-family: var(--font-fa);
+  font-size: clamp(2.15rem, 3.6vw, 3.35rem);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #FFFFFF 20%, rgba(255, 255, 255, 0.68) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
   font-variant-numeric: tabular-nums;
+}
+
+html[lang='en'] .trust-stat-val {
+  font-family: var(--font-hero);
+  font-weight: 500;
+  letter-spacing: -0.05em;
 }
 
 .trust-stat-label {
   font-size: 0.84rem;
   color: var(--text-silver);
-  line-height: 1.55;
+  line-height: 1.6;
+}
+
+.trust-marquee-band {
+  margin-top: clamp(28px, 3.6vw, 44px);
+  padding-block: clamp(18px, 2.2vw, 26px);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.trust-marquee-caption {
+  display: block;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.42);
+  text-align: center;
 }
 
 /* Seamless Infinite LogoLoop Marquee */
@@ -2626,7 +2718,7 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   position: relative;
   width: 100%;
   overflow: hidden;
-  padding-top: clamp(22px, 2.8vw, 34px);
+  padding-top: 2px;
   mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%);
 }
@@ -2815,9 +2907,13 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 .benchmark-tab {
   padding: 8px 16px;
   border-radius: 999px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.82rem;
   font-weight: 500;
   color: rgba(255, 255, 255, 0.68);
+  cursor: pointer;
   transition: background-color 180ms ease, color 180ms ease;
 }
 
@@ -2898,11 +2994,15 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  padding: 0 0 2px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
   font-size: 0.86rem;
   font-weight: 600;
   color: #FFFFFF;
   border-bottom: 1px solid rgba(255, 255, 255, 0.4);
-  padding-bottom: 2px;
+  cursor: pointer;
   transition: border-color 160ms ease;
 }
 
@@ -2913,36 +3013,95 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 }
 
 /* ==========================================================================
-   Section 4.8: Editorial FAQ Accordion
+   Section 4.8: Editorial FAQ Accordion (Elevated Monochrome Cards)
    ========================================================================== */
 
 .faq-section {
-  padding-top: clamp(56px, 7vw, 108px);
-  padding-bottom: clamp(44px, 6vw, 84px);
+  padding-top: clamp(64px, 8vw, 118px);
+  padding-bottom: clamp(52px, 7vw, 96px);
   border-top: 1px solid var(--border-hairline);
 }
 
 .faq-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
   gap: clamp(32px, 5vw, 72px);
   align-items: start;
 }
 
 .faq-header-col {
+  position: sticky;
+  top: 112px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.faq-lead {
+  font-size: 0.94rem;
+  line-height: 1.82;
+  color: var(--text-silver);
+  max-width: 34ch;
+  margin-top: 4px;
+}
+
+.faq-ask-btn {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: #FFFFFF;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 120ms var(--ease-out);
+}
+
+.faq-ask-btn:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-ask-btn:hover {
+    background: #FFFFFF;
+    border-color: #FFFFFF;
+    color: #09090B;
+  }
 }
 
 .faq-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  gap: 12px;
 }
 
 .faq-item {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.028);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  overflow: hidden;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease;
+}
+
+.faq-item.is-open {
+  background: rgba(255, 255, 255, 0.055);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .faq-item:hover {
+    border-color: rgba(255, 255, 255, 0.22);
+  }
 }
 
 .faq-trigger {
@@ -2951,53 +3110,101 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 16px;
-  padding-block: clamp(18px, 2.2vw, 24px);
+  padding: clamp(18px, 2.2vw, 24px) clamp(18px, 2.4vw, 26px);
+  margin: 0;
+  border: none;
+  background: transparent;
+  appearance: none;
+  -webkit-appearance: none;
+  font-family: inherit;
   text-align: start;
   color: #FFFFFF;
   cursor: pointer;
 }
 
 .faq-num {
-  font-size: 0.78rem;
+  font-family: var(--font-fa);
+  font-size: 0.82rem;
+  font-weight: 500;
   color: rgba(255, 255, 255, 0.44);
+  min-width: 1.8em;
+  transition: color 180ms ease;
+}
+
+html[lang='en'] .faq-num {
+  font-family: var(--font-en);
+}
+
+.faq-item.is-open .faq-num {
+  color: #FFFFFF;
 }
 
 .faq-q {
-  font-size: clamp(0.98rem, 1.25vw, 1.12rem);
-  font-weight: 500;
+  font-size: clamp(0.98rem, 1.2vw, 1.1rem);
+  font-weight: 600;
   line-height: 1.5;
+  color: #FFFFFF;
 }
 
-.faq-plus {
-  font-family: var(--font-en);
-  font-size: 1.25rem;
-  font-weight: 300;
-  color: rgba(255, 255, 255, 0.7);
-  width: 24px;
-  text-align: center;
+.faq-icon-circle {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.85);
+  flex-shrink: 0;
+  transition:
+    background-color 220ms ease,
+    border-color 220ms ease,
+    color 220ms ease;
+}
+
+.faq-icon-circle svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 260ms var(--ease-out);
+}
+
+.faq-item.is-open .faq-icon-circle {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #09090B;
+}
+
+.faq-item.is-open .faq-icon-circle svg {
+  transform: rotate(45deg);
 }
 
 .faq-panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 280ms var(--ease-out);
+  opacity: 0;
+  transition:
+    grid-template-rows 300ms var(--ease-out),
+    opacity 220ms ease;
 }
 
 .faq-item.is-open .faq-panel {
   grid-template-rows: 1fr;
+  opacity: 1;
 }
 
 .faq-panel-inner {
   overflow: hidden;
+  min-height: 0;
 }
 
 .faq-a {
-  padding-bottom: 22px;
-  padding-inline-start: 34px;
+  padding: 0 clamp(18px, 2.4vw, 26px) 24px;
+  padding-inline-start: calc(clamp(18px, 2.4vw, 26px) + 1.8em + 16px);
   font-size: 0.92rem;
-  line-height: 1.88;
-  color: var(--text-silver);
-  max-width: 64ch;
+  line-height: 1.9;
+  color: rgba(212, 212, 216, 0.9);
+  max-width: 66ch;
 }
 
 /* ==========================================================================
@@ -3141,10 +3348,16 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
 }
 
 .cs-metric-val {
-  font-family: var(--font-hero);
+  font-family: var(--font-fa);
   font-size: clamp(2rem, 3.6vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+html[lang='en'] .cs-metric-val {
+  font-family: var(--font-hero);
   font-weight: 500;
-  line-height: 0.95;
   letter-spacing: -0.05em;
 }
 
@@ -3428,6 +3641,18 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .trust-stat-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .trust-stat-item:nth-child(2n) {
+    border-inline-end: none;
+  }
+
+  .trust-stat-item:nth-last-child(-n + 2) {
+    border-bottom: none;
+  }
+
   .benchmark-bars {
     grid-template-columns: 1fr;
   }
@@ -3435,6 +3660,10 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   .faq-layout {
     grid-template-columns: 1fr;
     gap: 28px;
+  }
+
+  .faq-header-col {
+    position: static;
   }
 
   .cs-hero-head {
@@ -3461,7 +3690,7 @@ html[lang='en'] .deliverables-folder-wrap .folder-float {
   }
 
   .faq-a {
-    padding-inline-start: 0;
+    padding-inline-start: clamp(18px, 2.4vw, 26px);
   }
 }
 
