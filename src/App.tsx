@@ -1,9 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { CONTENT, type Lang, type ProjectItem } from './data/content';
 import Magnet from './components/reactbits/Magnet';
+import ClickSpark from './components/reactbits/ClickSpark';
+import FolderFloat from './components/reactbits/FolderFloat';
+import SpotlightCard from './components/reactbits/SpotlightCard';
 import WorkShowcase from './components/WorkShowcase';
+import StackMigrationSection from './components/StackMigrationSection';
 import NetVisionLogo from './components/NetVisionLogo';
+import BrandCompanion from './components/BrandCompanion';
 import ScrollManifesto from './components/ScrollManifesto';
+import CinematicPreloader from './components/CinematicPreloader';
 import ProjectCaseStudyModal from './components/ProjectCaseStudyModal';
 import ProjectAuditWizard from './components/ProjectAuditWizard';
 import FaqSection from './components/FaqSection';
@@ -187,17 +193,22 @@ export default function App() {
     }
   };
 
-  const formatIndex = (idx: number) => {
-    const num = String(idx + 1).padStart(2, '0');
-    if (lang !== 'fa') return num;
-    const faDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
-    return num.replace(/\d/g, (d) => faDigits[Number(d)]);
-  };
-
   return (
-    <div className="page-shell">
-      {/* Subtle monochrome editorial film grain */}
-      <div className="film-grain" aria-hidden="true" />
+    <ClickSpark
+      sparkColor="#ffffff"
+      sparkSize={8}
+      sparkRadius={16}
+      sparkCount={7}
+      duration={320}
+      easing="ease-out"
+      disabled={isTouch}
+    >
+      <div className="page-shell">
+        {/* One-time subtle editorial curtain preloader */}
+        <CinematicPreloader />
+
+        {/* Subtle monochrome editorial film grain */}
+        <div className="film-grain" aria-hidden="true" />
 
       {/* Floating Top Glass Tab -> Dark Pill on Scroll */}
       <header className={`site-header${isDarkNav ? ' is-dark' : ''}`}>
@@ -406,7 +417,10 @@ export default function App() {
           </div>
         </section>
 
-        {/* SECTION 4: APPROACH — Borderless Architectural Hairline Ledger */}
+        {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES */}
+        <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
+
+        {/* SECTION 4: APPROACH — SpotlightCard Pillars + FolderFloat Showcase */}
         <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
           <div className="container">
             <div className="section-header reveal">
@@ -434,38 +448,59 @@ export default function App() {
               </div>
             </div>
 
-            <div className="approach-ledger-grid">
+            <div className="approach-spotlight-grid">
               {t.approach.items.map((col, idx) => (
-                <article key={idx} className="approach-pillar reveal">
+                <SpotlightCard
+                  key={idx}
+                  className="approach-spotlight-card reveal"
+                  spotlightColor="rgba(255, 255, 255, 0.14)"
+                  borderGlow={0.75}
+                  intensity={0.45}
+                  grain={0.04}
+                  theme="dark"
+                >
                   <span className="approach-num">{col.num}</span>
                   <h3 className="approach-title">{col.title}</h3>
                   <p className="approach-desc">{col.desc}</p>
-                </article>
+                </SpotlightCard>
               ))}
             </div>
 
-            {/* 6-Item Editorial Delivery Specification Ledger */}
-            <div className="deliverables-spec reveal">
-              <div className="deliverables-spec-head">
+            {/* Interactive React Bits FolderFloat Showcase */}
+            <div className="deliverables-band reveal">
+              <div className="deliverables-copy">
                 <div className="editorial-pair editorial-pair-md" dir="ltr">
                   <span className="pair-sans">Standard</span>
                   <em className="pair-serif">Deliverables</em>
                 </div>
-                <p className="deliverables-spec-sub">
-                  {lang === 'fa'
-                    ? 'استانداردهای ثابت در تحویل هر پروژه — بدون استثنا.'
-                    : 'Non-negotiable standards shipped with every engagement.'}
-                </p>
+                <p className="deliverables-hint">{t.approach.folderHint}</p>
               </div>
 
-              <ol className="deliverables-ledger">
-                {t.approach.folderItems.map((item, idx) => (
-                  <li className="deliverables-ledger-cell" key={item}>
-                    <span className="deliverables-cell-idx">{formatIndex(idx)}</span>
-                    <span className="deliverables-cell-title">{item}</span>
-                  </li>
-                ))}
-              </ol>
+              <div className="deliverables-folder-wrap" dir="ltr">
+                <FolderFloat
+                  key={lang}
+                  items={t.approach.folderItems}
+                  label={t.approach.folderLabel}
+                  sublabel={t.approach.folderSublabel}
+                  trigger={isTouch ? 'click' : 'hover'}
+                  onOpenChange={(isOpen) =>
+                    void playSound(isOpen ? 'interaction.tap' : 'interaction.subtle', {
+                      volume: isOpen ? 0.58 : 0.42,
+                    })
+                  }
+                  onSelect={() => void playSound('interaction.subtle', { volume: 0.55 })}
+                  folderColor="#18181B"
+                  frontColor="#27272A"
+                  paperColor="#F4F4F5"
+                  itemColor="#FFFFFF"
+                  itemTextColor="#09090B"
+                  labelColor="#FFFFFF"
+                  width={206}
+                  height={148}
+                  spread={190}
+                  lift={28}
+                />
+              </div>
             </div>
           </div>
         </section>
@@ -619,6 +654,20 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Subtle Interactive Brand Mascot Companion */}
+      <BrandCompanion
+        lang={lang}
+        activeSection={activeSection}
+        visible={
+          isDarkNav &&
+          !auditWizardOpen &&
+          !caseStudyProject &&
+          activeTeamIdx === null &&
+          lightboxIdx === null
+        }
+        onOpenAudit={() => openAuditWizard()}
+      />
 
       {/* SECTION 7: FOOTER — Full-bleed Monochrome Horse Canvas */}
       <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
@@ -834,6 +883,7 @@ export default function App() {
           </div>
         </div>
       </footer>
-    </div>
+      </div>
+    </ClickSpark>
   );
 }

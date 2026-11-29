@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import NetVisionLogo from './NetVisionLogo';
 
 interface ScrollManifestoProps {
   eyebrow: string;
@@ -26,6 +27,7 @@ export const ScrollManifesto: React.FC<ScrollManifestoProps> = ({ eyebrow, text 
       rafId = 0;
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight || 800;
+      // Smoothly illuminate from when section enters lower 82% to upper 28%
       const start = vh * 0.84;
       const end = vh * 0.28;
       const raw = (start - rect.top) / (start - end + rect.height * 0.35);
@@ -47,29 +49,32 @@ export const ScrollManifesto: React.FC<ScrollManifestoProps> = ({ eyebrow, text 
     };
   }, []);
 
-  const total = Math.max(words.length, 1);
-
   return (
     <section
       ref={sectionRef}
       className="manifesto-section"
       aria-label={eyebrow}
     >
+      {/* Giant tilted background mascot quietly tracking cursor & blinking */}
+      <div className="manifesto-bg-mascot" aria-hidden="true">
+        <NetVisionLogo
+          size={340}
+          bodyColor="rgba(255, 255, 255, 0.065)"
+          eyeColor="#000000"
+          animated
+        />
+      </div>
+
       <div className="container">
         <div className="manifesto-inner">
           <span className="manifesto-eyebrow">{eyebrow}</span>
           <p className="manifesto-text">
             {words.map((word, idx) => {
-              const start = idx / total;
-              const span = 2.4 / total;
-              const t = Math.max(0, Math.min(1, (progress - start) / span));
-              const opacity = 0.2 + t * 0.8;
+              const wordThreshold = idx / Math.max(words.length, 1);
+              const lit = progress >= wordThreshold;
               return (
                 <React.Fragment key={`${idx}-${word}`}>
-                  <span
-                    className="manifesto-word"
-                    style={{ opacity: Number(opacity.toFixed(3)) }}
-                  >
+                  <span className={`manifesto-word${lit ? ' is-lit' : ''}`}>
                     {word}
                   </span>{' '}
                 </React.Fragment>
