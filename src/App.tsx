@@ -9,6 +9,7 @@ import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
 import AgenticAiSection from './components/AgenticAiSection';
 import NetVisionLogo from './components/NetVisionLogo';
+import BrandCompanion from './components/BrandCompanion';
 import ScrollManifesto from './components/ScrollManifesto';
 import SpeedBenchmark from './components/SpeedBenchmark';
 import CinematicPreloader from './components/CinematicPreloader';
@@ -144,7 +145,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const ids = ['work', 'services', 'approach', 'team', 'contact'];
+    const ids = ['work', 'services', 'agentic-ai', 'approach', 'team', 'contact'];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length || !('IntersectionObserver' in window)) return;
     const obs = new IntersectionObserver(
@@ -214,9 +215,10 @@ export default function App() {
               onClick={playNavTap}
             >
               <NetVisionLogo
-                size={22}
+                size={25}
                 bodyColor="currentColor"
                 eyeColor={isDarkNav ? '#09090B' : '#FFFFFF'}
+                animated
               />
             </a>
             <span className="nav-divider" aria-hidden="true" />
@@ -276,7 +278,7 @@ export default function App() {
               </div>
 
               <div className="hero-brand-wrap">
-                <h1 className="hero-brand" dir="ltr">
+                <h1 className="hero-brand" data-text="Netvision" dir="ltr">
                   Netvision
                 </h1>
               </div>
@@ -661,6 +663,20 @@ export default function App() {
           </div>
         )}
 
+        {/* Subtle Interactive Brand Mascot Companion */}
+        <BrandCompanion
+          lang={lang}
+          activeSection={activeSection}
+          visible={
+            isDarkNav &&
+            !auditWizardOpen &&
+            !caseStudyProject &&
+            activeTeamIdx === null &&
+            lightboxIdx === null
+          }
+          onOpenAudit={() => openAuditWizard()}
+        />
+
         {/* SECTION 5: FOOTER — Full-bleed Monochrome Horse Canvas + Complete Sitemap & Monumental Wordmark */}
         <footer className="footer-section" id="contact" aria-labelledby="collab-heading">
           <div className="footer-frame">
@@ -739,6 +755,9 @@ export default function App() {
 
                   {/* Column 2: Center Hero CTA — Let's Collab */}
                   <div className="footer-cta-block reveal">
+                    <div className="footer-brand-mascot">
+                      <NetVisionLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+                    </div>
                     <div className="footer-status-row">
                       <span className="footer-status-pill">
                         <span className="footer-status-dot" aria-hidden="true" />

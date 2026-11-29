@@ -275,12 +275,11 @@ export const AgenticAiSection: React.FC<AgenticAiSectionProps> = ({ lang, onOpen
         <div className="agentic-stage reveal">
           <div className="agentic-stage-bar" dir="ltr">
             <div className="agentic-stage-brand">
-              <NetVisionLogo size={18} bodyColor="#FFFFFF" eyeColor="#09090B" />
+              <NetVisionLogo size={26} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
               <span>NETVISION AGENTIC SANDBOX</span>
             </div>
-            <span className="agentic-stage-status">
-              <i aria-hidden="true" />
-              {isFa ? 'دموی تعاملی · روی کارت‌ها یا میکروفون کلیک کنید' : 'Interactive Demo · Pick a card or try Voice'}
+            <span className="agentic-stage-status" dir={isFa ? 'rtl' : 'ltr'}>
+              {isFa ? 'دموی تعاملی · کارت‌ها یا میکروفون را امتحان کنید' : 'Interactive Demo · Try the cards or Voice'}
             </span>
           </div>
 

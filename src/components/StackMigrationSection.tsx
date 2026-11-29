@@ -3,7 +3,6 @@ import type { Lang } from '../data/content';
 import SpotlightCard from './reactbits/SpotlightCard';
 import StarBorder from './reactbits/StarBorder';
 import ShinyText from './reactbits/ShinyText';
-import ScrollVelocity from './reactbits/ScrollVelocity';
 
 interface StackMigrationSectionProps {
   lang: Lang;
@@ -60,17 +59,6 @@ export const StackMigrationSection: React.FC<StackMigrationSectionProps> = ({
       id="modern-stack"
       aria-labelledby="migration-heading"
     >
-      <ScrollVelocity
-        texts={[
-          'BEYOND WORDPRESS BLOAT',
-          'GLOBAL-GRADE ART DIRECTION',
-          'HEADLESS CMS',
-          'ZERO GENERIC TEMPLATES',
-          'SUB-SECOND SPEED',
-        ]}
-        className="migration-ribbon"
-      />
-
       <div className="container">
         <div className="section-header reveal">
           <div className="section-eyebrow">
