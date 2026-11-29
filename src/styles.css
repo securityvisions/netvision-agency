@@ -3407,12 +3407,19 @@ html[lang='en'] .faq-num {
 }
 
 /* React Bits FolderFloat Band */
+.deliverables-section {
+  padding-top: 0;
+  padding-bottom: clamp(44px, 6vw, 84px);
+  overflow-x: clip;
+}
+
 .deliverables-band {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 36px 56px;
-  padding-block: clamp(56px, 7vw, 96px);
+  padding-block: clamp(48px, 6.5vw, 88px);
+  border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
 }
 
@@ -3430,10 +3437,10 @@ html[lang='en'] .faq-num {
 
 .deliverables-folder-wrap {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  min-height: 220px;
-  padding-inline: 24px;
+  min-height: 280px;
+  padding: 120px 32px 16px;
 }
 
 .deliverables-folder-wrap .folder-float {
@@ -3442,6 +3449,34 @@ html[lang='en'] .faq-num {
 
 html[lang='en'] .deliverables-folder-wrap .folder-float {
   font-family: var(--font-en);
+}
+
+@media (max-width: 900px) {
+  .deliverables-band {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 12px;
+    padding-block: 44px 52px;
+  }
+
+  .deliverables-copy {
+    align-items: center;
+  }
+
+  .deliverables-folder-wrap {
+    width: 100%;
+    min-height: 360px;
+    padding: 210px 8px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .deliverables-folder-wrap .folder-float__item {
+    font-size: 11.5px;
+    height: 30px;
+    padding: 0 11px;
+  }
 }
 
 .studio-credits {

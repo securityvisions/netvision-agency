@@ -3,7 +3,6 @@ import { CONTENT, type Lang, type ProjectItem } from './data/content';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import FolderFloat from './components/reactbits/FolderFloat';
-import SpotlightCard from './components/reactbits/SpotlightCard';
 import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
 import NetVisionLogo from './components/NetVisionLogo';
@@ -38,6 +37,7 @@ export default function App() {
   const [auditWizardOpen, setAuditWizardOpen] = useState(false);
   const [auditInitialTopic, setAuditInitialTopic] = useState<string | undefined>(undefined);
   const [isTouch, setIsTouch] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const { playSound, muted, setMuted } = useSensoryUI();
 
   const openAuditWizard = (topic?: string) => {
@@ -124,11 +124,19 @@ export default function App() {
   }, [lang, t.metaTitle]);
 
   useEffect(() => {
-    const mq = window.matchMedia('(hover: none), (pointer: coarse)');
-    const sync = () => setIsTouch(mq.matches);
+    const mqTouch = window.matchMedia('(hover: none), (pointer: coarse)');
+    const mqMobile = window.matchMedia('(max-width: 640px)');
+    const sync = () => {
+      setIsTouch(mqTouch.matches);
+      setIsMobile(mqMobile.matches);
+    };
     sync();
-    mq.addEventListener('change', sync);
-    return () => mq.removeEventListener('change', sync);
+    mqTouch.addEventListener('change', sync);
+    mqMobile.addEventListener('change', sync);
+    return () => {
+      mqTouch.removeEventListener('change', sync);
+      mqMobile.removeEventListener('change', sync);
+    };
   }, []);
 
   useEffect(() => {
@@ -143,7 +151,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const ids = ['work', 'services', 'approach', 'team', 'contact'];
+    const ids = ['work', 'services', 'team', 'contact'];
     const els = ids.map((id) => document.getElementById(id)).filter(Boolean) as HTMLElement[];
     if (!els.length || !('IntersectionObserver' in window)) return;
     const obs = new IntersectionObserver(
@@ -231,9 +239,6 @@ export default function App() {
           </a>
           <a href="#services" className={`nav-link${activeSection === 'services' ? ' is-active' : ''}`}>
             {t.nav.services}
-          </a>
-          <a href="#approach" className={`nav-link${activeSection === 'approach' ? ' is-active' : ''}`}>
-            {t.nav.approach}
           </a>
           <a href="#team" className={`nav-link${activeSection === 'team' ? ' is-active' : ''}`}>
             {t.nav.team}
@@ -420,53 +425,13 @@ export default function App() {
         {/* SECTION 3.5: BEYOND WORDPRESS & GENERIC TEMPLATES */}
         <StackMigrationSection lang={lang} onOpenAudit={(topic) => openAuditWizard(topic)} />
 
-        {/* SECTION 4: APPROACH — SpotlightCard Pillars + FolderFloat Showcase */}
-        <section className="section approach-section" id="approach" aria-labelledby="approach-heading">
+        {/* SECTION 4: STANDARD DELIVERABLES — Interactive FolderFloat Showcase */}
+        <section
+          className="section deliverables-section"
+          id="deliverables"
+          aria-label={lang === 'fa' ? 'استانداردهای تحویل پروژه' : 'Standard Deliverables'}
+        >
           <div className="container">
-            <div className="section-header reveal">
-              <div className="section-eyebrow">
-                <span className="eyebrow-dot" aria-hidden="true" />
-                <span>{t.approach.eyebrow}</span>
-              </div>
-              <div className="section-heading-row">
-                <h2 className="section-title" id="approach-heading">
-                  {lang === 'fa' ? (
-                    t.approach.headingFa
-                  ) : (
-                    <span className="editorial-pair" dir="ltr">
-                      <span className="pair-sans">{t.approach.headingSans}</span>
-                      <em className="pair-serif">{t.approach.headingSerif}</em>
-                    </span>
-                  )}
-                </h2>
-                {lang === 'fa' && (
-                  <span className="editorial-pair editorial-pair-sub" dir="ltr" aria-hidden="true">
-                    <span className="pair-sans">{t.approach.headingSans}</span>
-                    <em className="pair-serif">{t.approach.headingSerif}</em>
-                  </span>
-                )}
-              </div>
-            </div>
-
-            <div className="approach-spotlight-grid">
-              {t.approach.items.map((col, idx) => (
-                <SpotlightCard
-                  key={idx}
-                  className="approach-spotlight-card reveal"
-                  spotlightColor="rgba(255, 255, 255, 0.14)"
-                  borderGlow={0.75}
-                  intensity={0.45}
-                  grain={0.04}
-                  theme="dark"
-                >
-                  <span className="approach-num">{col.num}</span>
-                  <h3 className="approach-title">{col.title}</h3>
-                  <p className="approach-desc">{col.desc}</p>
-                </SpotlightCard>
-              ))}
-            </div>
-
-            {/* Interactive React Bits FolderFloat Showcase */}
             <div className="deliverables-band reveal">
               <div className="deliverables-copy">
                 <div className="editorial-pair editorial-pair-md" dir="ltr">
@@ -478,7 +443,7 @@ export default function App() {
 
               <div className="deliverables-folder-wrap" dir="ltr">
                 <FolderFloat
-                  key={lang}
+                  key={`${lang}-${isMobile ? 'm' : 'd'}`}
                   items={t.approach.folderItems}
                   label={t.approach.folderLabel}
                   sublabel={t.approach.folderSublabel}
@@ -495,10 +460,10 @@ export default function App() {
                   itemColor="#FFFFFF"
                   itemTextColor="#09090B"
                   labelColor="#FFFFFF"
-                  width={206}
-                  height={148}
-                  spread={190}
-                  lift={28}
+                  width={isMobile ? 184 : 206}
+                  height={isMobile ? 132 : 148}
+                  spread={isMobile ? 148 : 190}
+                  lift={isMobile ? 22 : 28}
                 />
               </div>
             </div>
@@ -717,26 +682,20 @@ export default function App() {
                       </a>
                     </li>
                     <li>
-                      <a href="#approach" className="footer-nav-link">
-                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۳' : '03'}</span>
-                        <span>{t.nav.approach}</span>
-                      </a>
-                    </li>
-                    <li>
                       <a href="#team" className="footer-nav-link">
-                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۴' : '04'}</span>
+                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۳' : '03'}</span>
                         <span>{t.nav.team}</span>
                       </a>
                     </li>
                     <li>
                       <a href="#faq" className="footer-nav-link">
-                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۵' : '05'}</span>
+                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۴' : '04'}</span>
                         <span>{lang === 'fa' ? 'سؤالات پرتکرار' : 'FAQ'}</span>
                       </a>
                     </li>
                     <li>
                       <a href="#contact" className="footer-nav-link">
-                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۶' : '06'}</span>
+                        <span className="footer-nav-idx">{lang === 'fa' ? '۰۵' : '05'}</span>
                         <span>{t.nav.contact}</span>
                       </a>
                     </li>
