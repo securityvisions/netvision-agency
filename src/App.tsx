@@ -4,14 +4,12 @@ import FolderFloat from './components/reactbits/FolderFloat';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import SpotlightCard from './components/reactbits/SpotlightCard';
-import MagicStatsBento from './components/MagicStatsBento';
 import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
 import AgenticAiSection from './components/AgenticAiSection';
 import NetVisionLogo from './components/NetVisionLogo';
 import BrandCompanion from './components/BrandCompanion';
 import ScrollManifesto from './components/ScrollManifesto';
-import SpeedBenchmark from './components/SpeedBenchmark';
 import CinematicPreloader from './components/CinematicPreloader';
 import ProjectCaseStudyModal from './components/ProjectCaseStudyModal';
 import ProjectAuditWizard from './components/ProjectAuditWizard';
@@ -306,10 +304,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* SECTION 1.5: MONUMENTAL MAGICBENTO PROOF & CLIENT MARQUEE */}
-          <MagicStatsBento lang={lang} clients={t.trustStrip.clients} />
-
-          {/* SECTION 2: SELECTED WORK — Obsidian Dark Editorial + React Bits TiltedCard Showcase */}
+          {/* SECTION 2: SELECTED WORK — Editorial + React Bits TiltedCard Showcase */}
           <section className="section work-section" id="work" aria-labelledby="work-heading">
             <div className="container">
               <div className="section-header reveal">
@@ -469,9 +464,6 @@ export default function App() {
                   </SpotlightCard>
                 ))}
               </div>
-
-              {/* Interactive Before/After Speed Benchmark */}
-              <SpeedBenchmark lang={lang} onOpenAudit={() => openAuditWizard()} />
 
               {/* Interactive React Bits FolderFloat Showcase */}
               <div className="deliverables-band reveal">
@@ -756,7 +748,7 @@ export default function App() {
                   {/* Column 2: Center Hero CTA — Let's Collab */}
                   <div className="footer-cta-block reveal">
                     <div className="footer-brand-mascot">
-                      <NetVisionLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+                      <NetVisionLogo size={96} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
                     </div>
                     <div className="footer-status-row">
                       <span className="footer-status-pill">

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import NetVisionLogo from './NetVisionLogo';
 
 interface ScrollManifestoProps {
   eyebrow: string;
@@ -54,6 +55,16 @@ export const ScrollManifesto: React.FC<ScrollManifestoProps> = ({ eyebrow, text 
       className="manifesto-section"
       aria-label={eyebrow}
     >
+      {/* Giant tilted background mascot quietly tracking cursor & blinking */}
+      <div className="manifesto-bg-mascot" aria-hidden="true">
+        <NetVisionLogo
+          size={340}
+          bodyColor="rgba(255, 255, 255, 0.065)"
+          eyeColor="#000000"
+          animated
+        />
+      </div>
+
       <div className="container">
         <div className="manifesto-inner">
           <span className="manifesto-eyebrow">{eyebrow}</span>

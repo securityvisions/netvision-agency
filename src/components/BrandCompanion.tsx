@@ -127,7 +127,7 @@ export const BrandCompanion: React.FC<BrandCompanionProps> = ({
         onClick={handleMascotClick}
         aria-label={isFa ? 'گفت‌وگو با نماد نت‌ویژن' : 'Talk to NetVision mascot'}
       >
-        <NetVisionLogo size={30} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+        <NetVisionLogo size={36} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
       </button>
     </div>
   );

@@ -54,7 +54,7 @@ export const CinematicPreloader: React.FC = () => {
     >
       <div className="preloader-inner">
         <div className="preloader-brand-row">
-          <NetVisionLogo size={38} bodyColor="#FFFFFF" eyeColor="#09090B" />
+          <NetVisionLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
           <span className="preloader-brand">Netvision</span>
         </div>
         <div className="preloader-meta">

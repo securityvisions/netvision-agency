@@ -234,6 +234,16 @@ export const AgenticAiSection: React.FC<AgenticAiSectionProps> = ({ lang, onOpen
       id="agentic-ai"
       aria-labelledby="agentic-heading"
     >
+      {/* Monumental tilted peeking mascot in the background */}
+      <div className="agentic-bg-mascot" aria-hidden="true">
+        <NetVisionLogo
+          size={320}
+          bodyColor="rgba(255, 255, 255, 0.055)"
+          eyeColor="#000000"
+          animated
+        />
+      </div>
+
       <div className="container">
         <div className="section-header reveal">
           <div className="section-eyebrow">
@@ -275,7 +285,7 @@ export const AgenticAiSection: React.FC<AgenticAiSectionProps> = ({ lang, onOpen
         <div className="agentic-stage reveal">
           <div className="agentic-stage-bar" dir="ltr">
             <div className="agentic-stage-brand">
-              <NetVisionLogo size={26} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+              <NetVisionLogo size={32} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
               <span>NETVISION AGENTIC SANDBOX</span>
             </div>
             <span className="agentic-stage-status" dir={isFa ? 'rtl' : 'ltr'}>
