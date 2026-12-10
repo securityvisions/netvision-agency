@@ -71,7 +71,7 @@ export const TeamProfileModal: React.FC<TeamProfileModalProps> = ({
           {/* Top micro Swiss header */}
           <div className="mono-top-bar">
             <div className="mono-micro-stack" dir="ltr">
-              <span>NETVISION STUDIO</span>
+              <span>NOVELLE STUDIO</span>
               <span>PROFILE {member.index} / 04</span>
               <span>{member.handle.toUpperCase()}</span>
             </div>

@@ -146,7 +146,7 @@ export interface SiteContent {
 
 export const CONTENT: Record<Lang, SiteContent> = {
   fa: {
-    metaTitle: 'NetVision Studio — استودیو طراحی و مهندسی وب نت‌ویژن',
+    metaTitle: 'Novelle Studio — استودیو طراحی و مهندسی وب نوول',
     nav: {
       work: 'نمونه‌ها',
       services: 'سرویس‌ها',
@@ -422,7 +422,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           signature: 'Parsa.',
           taste: ['موشن فیزیکی و ۶۰ فریم‌برثانیه', 'ادیتوریال مونوکروم و WebGL ظریف', 'جزئیات میکرو در سطح Awwwards'],
           experience: [
-            'کارگردانی هنری و پیاده‌سازی رابط‌های ادیتوریال و تعاملی نت‌ویژن',
+            'کارگردانی هنری و پیاده‌سازی رابط‌های ادیتوریال و تعاملی نوول',
             'ساخت تجربه‌های فرانت‌اند مدرن با React، WebGL و انیمیشن‌های دقیق',
             'طراحی هویت بصری دیجیتال برای برندهایی که نمی‌خواهند شبیه بقیه باشند',
           ],
@@ -441,7 +441,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           experience: [
             'معماری ۲۷ برابر افزایش سرعت داریا سپهر سلامت و موتور جذب لید نمایشگاهی',
             'طراحی ساختار فروش B2B برای کاتالوگ‌های +۶۰۰ قلمی و صادراتی',
-            'رهبری فنی، رشد و استقرار زیرساخت‌های پایدار در نت‌ویژن (از ۲۰۲۵)',
+            'رهبری فنی، رشد و استقرار زیرساخت‌های پایدار در نوول (از ۲۰۲۵)',
           ],
         },
         {
@@ -522,12 +522,12 @@ export const CONTENT: Record<Lang, SiteContent> = {
       homeLabel: 'خانه',
       contactHeading: 'ارتباط مستقیم',
       location: 'تهران · همکاری بین‌المللی',
-      copyright: '© ۲۰۲۵ استودیو طراحی و مهندسی وب نت‌ویژن (NetVision Studio)',
+      copyright: '© ۲۰۲۵ استودیو طراحی و مهندسی وب نوول (Novelle Studio)',
       backToTop: 'بازگشت به بالا ↑',
     },
   },
   en: {
-    metaTitle: 'NetVision Studio — Independent Web Design & Engineering Studio',
+    metaTitle: 'Novelle Studio — Independent Web Design & Engineering Studio',
     nav: {
       work: 'Work',
       services: 'Services',
@@ -802,7 +802,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           signature: 'Parsa.',
           taste: ['60fps tactile physics motion', 'Monochrome editorial & subtle WebGL', 'Awwwards-level micro craft'],
           experience: [
-            'Art direction & interactive frontend architecture for NetVision Studio',
+            'Art direction & interactive frontend architecture for Novelle Studio',
             'Crafting modern React, WebGL & bespoke motion experiences',
             'Building digital identities for brands that refuse to be background noise',
           ],
@@ -821,7 +821,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
           experience: [
             'Architected 27× speed acceleration & exhibition lead engine for Daria Sepehr',
             'Designed B2B catalog infrastructure for 600+ technical SKUs & export teams',
-            'Leading technical architecture & growth at NetVision Studio (Est. 2025)',
+            'Leading technical architecture & growth at Novelle Studio (Est. 2025)',
           ],
         },
         {
@@ -902,7 +902,7 @@ export const CONTENT: Record<Lang, SiteContent> = {
       homeLabel: 'Home',
       contactHeading: 'Direct Contact',
       location: 'Tehran · Worldwide',
-      copyright: '© 2025 NetVision Studio. Independent Web Design & Engineering.',
+      copyright: '© 2025 Novelle Studio. Independent Web Design & Engineering.',
       backToTop: 'Back to top ↑',
     },
   },

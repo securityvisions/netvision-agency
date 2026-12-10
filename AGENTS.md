@@ -1,10 +1,10 @@
-# NetVision Studio — Brand, Reels & Motion Design Rules (Persistent Preferences)
+# Novelle Studio — Brand, Reels & Motion Design Rules (Persistent Preferences)
 
-Whenever building Instagram Reels, motion graphics, brand content, or UI showcases for **NetVision Studio** in this repository, strictly follow the **Apple Keynote × Linear Release — Tier-1 Studio Standard**:
+Whenever building Instagram Reels, motion graphics, brand content, or UI showcases for **Novelle Studio** (Persian: **نوول**) in this repository, strictly follow the **Apple Keynote × Linear Release — Tier-1 Studio Standard**:
 
 1. **Brand Positioning (`Show, Don't Beg` — Tier-1 International Studio):**
-   - **NetVision** is a full-spectrum **Independent Design, Brand, Product & Motion Studio** (Brand Identity & Logos · Design Systems & Bespoke UI Components · Digital Products & Web · Motion & Brand Content · Strategic Partnerships).
-   - **NEVER** shrink NetVision into a small "WordPress replacement" shop or end Reels with needy "free website audit / comment X" sales pitches.
+   - **Novelle** is a full-spectrum **Independent Design, Brand, Product & Motion Studio** (Brand Identity & Logos · Design Systems & Bespoke UI Components · Digital Products & Web · Motion & Brand Content · Strategic Partnerships).
+   - **NEVER** shrink Novelle into a small "WordPress replacement" shop or end Reels with needy "free website audit / comment X" sales pitches.
    - Win both general audiences (viral reach/shares) and ambitious founders through **undeniable taste, sharp marketing/growth Aha Moments, and world-class execution**.
 
 2. **ZERO PDF / Poster Layouts:**
@@ -20,7 +20,7 @@ Whenever building Instagram Reels, motion graphics, brand content, or UI showcas
 
 4. **Marketing Aha Moments + Constant Visual Novelty:**
    - Every Reel must deliver a **real, non-obvious marketing/growth insight** (e.g. *Built-in Virality*, *Price Anchoring*, *Free-Shipping Threshold*, *High-Intent Capture*, *Design as Distribution*) — never dry "خب که چی؟" trivia and never tabloid clickbait ("زرد").
-   - Shift framing every 1.5–2.5s via Match-Cuts (`Overlap::Previous`), scale shifts, macro UI, and 3D lighting sweeps → close with the **real blinking NetVision Mascot Logo outro (`viral_reels_kit::render_netvision_logo`, NEVER a plain font `"n"`)** and a calm, poised studio signature (`Brand · Design Systems · Product · Motion`).
+   - Shift framing every 1.5–2.5s via Match-Cuts (`Overlap::Previous`), scale shifts, macro UI, and 3D lighting sweeps → close with the **real blinking Novelle Mascot Logo outro (`viral_reels_kit::BrandTheme::render_mark`, NEVER a plain font `"n"`)** and a calm, poised studio signature (`Brand · Design Systems · Product · Motion`).
 
 5. **True Right-to-Left Persian Typing + Mechanical Keyboard SFX:**
    - Never pop words with centered layout jitter. Render the intact HarfBuzz-shaped Persian sentence and reveal it **right-to-left** using a stepped character `<clipPath>` + live blinking caret `|` riding the left edge, synced to real mechanical keyboard keystrokes (`/home/parsavisions/content-studio/assets/sfx/paper-camera/mech-key.wav`).
@@ -30,5 +30,5 @@ Whenever building Instagram Reels, motion graphics, brand content, or UI showcas
    - Layer rich, tasteful studio SFX (Filmkid Pro clicks/whooshes/risers, Studio-v2 Apple taps/silk whooshes/cinema booms, mechanical keystrokes, UI confirmation chimes) locked to exact animation keyframes + beat-synced minimal music (`linear_minimal_pulse_108bpm.wav` / `glass_arpeggio_clarity.wav`), mastered cleanly to `-14.0 LUFS` / True Peak `< -1.5 dBFS` (or SFX-only when user is recording VO).
 
 7. **Workspace Separation & Native GPU Analogue FX (`vhs-fx-kit`):**
-   - Keep `/home/parsavisions/netvision-agency` strictly clean for the main NetVision website (`src/`, `public/`), `brand-book/`, and `AGENTS.md`. Do NOT put Rust reel crates, `target/` build caches, or unrelated prototypes inside `netvision-agency` — all video/reels projects live in `/home/parsavisions/content-studio/brands/netvision/social-media/` and `/home/parsavisions/content-studio/projects/`.
+   - Keep this repository strictly clean for the main Novelle website (`src/`, `public/`), `brand-book/`, and `AGENTS.md`. Do NOT put Rust reel crates, `target/` build caches, or unrelated prototypes inside it — all video/reels projects live in `/home/parsavisions/content-studio/brands/novelle/social-media/` and `/home/parsavisions/content-studio/projects/`.
    - For high-taste optical, CRT, Rutt-Etra scan processor, overdriven studio, VHS tape, or physical analogue transitions (all 9 Category D transitions), use the native SkSL crate `/home/parsavisions/content-studio/crates/vhs-fx-kit` (ported from `dmitrykurash/vhs-productions`, reference editor at `/home/parsavisions/content-studio/tools/vhs-productions`). Use physical signal/optical models deliberately for creative impact — never slap cheap, muddy grunge/dust overlays on top of clean UI.

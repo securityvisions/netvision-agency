@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import NetVisionLogo from './NetVisionLogo';
+import NovelleLogo from './NovelleLogo';
 
-const PRELOADER_KEY = 'netvision-preloader-seen';
+const PRELOADER_KEY = 'novelle-preloader-seen';
 
 export const CinematicPreloader: React.FC = () => {
   const [visible, setVisible] = useState<boolean>(() => {
@@ -54,8 +54,8 @@ export const CinematicPreloader: React.FC = () => {
     >
       <div className="preloader-inner">
         <div className="preloader-brand-row">
-          <NetVisionLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
-          <span className="preloader-brand">Netvision</span>
+          <NovelleLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+          <span className="preloader-brand">Novelle</span>
         </div>
         <div className="preloader-meta">
           <span>EST. 2025 · STUDIO</span>
