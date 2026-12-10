@@ -31,7 +31,17 @@ const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..
  * `git ls-files` never lists `node_modules/`, `dist/`, `.git/` or ignored build output,
  * so those never need a pattern here.
  */
-const EXCLUDED_PATH = [/^scripts\/brand-tokens\.mjs$/];
+const EXCLUDED_PATH = [
+  /^scripts\/brand-tokens\.mjs$/,
+  /**
+   * `public/CNAME` is infrastructure, not brand surface. It still names the old domain
+   * because that is the domain currently pointed at GitHub Pages and issuing a valid
+   * certificate; `novelle.ir` is registered but its DNS still resolves to a suspended
+   * third-party host, so switching it here would take the site offline. Flip this file
+   * and the Pages custom domain together, once `novelle.ir` resolves to Pages (see #6).
+   */
+  /^public\/CNAME$/,
+];
 
 /**
  * Brand artifacts that live outside git's view: the brand book and the exported brand
