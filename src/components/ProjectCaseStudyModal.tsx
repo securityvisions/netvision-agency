@@ -56,7 +56,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
         {/* Top Swiss micro-header */}
         <div className="cs-top-bar">
           <div className="cs-micro-stack" dir="ltr">
-            <span>NETVISION STUDIO</span>
+            <span>NOVELLE STUDIO</span>
             <span>CASE STUDY {project.index}</span>
             <span>{project.tag}</span>
           </div>

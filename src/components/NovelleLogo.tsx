@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-interface NetVisionLogoProps {
+interface NovelleLogoProps {
   className?: string;
   size?: number;
   /** Fill color for the body; defaults to currentColor so it adapts to light/dark themes */
@@ -12,7 +12,7 @@ interface NetVisionLogoProps {
   ariaLabel?: string;
 }
 
-export const NetVisionLogo: React.FC<NetVisionLogoProps> = ({
+export const NovelleLogo: React.FC<NovelleLogoProps> = ({
   className = '',
   size = 26,
   bodyColor = 'currentColor',
@@ -112,4 +112,4 @@ export const NetVisionLogo: React.FC<NetVisionLogoProps> = ({
   );
 };
 
-export default NetVisionLogo;
+export default NovelleLogo;

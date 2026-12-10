@@ -114,7 +114,7 @@ export const StackMigrationSection: React.FC<StackMigrationSectionProps> = ({
             </ul>
           </div>
 
-          {/* Right Card: NetVision Modern Architecture with StarBorder */}
+          {/* Right Card: Novelle Modern Architecture with StarBorder */}
           <StarBorder className="migration-modern-wrap reveal" speed={6.5}>
             <SpotlightCard
               className="migration-card migration-card--modern"
@@ -126,7 +126,7 @@ export const StackMigrationSection: React.FC<StackMigrationSectionProps> = ({
             >
               <div className="migration-card-head">
                 <ShinyText
-                  text={isFa ? 'استاندارد نت‌ویژن · استک مدرن + CMS' : 'NETVISION STANDARD · MODERN STACK + CMS'}
+                  text={isFa ? 'استاندارد نوول · استک مدرن + CMS' : 'NOVELLE STANDARD · MODERN STACK + CMS'}
                   className="migration-badge migration-badge--shiny"
                   speed={4}
                 />
