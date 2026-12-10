@@ -31,8 +31,12 @@ jobs:
         run: npm ci
 
       # Brand gate: a half-renamed site must never reach the artifact. The guard scans
-      # tracked source for a legacy brand token, then the spec opens the real
-      # `vite build` + `vite preview` output and checks the rendered page.
+      # tracked source (plus the local brand artifacts) for a legacy brand token, then the
+      # spec opens the real `vite build` + `vite preview` output and checks the page.
+      # Locally the same gate is two commands, matching AGENTS.md rule 7:
+      #   npm run test:brand:install   (once per machine: downloads Chromium)
+      #   npm run build && npm run test:brand
+      # CI installs with --with-deps because the runner also needs the OS libraries.
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 

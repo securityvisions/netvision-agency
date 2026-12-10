@@ -11,6 +11,8 @@ import { LEGACY_LATIN, LEGACY_PERSIAN } from '../scripts/brand-tokens.mjs';
  * agree on what counts as the old name.
  */
 
+// Deliberately independent of src/data/content.ts: a spec that imports the constant
+// proves nothing about the rendered href. This literal is the assertion.
 const STUDIO_EMAIL = 'hello@novelle.studio';
 const BRAND = 'Novelle';
 

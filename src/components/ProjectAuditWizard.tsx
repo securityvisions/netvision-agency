@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import type { Lang } from '../data/content';
+import { STUDIO_EMAIL, type Lang } from '../data/content';
 import { useSensoryUI } from '../lib/sensory-ui';
 
 interface ProjectAuditWizardProps {
@@ -96,7 +96,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
   };
 
   const whatsappUrl = `https://wa.me/989908837633?text=${encodeURIComponent(buildMessage())}`;
-  const mailtoUrl = `mailto:hello@novelle.studio?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
     isFa ? `درخواست پروژه — ${selectedScope}` : `Project Inquiry — ${selectedScope}`
   )}&body=${encodeURIComponent(buildMessage())}`;
 

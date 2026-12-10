@@ -144,6 +144,13 @@ export interface SiteContent {
   };
 }
 
+/**
+ * The studio's public address, in one place: the footer and the audit wizard's mailto
+ * both resolve to it. `tests/brand.spec.ts` deliberately keeps its own literal, so a
+ * typo here cannot make the spec agree with the thing it is supposed to check.
+ */
+export const STUDIO_EMAIL = 'hello@novelle.studio';
+
 export const CONTENT: Record<Lang, SiteContent> = {
   fa: {
     metaTitle: 'Novelle Studio — استودیو طراحی و مهندسی وب نوول',

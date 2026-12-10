@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { CONTENT, type Lang, type ProjectItem } from './data/content';
+import { CONTENT, STUDIO_EMAIL, type Lang, type ProjectItem } from './data/content';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import FolderFloat from './components/reactbits/FolderFloat';
@@ -23,7 +23,6 @@ const STORAGE_KEY = 'novelle-lang';
  * reset to Persian; never written, so the old name cannot leak back into storage.
  */
 const LEGACY_STORAGE_KEY = 'netvision-lang';
-const STUDIO_EMAIL = 'hello@novelle.studio';
 
 function getInitialLang(): Lang {
   if (typeof window === 'undefined') return 'fa';
