@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import type { Lang } from '../data/content';
-import NetVisionLogo from './NetVisionLogo';
+import NovelleLogo from './NovelleLogo';
 import { useSensoryUI } from '../lib/sensory-ui';
 
 interface BrandCompanionProps {
@@ -39,12 +39,12 @@ const SECTION_LINES: Record<string, { fa: string; en: string }> = {
 
 const EXTRA_LINES = {
   fa: [
-    'سلام! من نماد نت‌ویژنم — چشمم به جزئیاته.',
+    'سلام! من نماد نوولم — چشمم به جزئیاته.',
     'سایت فعلیت کنده؟ بررسی اولیه‌ش رایگانه.',
     'قالب آماده و شلوغی اینجا ممنوعه.',
   ],
   en: [
-    'Hey — I’m NetVision’s mark. Eyes on every detail.',
+    'Hey — I’m Novelle’s mark. Eyes on every detail.',
     'Slow legacy site? First technical audit is free.',
     'Zero generic templates. Pure craft.',
   ],
@@ -125,9 +125,9 @@ export const BrandCompanion: React.FC<BrandCompanionProps> = ({
         type="button"
         className="nv-companion-btn"
         onClick={handleMascotClick}
-        aria-label={isFa ? 'گفت‌وگو با نماد نت‌ویژن' : 'Talk to NetVision mascot'}
+        aria-label={isFa ? 'گفت‌وگو با نماد نوول' : 'Talk to Novelle mascot'}
       >
-        <NetVisionLogo size={36} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+        <NovelleLogo size={36} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
       </button>
     </div>
   );

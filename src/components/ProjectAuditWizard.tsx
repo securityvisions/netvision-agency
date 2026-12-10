@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import type { Lang } from '../data/content';
+import { STUDIO_EMAIL, type Lang } from '../data/content';
 import { useSensoryUI } from '../lib/sensory-ui';
 
 interface ProjectAuditWizardProps {
@@ -79,14 +79,14 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
   const buildMessage = () => {
     const lines = isFa
       ? [
-          'سلام تیم نت‌ویژن،',
+          'سلام تیم نوول،',
           `موضوع پروژه: ${selectedScope}`,
           `زمان‌بندی مدنظر: ${timeline}`,
           siteUrl.trim() ? `آدرس سایت فعلی: ${siteUrl.trim()}` : '',
           note.trim() ? `توضیحات: ${note.trim()}` : '',
         ]
       : [
-          'Hi NetVision Studio,',
+          'Hi Novelle Studio,',
           `Project scope: ${selectedScope}`,
           `Target timeline: ${timeline}`,
           siteUrl.trim() ? `Current website: ${siteUrl.trim()}` : '',
@@ -96,7 +96,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
   };
 
   const whatsappUrl = `https://wa.me/989908837633?text=${encodeURIComponent(buildMessage())}`;
-  const mailtoUrl = `mailto:hello@netvision.studio?subject=${encodeURIComponent(
+  const mailtoUrl = `mailto:${STUDIO_EMAIL}?subject=${encodeURIComponent(
     isFa ? `درخواست پروژه — ${selectedScope}` : `Project Inquiry — ${selectedScope}`
   )}&body=${encodeURIComponent(buildMessage())}`;
 
@@ -116,7 +116,7 @@ export const ProjectAuditWizard: React.FC<ProjectAuditWizardProps> = ({
         <div className="wizard-head">
           <div>
             <span className="wizard-kicker" dir="ltr">
-              NETVISION · QUICK BRIEF & FREE AUDIT
+              NOVELLE · QUICK BRIEF & FREE AUDIT
             </span>
             <h3 className="wizard-title" id="wizard-title">
               {isFa ? 'شروع پروژه یا بررسی رایگان سایت' : 'Start a Project or Free Audit'}

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NetVision Studio — Editorial Monochrome Design System
+   Novelle Studio — Editorial Monochrome Design System
    Fonts: Geist (Hero & Wordmarks) · Inter (English UI) · Peyda (Persian)
           SeriouslyNostalgic / Instrument Serif Italic (Editorial Accents)
    Motion: Emil Kowalski Design Engineering Rules
@@ -393,7 +393,14 @@ html[lang='en'] .hero-meta {
 .hero-brand {
   font-family: var(--font-hero);
   font-weight: 500;
-  font-size: clamp(4.2rem, 21.5vw, 22.5rem);
+  /*
+   * Sized for the optical width of the line, not for the word. At the same font-size
+   * the new wordmark is 1.286x narrower than the pre-rebrand one (measured in
+   * Chromium: 1002px vs 1291px at the 360px cap on a 1920px viewport), so every term
+   * is scaled by that ratio: 21.5vw -> 27.7vw, 22.5rem -> 28.9rem. The 4.2rem floor is
+   * left alone because it only binds below a ~243px viewport, outside the tested range.
+   */
+  font-size: clamp(4.2rem, 27.7vw, 28.9rem);
   line-height: 0.86;
   letter-spacing: -0.105em;
   color: #FFFFFF;
@@ -2462,8 +2469,9 @@ html[lang='en'] .footer-nav-idx {
     font-size: 0.82rem;
   }
 
+  /* Same 1.286x optical correction as the base rule: 22vw -> 28.5vw, 6.4rem -> 8.2rem. */
   .hero-brand {
-    font-size: clamp(3.6rem, 22vw, 6.4rem);
+    font-size: clamp(3.6rem, 28.5vw, 8.2rem);
   }
 }
 

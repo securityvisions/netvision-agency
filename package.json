@@ -1,12 +1,14 @@
 {
-  "name": "netvision-studio",
+  "name": "novelle-studio",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:brand:install": "playwright install chromium",
+    "test:brand": "node scripts/check-brand.mjs && playwright test tests/brand.spec.ts"
   },
   "dependencies": {
     "@types/matter-js": "^0.20.2",
@@ -15,6 +17,7 @@
     "react-dom": "^19.1.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.62.1",
     "@types/react": "^19.1.0",
     "@types/react-dom": "^19.1.0",
     "@vitejs/plugin-react": "^4.4.1",

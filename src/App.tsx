@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { CONTENT, type Lang, type ProjectItem } from './data/content';
+import { CONTENT, STUDIO_EMAIL, type Lang, type ProjectItem } from './data/content';
 import Magnet from './components/reactbits/Magnet';
 import ClickSpark from './components/reactbits/ClickSpark';
 import FolderFloat from './components/reactbits/FolderFloat';
 import WorkShowcase from './components/WorkShowcase';
 import StackMigrationSection from './components/StackMigrationSection';
-import NetVisionLogo from './components/NetVisionLogo';
+import NovelleLogo from './components/NovelleLogo';
 import BrandCompanion from './components/BrandCompanion';
 import ScrollManifesto from './components/ScrollManifesto';
 import CinematicPreloader from './components/CinematicPreloader';
@@ -17,12 +17,17 @@ import { TeamCard } from './components/TeamCard';
 import { TeamProfileModal } from './components/TeamProfileModal';
 import { useSensoryUI } from './lib/sensory-ui';
 
-const STORAGE_KEY = 'netvision-lang';
-const STUDIO_EMAIL = 'hello@netvision.studio';
+const STORAGE_KEY = 'novelle-lang';
+/**
+ * Pre-rename key. Still read so a visitor who picked English before the rename is not
+ * reset to Persian; never written, so the old name cannot leak back into storage.
+ */
+const LEGACY_STORAGE_KEY = 'netvision-lang';
 
 function getInitialLang(): Lang {
   if (typeof window === 'undefined') return 'fa';
-  const saved = window.localStorage.getItem(STORAGE_KEY);
+  const saved =
+    window.localStorage.getItem(STORAGE_KEY) ?? window.localStorage.getItem(LEGACY_STORAGE_KEY);
   return saved === 'en' ? 'en' : 'fa';
 }
 
@@ -224,9 +229,9 @@ export default function App() {
           <a
             href="#top"
             className="nav-brand-logo"
-            aria-label="NetVision Studio"
+            aria-label="Novelle Studio"
           >
-            <NetVisionLogo
+            <NovelleLogo
               size={25}
               bodyColor="currentColor"
               eyeColor={isDarkNav ? '#09090B' : '#FFFFFF'}
@@ -260,7 +265,7 @@ export default function App() {
 
       <main>
         {/* SECTION 1: HERO — Monochrome Horse + Monumental Geist Wordmark */}
-        <section className="hero" id="top" aria-label="NetVision Studio Hero">
+        <section className="hero" id="top" aria-label="Novelle Studio Hero">
           <div className="hero-media" aria-hidden="true">
             <picture>
               <source srcSet="./assets/hero-horse.webp" type="image/webp" />
@@ -288,7 +293,7 @@ export default function App() {
 
             <div className="hero-brand-wrap">
               <h1 className="hero-brand" dir="ltr">
-                NetVision
+                Novelle
               </h1>
             </div>
 
@@ -813,14 +818,14 @@ export default function App() {
                   className="footer-wordmark"
                   aria-label={t.footer.backToTop}
                 >
-                  NetVision
+                  Novelle
                 </a>
               </div>
 
               {/* Bottom Legal Bar */}
               <div className="footer-legal">
                 <span className="footer-legal-brand">
-                  <NetVisionLogo size={18} bodyColor="#FFFFFF" eyeColor="#09090B" />
+                  <NovelleLogo size={18} bodyColor="#FFFFFF" eyeColor="#09090B" />
                   <span>{t.footer.copyright}</span>
                 </span>
                 <div className="footer-legal-end">

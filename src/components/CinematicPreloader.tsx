@@ -1,14 +1,22 @@
 import React, { useEffect, useState } from 'react';
-import NetVisionLogo from './NetVisionLogo';
+import NovelleLogo from './NovelleLogo';
 
-const PRELOADER_KEY = 'netvision-preloader-seen';
+const PRELOADER_KEY = 'novelle-preloader-seen';
+/**
+ * Pre-rename key. Still read so a returning visitor is not made to sit through the
+ * 680ms curtain again; never written, so the old name cannot leak back into storage.
+ */
+const LEGACY_PRELOADER_KEY = 'netvision-preloader-seen';
 
 export const CinematicPreloader: React.FC = () => {
   const [visible, setVisible] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     try {
-      return !window.sessionStorage.getItem(PRELOADER_KEY);
+      const seen =
+        window.sessionStorage.getItem(PRELOADER_KEY) ??
+        window.sessionStorage.getItem(LEGACY_PRELOADER_KEY);
+      return !seen;
     } catch {
       return false;
     }
@@ -54,8 +62,8 @@ export const CinematicPreloader: React.FC = () => {
     >
       <div className="preloader-inner">
         <div className="preloader-brand-row">
-          <NetVisionLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
-          <span className="preloader-brand">Netvision</span>
+          <NovelleLogo size={54} bodyColor="#FFFFFF" eyeColor="#09090B" animated />
+          <span className="preloader-brand">Novelle</span>
         </div>
         <div className="preloader-meta">
           <span>EST. 2025 · STUDIO</span>
